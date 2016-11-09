@@ -10,7 +10,7 @@
 
 **Project documentation**
 
-* [[Class and function reference]]
+* [Class and function reference](https://cdn.rawgit.com/xbrlquery/core/master/documentation/index.html)
 * [[Example report]]
 
 
