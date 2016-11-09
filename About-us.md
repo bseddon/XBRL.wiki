@@ -1,4 +1,4 @@
-[Lyquidity Solutions Limited](www.xbrlquery.com) was started in 2001 by people with long experience creating Business Intelligence and financial management reporting applications for global corporations.  Initially with Comshare, Inc. (now [Infor](www.infor.com)) the Lyquidity founders had senior positions in Product Management and Marketing based in the US.
+[Lyquidity Solutions Limited](http://www.xbrlquery.com) was started in 2001 by people with long experience creating Business Intelligence and financial management reporting applications for global corporations.  Initially with Comshare, Inc. (now [Infor](www.infor.com)) the Lyquidity founders had senior positions in Product Management and Marketing based in the US.
 
 Lyquidity Solutions has created solutions for reporting governance and compliance used by the London Stock Exchange, the US DoD, the Belgian department of fisheries and other.
 
