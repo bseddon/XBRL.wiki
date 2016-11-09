@@ -10,7 +10,7 @@
 
 We hope you will want to contribute ideas as well as code and fixes.  If you do, please please let us know about your ideas by adding an [issue](issues) and marking it with an 'enhancement' tag. 
 
-Use the [issues](issues) to let us know about any problems you encounter or create a [pull request](pulls) with your suggested changes.  Please take a moment to read the [contributing](CONTRIBUTING) page, our [contributor license agreement](https://gist.github.com/bseddon/cfe04753192087c82766bee583f519aa) and [code of conduct statement](../CODE_OF_CONDUCT.md).
+Use the [issues](issues) to let us know about any problems you encounter or create a [pull request](pulls) with your suggested changes.  Please take a moment to read the [contributing](CONTRIBUTING) page, our [contributor license agreement](https://gist.github.com/bseddon/cfe04753192087c82766bee583f519aa) and [code of conduct statement](../blob/master/CODE_OF_CONDUCT.md).
 
 
 
