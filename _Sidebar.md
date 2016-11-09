@@ -7,7 +7,7 @@
 * [Purpose](/xbrlquery/core#purpose)
 * [Why PHP?](/xbrlquery/core#why-php)
 * [Contributing](../blob/master/CONTRIBUTING.md)
-* [[License]]
+* [License](/xbrlquery/core#license)
 * [[Reference links]]
 
 **Project documentation**
