@@ -4,7 +4,7 @@
 
 * [[About us]]
 * [[Road map]]
-* [[Contributing]]
+* [Contributing](../CONTRIBUTING.md)
 * [[License]]
 * [[Reference links]]
 
