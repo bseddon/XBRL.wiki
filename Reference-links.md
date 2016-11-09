@@ -1,4 +1,4 @@
-##Specifications
+###Specifications
 
 This project relies on the XBRL 2.1 and XBRL Dimensions specifications.  You can find these [XBRL Specifications](https://specifications.xbrl.org/specifications.html) on the XBRL web site.
 
