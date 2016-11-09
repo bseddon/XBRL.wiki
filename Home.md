@@ -1,15 +1,16 @@
-Welcome to the XBRLQuery/core wiki!
+##Welcome to the XBRLQuery/core wiki!
 
-** What you will find in this wiki: **
+**What you will find in this wiki:**
+
 * About us
-* Documentation
+* Project documentation
 * Road map
-* Information about the licenses
+* Information about the GPL 3.0 license
 * Links to reference material
 
-We hope you will want to contribute ideas as well as code and fixes.  If you do, please please let us know about your ideas by adding an [issue](issues) and marking it with an 'idea' tag. 
+We hope you will want to contribute ideas as well as code and fixes.  If you do, please please let us know about your ideas by adding an [issue](issues) and marking it with an 'enhancement' tag. 
 
-Use the [issues](issues) to let us know about any problems you encounter or create a [pull request](pulls) with your suggested changes.
+Use the [issues](issues) to let us know about any problems you encounter or create a [pull request](pulls) with your suggested changes.  Please take a moment to read the [contributing](CONTRIBUTING) page, our [contributor license agreement](https://gist.github.com/bseddon/cfe04753192087c82766bee583f519aa) and [code of conduct statement](CODE_OF_CONDUCT.md).
 
 
 
