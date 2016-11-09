@@ -1,6 +1,6 @@
 [Lyquidity Solutions Limited](http://www.xbrlquery.com) was started in 2001 by people with long experience creating Business Intelligence and financial management reporting applications for global corporations.  Initially with Comshare, Inc. (now [Infor](www.infor.com)) the Lyquidity founders had senior positions in Product Management and Marketing based in the US.
 
-Lyquidity Solutions has created solutions for reporting governance and compliance used by the London Stock Exchange, the US DoD, the Belgian department of fisheries and other.
+Lyquidity Solutions has created solutions for reporting governance and compliance used by the London Stock Exchange, the US DoD, the Belgian Department of Fisheries (Landbouw en Visserij) and others.
 
 Lyquidity liaised with Rivet Software, Inc. (owned by Certent, Inc.) from its inception as it worked with the US SEC to create XBRL reporting solutions.  The resulting tools are now used by thousands of US corporations to submit 10Q, 10K and other regulatory reports to the SEC.
 
