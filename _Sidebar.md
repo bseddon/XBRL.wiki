@@ -29,5 +29,6 @@
 * [[Compiling]]
   * [[Processing linkbases]]
   * [[Additional taxonomy processing]]
-* [[Example report]]
+* Examples
+  * [[Example report]]
 
