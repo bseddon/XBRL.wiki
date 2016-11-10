@@ -1,4 +1,4 @@
-The 'taxonomy_element' is an array representing the elements defined in the taxonomy schema file. Not all fields will exist in all elements.  'balance' will only exist in numeric type elements. 'tuple_elements' when the substitution group is xbrli:tuple.
+The 'taxonomy_element' is an array representing the elements defined in the taxonomy schema file. Not all fields will exist in all elements. For example, 'balance' will only exist in numeric type elements. 'tuple_elements' when the substitution group is xbrli:tuple.
 
 <table>
 	<colgroup>
