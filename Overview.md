@@ -6,4 +6,4 @@ These three components are implemented as classes, each in its own file: XBRL, X
 
 **XBRL class**
 
-This class exposes all features of a taxonomy.  For example, class properties allow a caller to access element definitions, and presentation and definition roles.  The class transforms the presentation linkbase arcs and locators into a hierarchy that can be navigated quickly.
+This class exposes all features of a taxonomy.  For example, class properties allow a caller to access element definitions, and presentation and definition roles.  The class transforms the presentation linkbase arcs and locators into a hierarchy that can be navigated quickly. It also transforms the definition linkbase arcs and locators into hypercubes, dimensions and primary items (elements linked to one or more hypercubes).  Dimensions, their members and elements presented as a hierarchy.
