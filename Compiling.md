@@ -5,7 +5,7 @@ A challenge with using XBRL to present an instance document information is the n
 
 It’s pretty straight forward.  The three lines below show how to compile the UK GAAP taxonomy.
 
-```php
+	```php
 require_once( 'XBRL.php' );
 XBRL::compile( 
 	'/uk-gaap-2009-09-01/uk-gaap-main-2009-09-01.xsd', 
@@ -14,15 +14,15 @@ XBRL::compile(
 );
 ```
 
-The XBRL class is implemented in XBRL.php so this file is required.  When this file is loaded it will take care of auto-loading any other related files.  'Compile' is a static function of the XBRL class.  It takes three parameters: a taxonomy schema file; the namespace of the taxonomy in this taxonomy set to use; and the name to use as the base of the generated files.
+	The XBRL class is implemented in XBRL.php so this file is required.  When this file is loaded it will take care of auto-loading any other related files.  'Compile' is a static function of the XBRL class.  It takes three parameters: a taxonomy schema file; the namespace of the taxonomy in this taxonomy set to use; and the name to use as the base of the generated files.
 
-In this case the taxonomy is a local file reference but the parameter can also be a URL.  The taxonomy referenced by the first parameter may, in turn, reference other taxonomies and it may be one of the referenced taxonomies that you want to report against.  For example, in the UK GAAP taxonomy the 'main' taxonomy file does not contain the presentation linkbase. The presentation linkbase is contained in the ‘full’ taxonomy which is imported by the main taxonomy. In this scenario, the second parameter can be the namespace of the referenced taxonomy that includes the presentation linkbase required.
+	In this case the taxonomy is a local file reference but the parameter can also be a URL.  The taxonomy referenced by the first parameter may, in turn, reference other taxonomies and it may be one of the referenced taxonomies that you want to report against.  For example, in the UK GAAP taxonomy the 'main' taxonomy file does not contain the presentation linkbase. The presentation linkbase is contained in the ‘full’ taxonomy which is imported by the main taxonomy. In this scenario, the second parameter can be the namespace of the referenced taxonomy that includes the presentation linkbase required.
 
-The compilation process generates a JSON file.  It takes approximately 10 seconds to compile the UK GAAP taxonomy on an AWS ‘t2.medium’ instance.  A t2.medium instance is approximately a dual core 1.7GHz Xeon with 4GB memory.  The resulting JSON file is 19.4MB (Zip 1.35MB).  By comparison, the compiled taxonomy takes only 200-210 milliseconds to load.
+	The compilation process generates a JSON file.  It takes approximately 10 seconds to compile the UK GAAP taxonomy on an AWS ‘t2.medium’ instance.  A t2.medium instance is approximately a dual core 1.7GHz Xeon with 4GB memory.  The resulting JSON file is 19.4MB (Zip 1.35MB).  By comparison, the compiled taxonomy takes only 200-210 milliseconds to load.
 
-Unlike the original taxonomy which is highly normalized, the in-memory representation of the taxonomy, and the generated JSON, is consistently structured but highly de-normalized.  For example, in the original taxonomy hypercubes and related dimensions/members are defined one time in the definition link base. However, the JSON file the hypercube dimensions and members are assigned to all primary items used in the presentation linkbase to which they apply. 
+	Unlike the original taxonomy which is highly normalized, the in-memory representation of the taxonomy, and the generated JSON, is consistently structured but highly de-normalized.  For example, in the original taxonomy hypercubes and related dimensions/members are defined one time in the definition link base. However, the JSON file the hypercube dimensions and members are assigned to all primary items used in the presentation linkbase to which they apply. 
 
-Processing an instance document against the loaded taxonomy and saving a report in HTML takes a further 390-400ms.  A total of 590-610ms to create a report and save a report.
+	Processing an instance document against the loaded taxonomy and saving a report in HTML takes a further 390-400ms.  A total of 590-610ms to create a report and save a report.
 
 </details>
 
