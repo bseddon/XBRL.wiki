@@ -30,5 +30,5 @@
   * [[Processing linkbases]]
   * [[Additional taxonomy processing]]
 * Examples
-  * [[Example report]]
+  * [[Example custom report]]
 
