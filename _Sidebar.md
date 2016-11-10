@@ -1,6 +1,6 @@
 [[Home]]
 
-**Information**
+### Information
 
 * [[About us]]
 * [[Road map]]
@@ -10,11 +10,10 @@
 * [License](/xbrlquery/core#license)
 * [[Reference links]]
 
-**Project documentation**
+### Project documentation
 
-[[Overview]]
-[Class and function reference](https://cdn.rawgit.com/xbrlquery/core/master/documentation/index.html)
-[[Getting started]]
+[[Overview]]<br/>
+[Class and function reference](https://cdn.rawgit.com/xbrlquery/core/master/documentation/index.html)<br/>
 
 <details>
 <summary>Classes</summary><p>
