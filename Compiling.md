@@ -1,6 +1,7 @@
 A challenge with using XBRL to present an instance document information is the need to parse the taxonomy.  Taxonomies can be huge and often there are several linked in a network.  Taxonomies are XML documents that are structured following strict XBRL rules but they can take considerable time to parse making reporting slow. This project addresses this issue by making it possible to 'compile' a taxonomy into a format that contains all the information available in the source taxonomy but can be loaded much, much quicker.
 
-**How to compile a taxonomy?**
+<details>
+	<summary>**How to compile a taxonomy?**</summary>
 
 It’s pretty straight forward.  The three lines below show how to compile the UK GAAP taxonomy.
 
@@ -23,6 +24,8 @@ Unlike the original taxonomy which is highly normalized, the in-memory represent
 
 Processing an instance document against the loaded taxonomy and saving a report in HTML takes a further 390-400ms.  A total of 590-610ms to create a report and save a report.
 
+</details>
+
 **What is compiling**
 
 Compiling is the act of processing an XBRL taxonomy set to produce a JSON file.  This section reviews that process.
@@ -35,3 +38,36 @@ The compiled taxonomy details are held in nested, indexed arrays.  Except where 
 
 It turns out that classes are persisted in JSON as arrays but there is no simple way to restore classes from arrays because they are deserialized as StdObject instances not classes with their original types (sure you can write code but the overriding objective is performance).  Using classes can mean tools like Eclipse are able to use reflection to learn about the structure of classes and make the life of the developer easier.  However, the objective is performance. Productivity of the developer a less significant concern.
 
+**Compiling: The process**
+
+You can see the steps taken to process a taxonomy in the private function 'loadTaxonomy' of the class XBRL.  Any referenced external taxonomies (imported schemas) are processed first if they have not already been processed (they've been processed if they already exist the list of taxonomies in the XBRL_Global singleton class).  This is so locator references to other taxonomies can be resolved when processing link bases. In summary, and using a sort of psuedo-code to describe the high-level steps, here is an overview of the compile process:
+
+```php
+XBRL::Compile( $xsd, $namespace, $filename )
+	XBRL::Load_taxonomy( $xsd, true )
+		XBRL::withTaxonomy( $xsd, true )
+			Set Context
+			Initialize Cache
+			Read XSD
+			loadTaxonomy()
+
+--&gt; loadTaxonomy (recursive)
+|		Import Schemas
+|		Index Complex Types
+|		Index Elements
+|		Create Role Types List
+|		Create Linkbase Refs list
+|		Process Linkbases
+|			Process Presentation Linkbase
+|			Process Label Linkbase
+|			Process Definition Linkbase
+|		Assign hypercubes Presentation hierarchy elements
+|
+|	Import Schemas
+|		For each schema
+|-------	loadTaxonomy()	
+```
+
+**!!! Caution !!!**
+
+The term **label** is ambiguous in XBRL when used without context.  A label can be text added by the taxonomy author to provide the user with a description for an element.  However, XBRL is built from XML specifications including the [xlink](http://www.w3.org/1999/xlink) specification.  This specification also uses the term 'label' for a different purpose.  In this context it's more like a 'key' or 'identifier'.  So it is important to be clear when reviewing the code and considering anything called a **label** whether this is something that could otherwise be called a 'description' or could otherwise be called an 'identifier'.  Confusingly, an xlink label maybe used as an identifier for an arc from an element to an XBRL label.
