@@ -1,0 +1,1 @@
+**XBRL_Global** is a singleton class that holds a reference to all taxonomy and to which all XBRL class instances have access.  This singleton is updated as taxonomies are processes and is available to all taxonomies. This is important because linkbase locators may reference an element in another taxonomy of the taxonomy set.
