@@ -1,0 +1,427 @@
+This example puts it all together and shows how a whole custom report might be created.  The source code for this report can be found here: https://gist.github.com/bseddon/e5a1f962e9b579f522bdd51e5bbbfe98
+
+This example illustrates:
+
+* Reading an instance document
+* Filtering the contexts to form the columns
+* Getting unique elements from the instance document
+* Getting the elements for a context
+* Access the taxonomy and from it get the presentation roles
+* Assign the instance document value to presentation role nodes
+* Prune the presentation roles hierarchy to remove unused nodes
+* Generate an HTML view of the report
+
+Comm
+
+
+global $instance_documents;
+/**
+ * Create an instance instance from a document
+ * @var XBRL_Instance $instance
+ */
+// $result = \XBRL_Instance::FromInstanceDocument( $instance_documents['gaap'][ UK_GAAP_FORDINGBRIDGE ], 'uk-gaap.json', $instance );
+$result = \XBRL_Instance::FromInstanceDocument( $instance_documents['ae'][ UK_AE_SYSTEMS_AND_INFORMATION ], '../compiled/uk-ae.zip', $instance );
+// Get a list of the non-segment elements.  This way there are no segments to considerin the report layout
+$contextsFilter = $instance->getContexts()->NoSegmentContexts();
+// Get a list of the years covered by the contexts
+$years = $contextsFilter->AllYears();
+// It is normal for an element to be associated with multiple values - for example one for
+// each unique context. Each associated real value is referred to as an 'entry'.
+// When the source of an instance document is an iXBRL submission an element/context value
+// or entry might appear several times because it appeared several times in the original
+// document.  For example, a company name or retained earnings value might appear in the
+// document multiple times and so be attached to the element multiple times even though the
+// resulting entries are no unique. The 'UniqueElementEntries' function allow you to return
+// just unique entries.
+$instance_elements = $instance->getElements()->UniqueElementEntries();
+// Create a set of columns: one for each year.  This OK for an example but in the real world @author Administrator
+// fiscal year could span parts of two calendar years.
+$report_columns = array();
+foreach ( $years as $year )
+{
+	// In XBRL contexts define the temporal characteristics of elements
+	// $contextsFilter is already filtered to exclude segments.
+	$contexts = $contextsFilter->ContextsForYear( $year );
+	// Get the elements for the year contexts
+	$report_columns[ $year ] = $instance_elements->ElementByContexts( $contexts )->getElements();
+}
+foreach ( $report_columns as $year => &$column ) { if ( count( $column ) == 0 ) unset( $report_columns[ $year ] ); }
+// Grab a reference to the taxonomy.  Not strictly necessary but it helps to show some options.
+$instance_taxonomy =& $instance->getInstanceTaxonomy();
+// Now get the presentation hierarchy.
+// The hierarchy is defined by the taxonomy which is associated with the instance document.
+// But a taxonomy set may contain multiple taxonomies each with their own presentation hierarchies.
+// The taxonomnies may be different because, for example, the entry point for the instance
+// document may not be the same as the entry point for the whole taxonomy.
+// Each taxonomy  has a unique namespace defined by the author. Using this code, you can get
+// any one taxonomy from any other taxonomy by namespace is you know the namespace:
+//
+//		$tax = $instance_taxonomy->getTaxonomyForNamespace( $namespace );
+//
+// In this case what's needed is the taxonomy associated with the instance document's schema file.
+// Note that a reference to the taxonomy is being accessed.  Taxonomies can be big and there is
+// no point having multiple copies in memory or taking the time to copy the array in memory.
+$instance_taxonomy =& $instance_taxonomy->getTaxonomyForXSD( $instance->getSchemaFilename() );
+// The presentation can use 'roles' to represent different aspects of the financial report such as
+// 'income statement' and 'balance sheet'. Roles and their identifiers are unique to taxonomies.
+// Just by way of example, the report will be restricted to three sections.
+$roles =& $instance_taxonomy->getPresentationRoleRefs( array(
+	'http://www.xbrl-uk.org/ExtendedLinkRoles/AE-Balance-Sheet',
+	'http://www.xbrl-uk.org/ExtendedLinkRoles/AE-Directors-Report',
+	'http://www.xbrl-uk.org/ExtendedLinkRoles/AE-Income-Statement',
+	'http://www.xbrl-uk.org/ExtendedLinkRoles/AE-Notes-to-Accounts',
+	'http://www.xbrl-uk.org/ExtendedLinkRoles/AE-Standard-Information',
+) );
+/*
+$roles =& $instance_taxonomy->getPresentationRoleRefs( array(
+	'http://www.xbrl.org/uk/role/ProftAndLossAccount',
+	'http://www.xbrl.org/uk/org/role/BalanceSheetStatement',
+	'http://www.xbrl.org/uk/role/CashFlowStatement',
+) );
+*/
+// Next its time to assign the values from the instance document elements to the appropriate presentation
+// hierarchy nodes. In this way its possible to output a structured report.
+// Things this block of code illustrates:
+//	Navigating the hierarchy
+//	Using paths to locate nodes in the hierarchy
+//	Getting the correct text for node based on the preferred label defined in the taxonomy and the language of the instance document
+//	That there can be multiple instance document values per element
+// Process each year in turn
+foreach ( $report_columns as $year => $column )
+{
+	// Each year has a list of elements to which values exist
+	foreach ( $column as $elementKey => $element )
+	{
+		// There could be multiple entries associated with each element
+		foreach ( $element as $entryKey => $entry )
+		{
+			// Element values could belong to more than one of the roles.  For example, the retained
+			// earning value might belong to the income statement and the balance sheet sections.
+			foreach ( $roles as $uri => &$role )
+			{
+				// If the element id does not exist in the 'paths' array then the element is not used in the section
+				if ( ! isset( $role['paths'][ $entry['taxonomy_element']['id'] ] ) )
+					continue;
+				// Paths describe how to find the node for an element.  There may be more
+				// than one path in each section.  In UK GAAP taxonomy shareholder funds
+				// appears under two headings: format 1 and format 2.
+				$paths = $role['paths'][ $entry['taxonomy_element']['id'] ];
+				// Apply the entry to each path
+				foreach ( $paths as $path )
+				{
+					// Get a reference to the hierarchy
+					$currentNodes =& $role['hierarchy'];
+					// This is working variable to hold the 'current node'
+					if ( isset( $pathNode ) ) unset( $pathNode );
+					$pathsParts = explode( '/', $path );
+					for ( $i = 0; $i < count( $pathsParts ); $i++ )
+					{
+						// Should do error checking here.  There's lots to go wrong.
+						// Working down the hierarchy using the path components.
+						if ( isset( $pathNode ) ) $currentNodes[ $pathsParts[ $i ] ]['parentNode'] =& $pathNode;
+						$pathNode =& $currentNodes[ $pathsParts[ $i ] ];
+						// Get the text for the node if not already retrieved
+						if ( ! isset( $pathNode['text'] ) )
+						{
+							$element_xsd = parse_url( $pathNode['label'], PHP_URL_PATH );
+							$key = "$element_xsd#{$pathNode['taxonomy_element']['id']}";
+							$pathNode['text'] = $instance_taxonomy->getTaxonomyDescriptionForId(
+								$key,
+								isset( $pathNode['preferredLabel'] ) ? $pathNode['preferredLabel'] : null,
+								$instance_taxonomy->getDefaultLanguage()
+							);
+							if ( ! $pathNode['text'] )
+							{
+								$pathNode['text'] = $pathNode['label'];
+							}
+						}
+						$currentNodes =& $pathNode['children'];
+					}
+					// $pathnode is now the node to which to add the values
+					if ( ! $pathNode ) continue; // Something went wrong
+					// Mark nodes on the path to the element node as being used
+					// This will be used later to 'prune' unused nodes.
+					$usedNode =& $pathNode;
+					$usedNode['used'] = 'value';
+					while ( isset( $usedNode['parentNode'] ) )
+					{
+						// get the parent node
+						$usedNode =& $usedNode['parentNode'];
+						// If the node has already been used, we're done
+						if ( isset( $usedNode['used'] ) ) continue;
+						// Flag the path as used
+						$usedNode['used'] = 'path';
+					}
+					if ( \XBRL::isTuple( $pathNode ) )
+					{
+						// OK, got a tuple node so record the entry value in the node
+						if ( ! isset( $pathNode['tuples'] ) )
+							$pathNode['tuples'] = array();
+						$pathNode['tuples'] += $entry['tuple_elements'];
+					}
+					else
+					{
+						// OK, got a node so record the entry value in the node
+						if ( ! isset( $pathNode['years'] ) )
+							$pathNode['years'] = array();
+						// In a more complete example, it may be good to allow for multiple entries for the element/year
+						// with different contexts.  Open/Close balances might be an example.
+						$pathNode['years'][ $year ] = $entry;
+					}
+				}
+			}
+		}
+	}
+}
+// Prune nodes to which no entries have been assigned (probably most of them)
+foreach ( $roles as $roleKey => &$role )
+{
+	if ( isset( $role['locators'] ) ) unset( $role['locators'] );
+	if ( isset( $role['paths'] ) ) unset( $role['paths'] );
+	foreach ( $role['hierarchy'] as $headingKey => &$heading )
+	{
+		// If $heading does not contain an element 'used' then its not used and can be pruned
+		if ( ! isset( $heading['used'] ) )
+		{
+			unset( $role['hierarchy'][ $headingKey ] );
+			continue;
+		}
+		// This function navigates nodes and prunes and that do not have a 'used' element
+		$pruneNodes = function( &$nodes ) use( &$pruneNodes )
+		{
+			foreach ( $nodes as $nodeKey => &$node )
+			{
+				// If not used, prune
+				if ( ! isset( $node['used'] ) )
+				{
+					unset( $nodes[ $nodeKey ] );
+				}
+				else if ( isset( $node['children'] ) )
+				{
+					$pruneNodes( $node['children'] );
+				}
+			}
+		};
+		$pruneNodes( $heading['children'] );
+	}
+	if ( count( $role['hierarchy'] ) === 0 )
+	{
+		unset( $roles[ $roleKey ] );
+	}
+}
+/**
+ * This is the maximum depth of the tree which translates into the number of columns to allow in a table to display the report.
+ * The number of columns will be this number plus the number of years.
+ * @var int $maxDepth
+ */
+$maxDepth = 0;
+$setDepth = function( &$nodes, $depth = 0 ) use( &$setDepth, &$maxDepth )
+{
+	if ( $depth > $maxDepth ) $maxDepth = $depth;
+	foreach ( $nodes as $nodeKey => &$node )
+	{
+		$node['depth'] = $depth;
+		if ( ! isset( $node['children'] ) || count( $node['children'] ) === 0 ) continue;
+		$setDepth( $node['children'], $depth + 1 );
+	}
+};
+foreach ( $roles as $uri => $role )
+{
+	$setDepth( $role['hierarchy'] );
+}
+$maxDepth++;
+// Finally its time to render the report
+// There are many ways to do this.  In this case its some simple minded HTML.
+// Things to look out for:
+// 	Using the formatting functions.  XBRL descendents can implement formatting rules to format specific element types
+//	Sanitizing text to make sure the correct characters are used
+ob_start();
+echo "<html>\n" .
+	 "	<head>\n" .
+	 "		<style>\n" .
+	 "			table { width: 100%; }\n" .
+	 "			td { border: 1px dotted grey; vertical-align: top; }\n" .
+	 "			td.value-column { text-align: center; }\n" .
+	 "			tr.heading td { font-weight: bold; padding-top: 10px; }" .
+	 "			%styles\n" .
+	 "		</style>\n" .
+	 "	</head>\n" .
+	 "	<body>\n" .
+	 "		<table>\n" .
+	 "			<colgroup>\n" .
+	 "				" . str_repeat( "				<col style=\"min-width: 30px;\" />\n", $maxDepth - 1 ) .
+	 "				<col width=\"100%\" />\n" .
+	 "				" . str_repeat( "				<col style=\"min-width: 100px;  max-width: 100px; text-align: right; \" />\n", count( $report_columns ) ) .
+	 "			</colgroup>\n" .
+	 "			<tbody>\n";
+$indent  = 4; // The number of tabs to prepend to make the HTML easier to read.
+$totalColumns = $maxDepth + count( $report_columns );
+$classes = array(); // After the report is generated it will contain a list of the classes used to format values
+$emptyRow = str_repeat( "\t", $indent ) . "<td colspan=\"" . count( $report_columns ) . "\"></td>\n";
+$contexts = $contextsFilter->getContexts();
+foreach ( $roles as $uri => &$role )
+{
+	// Output a header for each section
+	echo str_repeat( "\t", $indent ) . "<tr class=\"heading\">\n";
+	$indent++;
+	echo str_repeat( "\t", $indent ) . "<td colspan=\"$maxDepth\">{$role['text']}</td>\n";
+	// echo str_repeat( "\t", $indent ) . "<td></td>\n";
+	foreach ( $report_columns as $year => $column )
+	{
+		echo str_repeat( "\t", $indent ) . "<td class=\"value-column\">$year</td>\n";
+	}
+	$indent--;
+	echo str_repeat( "\t", $indent ) . "</tr>\n";
+	// Now output the hierarchy
+	// The pattern is to follow that two <td> tags will be output for each node followed
+	// by one each for the years.  The two node <td> tags will be before and the node.
+	// The 'before' <td> will only be output when the node depth is greater than one.
+	// If the 'before' <td> is output then it will be colspan $node['depth']
+	// The 'node' <td> will contain the text and will always be colspan $maxDepth - $node['depth']
+	$outputNode = function( &$nodes, $offset ) use( &$outputNode, $indent, $maxDepth, &$instance, &$instance_taxonomy, &$report_columns, &$classes, $emptyRow, $contexts )
+	{
+		// These nodes should be sorted in the order defined in the taxonomy.
+		uasort( $nodes, function( $a, $b ) {
+			$ordera = isset( $a['order'] ) ? $a['order'] : 0;
+			$orderb = isset( $b['order'] ) ? $b['order'] : 0;
+			return $ordera > $orderb ? 1 : ( $ordera == $orderb ? 0 : -1 );
+		} );
+		// Output each node
+		foreach ( $nodes as $key => &$node )
+		{
+			if ( ! $instance_taxonomy->displayNode( $node ) )
+			{
+				// Some nodes may not need to be output
+				$offset += 1;
+			}
+			else
+			{
+				echo str_repeat( "\t", $indent ) . "<tr>\n";
+				$indent++;
+				// Output the description.  This will be one or two <td> tags depending upon
+				// the node is at depth zero or not.
+				$text = $node['text'] . ( isset( $node['taxonomy_element']['balance'] ) ? " ({$node['taxonomy_element']['balance']})" : "" );
+				if ( $node['depth'] === 0 )
+				{
+					echo str_repeat( "\t", $indent ) . "<td colspan=\"" . ( $maxDepth ) . "\">" . $instance_taxonomy->sanitizeText( $text ) . "</td>\n";
+				}
+				else
+				{
+					echo str_repeat( "\t", $indent ) . "<td colspan=\"" . ( $node['depth'] - $offset ) . "\"></td>\n";
+					echo str_repeat( "\t", $indent ) . "<td colspan=\"" . ( $maxDepth - $node['depth'] + $offset ) . "\" >" . $instance_taxonomy->sanitizeText( $text ) . "</td>\n";
+				}
+				// Why oh why oh why do tuples have to be so awkward?
+				if ( \XBRL::isTuple( $node ) )
+				{
+					if ( ! isset( $node['tuples'] ) )
+					{
+						error_log( "Invalid tuple node '{$taxonomyTuple['name']}' in {$node['taxonomy_element']['id']}" );
+						echo $emptyRow;
+					}
+					else
+					{
+						$values = array();
+						$description = null;
+						// Loop over the tuples valid for the element of this node
+						foreach ( $node['taxonomy_element']['tuple_elements'] as $taxonomyTupleKey => $taxonomyTuple )
+						{
+							// The tuple may not exist in the instance document
+							if ( ! isset( $node['tuples'][ $taxonomyTuple['name'] ] ) ) continue;
+							// OK it does so find each $taxonomyTuple['name'] in $node['tuples']
+							// This is more complicated that it should be.  Sometimes each element of a tuple is
+							// self-contained: the decription is the text label and the value is the value.  However,
+							// sometimes the tuples come as a pair of elements, the value of one element being the
+							// description while the value of the other is the value of the pair.
+							foreach ( $node['tuples'][ $taxonomyTuple['name'] ] as $index => $tuple_element )
+							{
+								/**
+								 * @var XBRL $tuple_taxonomy
+								 */
+								$tuple_taxonomy = $instance_taxonomy->getTaxonomyForNamespace( $taxonomyTuple['namespace'] );
+								if ( ! $tuple_taxonomy )
+								{
+									echo "Cannot find taxonomy instance for namespace '{$taxonomyTuple['namespace']}'\n";
+									continue;
+								}
+								if ( ! isset( $contexts[ $tuple_element['contextRef'] ] ) ) continue;
+								$treatAsLabel = $tuple_taxonomy->treatAsLabel( $tuple_element['taxonomy_element']['id'] );
+								$treatAsText = $tuple_taxonomy->treatAsText( $tuple_element['taxonomy_element']['id'], \XBRL_Instance::getElementType( $tuple_element ) );
+								$type = \XBRL_Instance::getElementType( $tuple_element );
+								$class = str_replace( ":", "-", $type );
+								if ( ! isset( $classes[ $class ] ) )
+									$classes[ $class ] = $instance_taxonomy->valueAlignment( $type, $instance );
+								if ( $treatAsLabel )
+								{
+									$description = $instance_taxonomy->sanitizeText( trim( $tuple_element['value'] ), $type );
+									continue;
+								}
+								else if ( $description === null )
+								{
+									$description = $tuple_taxonomy->getTaxonomyDescriptionForId( $tuple_element['taxonomy_element']['id'] );
+								}
+								$values[ $tuple_element['contextRef'] ] = array(
+									'value'	  => $instance_taxonomy->sanitizeText( ( $treatAsText ? trim( $tuple_element['value'] ) : $instance_taxonomy->formattedValue( $tuple_element, $instance ) ), $type ),
+									'element' => $tuple_element,
+								);
+							}
+						}
+						// Output all the values
+						echo str_repeat( "\t", $indent ) . "<td class=\"tuple\" colspan=\"" . count( $report_columns ) . "\" >" .
+							"$description<br/>".
+							implode( "<br/>", array_reduce( $values, function( $carry, $value ) { $carry[] = $value['value'] ; return $carry; }, array() ) ) .
+							"</td>\n";
+					}
+				}
+				else
+				if ( isset( $node['years'] ) )
+				{
+					$type = \XBRL_Instance::getElementType( $node );
+					$class = str_replace( ":", "-", $type );
+					if ( ! isset( $classes[ $class ] ) )
+						$classes[ $class ] = $instance_taxonomy->valueAlignment( $type, $instance );
+					$treatAsText = $instance_taxonomy->treatAsText( $node['taxonomy_element']['id'], \XBRL_Instance::getElementType( $node ) );
+					if ( $treatAsText )
+					{
+						$entry = reset( $node['years'] );
+						echo str_repeat( "\t", $indent ) . "<td class=\"$class\" colspan=\"" . count( $report_columns ) . "\" >" .
+							 $instance_taxonomy->sanitizeText( $instance_taxonomy->formattedValue( $entry, $instance ), $type ) .
+							 "</td>\n";
+					}
+					else
+					{
+						foreach ( $report_columns as $year => $column )
+						{
+							$entry = $node['years'][ $year ];
+							echo str_repeat( "\t", $indent ) . "<td class=\"$class\" >" .
+							(
+								isset( $node['years'][ $year ] )
+									? $instance_taxonomy->sanitizeText( $instance_taxonomy->formattedValue( $entry, $instance ), $type )
+									: ""
+							) . "</td>\n";
+						}
+					}
+				}
+				else
+				{
+					echo $emptyRow;
+				}
+				$indent--;
+				echo str_repeat( "\t", $indent ) . "</tr>\n";
+			}
+			if ( ! isset( $node['children'] ) || count( $node['children'] ) == 0 ) continue;
+			$outputNode( $node['children'], $offset );
+		}
+	};
+	$outputNode( $role['hierarchy'], 0 );
+}
+echo "			<tbody>\n" .
+	 "		</table>\n" .
+	 "	<body>\n" .
+	 "<html>\n";
+$styles = array();
+foreach ( $classes as $class => $alignment )
+{
+	$styles[] = "tr td.$class { text-align: $alignment; }";
+}
+$html = ob_get_clean();
+file_put_contents( "example-report.html", str_replace( "%styles", implode( "\n" .str_repeat( "\t", 3 ) , $styles ), $html ) );
