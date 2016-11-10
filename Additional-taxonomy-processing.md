@@ -36,4 +36,4 @@ Creating this index does increase the size of the compiled taxonomy significantl
 
 **Overriding the presentation linkbase**
 
-Sometimes the presentation linkbase contains errors or is incomplete.  For example, in the UK GAAP taxonomy, the address line information in the Entity-Information or the list of third party roles in the General-Purpose-Contact-Information role is incorrect.  The XBRL includes the function 'getProxyPresentationNodes' function that can be overridden in descendent classes, such as XBRL_UK_GAAP to add and remove nodes and locators.
+Sometimes the presentation linkbase contains errors or is incomplete.  For example, in the UK GAAP taxonomy, the address line information in the Entity-Information or the list of third party roles in the General-Purpose-Contact-Information role is incorrect.  The XBRL class includes the function 'getProxyPresentationNodes' function that can be overridden in descendent classes, such as XBRL_UK_GAAP to add and remove nodes and locators.
