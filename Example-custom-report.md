@@ -24,7 +24,7 @@ The first argument to this function is the name of the instance document contain
  */
 $instance = null;
 $result = \XBRL_Instance::FromInstanceDocument(
-   "..instance.xml", 'taxonomy.zip', $instance 
+   "...instance.xml", 'taxonomy.zip', $instance 
 );
 ```
 
@@ -186,11 +186,12 @@ Get a reference to the hierarchy
 					{
 ```
 
-Working down the hierarchy using the path components.
+Work down the hierarchy using the path components to assign values from the $entry variable to nodes in the presentation hierarchy.
 
 ```php
 						// Should do error checking here.  There's lots to go wrong.
-						if ( isset( $pathNode ) ) $currentNodes[ $pathsParts[ $i ] ]['parentNode'] =& $pathNode;
+						if ( isset( $pathNode ) ) 
+							$currentNodes[ $pathsParts[ $i ] ]['parentNode'] =& $pathNode;
 						$pathNode =& $currentNodes[ $pathsParts[ $i ] ];
 						// Get the text for the node if not already retrieved
 						if ( ! isset( $pathNode['text'] ) )
@@ -248,7 +249,9 @@ The next step is to assign the instance value (in the $entry variable) to the cu
 							$pathNode['years'] = array();
 
 ```
+
 In a more complete example, it may be good to allow for multiple entries for the element/year with different contexts.  Open/Close balances might be an example.
+
 ```php
 						$pathNode['years'][ $year ] = $entry;
 					}
