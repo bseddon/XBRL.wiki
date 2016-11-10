@@ -1,4 +1,4 @@
-This example puts it all together and shows how a whole custom report might be created.  The source code for this report can be found here: https://gist.github.com/bseddon/e5a1f962e9b579f522bdd51e5bbbfe98
+This example puts it all together and shows how a whole custom report might be created.  The source code for this report - without the detailed comments - can be found here: https://gist.github.com/bseddon/e5a1f962e9b579f522bdd51e5bbbfe98
 
 This example illustrates:
 
@@ -11,20 +11,31 @@ This example illustrates:
 * Prune the presentation roles hierarchy to remove unused nodes
 * Generate an HTML view of the report
 
-Comm
+The report requires an instance document so the first task is to use the static 'XBRL_Instance::FromInstanceDocument' function.  The function will return 'true' if the load is successful.  In this case the third argument, which is reference argument, will contain a XBRL_Instance instance representing the instance document content.
 
+The first argument to this function is the name of the instance document containing the value to report.  The second argument is the name of the file containing the taxonomy.  This argument can be used to provide a specific taxonomy file. A null value can be passed in which case the taxonomy will be selected based on the _schemaRef_ attribute of the instance document file. A compiled variant will be used if one is available.  
 
-global $instance_documents;
+```php
 /**
  * Create an instance instance from a document
  * @var XBRL_Instance $instance
  */
-// $result = \XBRL_Instance::FromInstanceDocument( $instance_documents['gaap'][ UK_GAAP_FORDINGBRIDGE ], 'uk-gaap.json', $instance );
-$result = \XBRL_Instance::FromInstanceDocument( $instance_documents['ae'][ UK_AE_SYSTEMS_AND_INFORMATION ], '../compiled/uk-ae.zip', $instance );
-// Get a list of the non-segment elements.  This way there are no segments to considerin the report layout
+$instance = null;
+$result = \XBRL_Instance::FromInstanceDocument( "..instance.xml", 'taxonomy.zip', $instance );
+```
+
+The columns of the report will be based on the years represented by the contexts.  In this example, those contexts containing segment attributes are not needed to the first thing to do is remove them.  
+
+This is done by calling $instance->getContexts(). This returns a **ContextsFilter** instance.  The ContextsFilter class implements function to select contexts in different ways. In this case, the 'NoSegmentContexts' function will be used to restrict the set of contexts to Get a list of the non-segment elements.  This way there are no segments to consider in the report layout.
+
+From this contexts selection the list of valid years will retrieved.
+
+```php
 $contextsFilter = $instance->getContexts()->NoSegmentContexts();
 // Get a list of the years covered by the contexts
 $years = $contextsFilter->AllYears();
+```
+
 // It is normal for an element to be associated with multiple values - for example one for
 // each unique context. Each associated real value is referred to as an 'entry'.
 // When the source of an instance document is an iXBRL submission an element/context value
