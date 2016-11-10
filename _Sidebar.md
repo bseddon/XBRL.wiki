@@ -23,5 +23,6 @@
   * [[Paths]]
   * [[Tuple element]]
 * [[Processing linkbases]]
+* [[Additional taxonomy processing]]
 * [[Example report]]
 
