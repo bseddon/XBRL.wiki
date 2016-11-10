@@ -276,7 +276,8 @@ foreach ( $roles as $roleKey => &$role )
 	if ( isset( $role['paths'] ) ) unset( $role['paths'] );
 	foreach ( $role['hierarchy'] as $headingKey => &$heading )
 	{
-		// If $heading does not contain an element 'used' then its not used and can be pruned
+		// If $heading does not contain an element 'used' 
+		// then its not used and can be pruned
 		if ( ! isset( $heading['used'] ) )
 		{
 			unset( $role['hierarchy'][ $headingKey ] );
