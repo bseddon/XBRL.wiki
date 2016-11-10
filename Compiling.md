@@ -71,11 +71,14 @@ XBRL::Compile( $xsd, $namespace, $filename )
 |
 |	Import Schemas
 |		For each schema
-|-------	loadTaxonomy()	
+--------	loadTaxonomy()	
 ```
+</p></details>
 
-**!!! Caution !!!**
+<details>
+	<summary>**!!! Caution !!!**</summary><p>
 
 The term **label** is ambiguous in XBRL when used without context.  A label can be text added by the taxonomy author to provide the user with a description for an element.  However, XBRL is built from XML specifications including the [xlink](http://www.w3.org/1999/xlink) specification.  This specification also uses the term 'label' for a different purpose.  In this context it's more like a 'key' or 'identifier'.  So it is important to be clear when reviewing the code and considering anything called a **label** whether this is something that could otherwise be called a 'description' or could otherwise be called an 'identifier'.  Confusingly, an xlink label maybe used as an identifier for an arc from an element to an XBRL label.
 
 </p></details>
+
