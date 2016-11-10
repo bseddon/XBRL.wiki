@@ -11,6 +11,8 @@ This example illustrates:
 * Prune the presentation roles hierarchy to remove unused nodes
 * Generate an HTML view of the report
 
+### Initializing
+
 The report requires an instance document so the first task is to use the static 'XBRL_Instance::FromInstanceDocument' function.  The function will return 'true' if the load is successful.  In this case the third argument, which is reference argument, will contain a XBRL_Instance instance representing the instance document content.
 
 The first argument to this function is the name of the instance document containing the value to report.  The second argument is the name of the file containing the taxonomy.  This argument can be used to provide a specific taxonomy file. A null value can be passed in which case the taxonomy will be selected based on the _schemaRef_ attribute of the instance document file. A compiled variant will be used if one is available.  
