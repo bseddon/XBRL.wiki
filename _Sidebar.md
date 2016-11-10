@@ -3,7 +3,6 @@
 ### Information
 
 * [[About us]]
-* [[Road map]]
 * [Purpose](/xbrlquery/core#purpose)
 * [Why PHP?](/xbrlquery/core#why-php)
 * [Contributing](../blob/master/CONTRIBUTING.md)
