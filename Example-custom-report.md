@@ -1,4 +1,4 @@
-This example puts it all together and shows how a whole custom report might be created.  The source code for this report - without the detailed comments - can be found here: https://gist.github.com/bseddon/e5a1f962e9b579f522bdd51e5bbbfe98
+This example puts it all together and shows how a whole custom report might be created.  The example code is interspersed with comments which aim to describe what is going on.  The source code for this report - without the detailed comments - can be found here: [source code](https://gist.github.com/bseddon/e5a1f962e9b579f522bdd51e5bbbfe98)
 
 This example illustrates:
 
@@ -311,9 +311,24 @@ This function navigates nodes and prunes and that do not have a 'used' element. 
 
 ### How many columns does the table need to have?
 
+Because each presentation role hosts a hierarchy of nodes, the depth of the node equates to the column in the report.  The root node of each role hierarchy is in column 1.  The childen (in successive report rows) are in column 2.  The children's children in column 3 and so on.
 
+The maximum depth across all roles equals the number of description columns needed.  In addition there will be the number of value columns (year in this example).
+
+The final report will have this kind of layout.
+
+| Heading |          |          |   | Year 1 | Year 2 |
+|---------|----------|----------|---|--------|--------|
+|Root     |          |          |   |  123.11|  234.56|
+|         |Child 1   |          |   |        |        |
+|         |          |Child 1-1 |   |  345.67|  456.78|
+|         |          |Child 1-2 |   |  345.67|  456.78|
+|         |Child 2   |          |   |        |        |
+|         |          |Child 2-1 |   |  345.67|  456.78|
+|         |          |Child 2-2 |   |  345.67|  456.78|
+
+```php
 /**
- * This is the maximum depth of the tree which translates into the number of columns to allow in a table to display the report.
  * The number of columns will be this number plus the number of years.
  * @var int $maxDepth
  */
@@ -333,6 +348,8 @@ foreach ( $roles as $uri => $role )
 	$setDepth( $role['hierarchy'] );
 }
 $maxDepth++;
+```
+
 // Finally its time to render the report
 // There are many ways to do this.  In this case its some simple minded HTML.
 // Things to look out for:
