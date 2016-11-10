@@ -16,6 +16,7 @@
 * [Class and function reference](https://cdn.rawgit.com/xbrlquery/core/master/documentation/index.html)
 * [[Getting started]]
 * [[Compiling]]
+* [[Node]]
 * [[Processing linkbases]]
 * [[Example report]]
 
