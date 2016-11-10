@@ -16,10 +16,12 @@
 * [Class and function reference](https://cdn.rawgit.com/xbrlquery/core/master/documentation/index.html)
 * [[Getting started]]
 * [[Compiling]]
-* [[Taxonomy element]]
-* [[Node]]
-* [[Parents]]
-* [[Paths]]
+* Common arrays
+  * [[Taxonomy element]]
+  * [[Node]]
+  * [[Parents]]
+  * [[Paths]]
+  * [[Tuple element]]
 * [[Processing linkbases]]
 * [[Example report]]
 
