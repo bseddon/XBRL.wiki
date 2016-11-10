@@ -17,6 +17,7 @@
 * [[Getting started]]
 * [[Compiling]]
 * [[Node]]
+* [[Parents]]
 * [[Processing linkbases]]
 * [[Example report]]
 
