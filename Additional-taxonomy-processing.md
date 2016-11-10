@@ -29,3 +29,11 @@ The final step processing the presentation hierarchy is to generate a 'paths' in
 ```
 
 </p></details>
+
+With this index, it is possible to iterate over the elements in an instance document and find the path(s) that denote where in a hierarchy, for example a presentation link base hierarchy, the value should appear.  The identified path string can be parsed to create a set of parts that can allow reporting code to find the applicable nodes directly.
+
+Creating this index does increase the size of the compiled taxonomy significantly but the benefit is a one-time action that has a dramatic effect on the performance of report creation.
+
+**Overriding the presentation linkbase**
+
+Sometimes the presentation linkbase contains errors or is incomplete.  For example, in the UK GAAP taxonomy, the address line information in the Entity-Information or the list of third party roles in the General-Purpose-Contact-Information role is incorrect.  The XBRL includes the function 'getProxyPresentationNodes' function that can be overridden in descendent classes, such as XBRL_UK_GAAP to add and remove nodes and locators.
