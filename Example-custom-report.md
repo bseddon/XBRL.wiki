@@ -103,7 +103,9 @@ Each taxonomy  has a unique namespace defined by the author. Using this code, yo
 In this case what's needed is the taxonomy associated with the instance document's schema file. Note that a reference to the taxonomy is being accessed.  Taxonomies can be big and there is no point having multiple copies in memory or taking the time to copy the array in memory.
 
 ```php
-$instance_taxonomy =& $instance_taxonomy->getTaxonomyForXSD( $instance->getSchemaFilename() );
+$instance_taxonomy =& $instance_taxonomy
+	->getTaxonomyForXSD( $instance->getSchemaFilename()
+);
 ```
 
 ### Work with presentation roles
