@@ -1,0 +1,1 @@
+When a taxonomy author needs to create a new taxonomy they always have the option to start from scratch.  Another option is to extend and existing taxonomy.  This project supports compiling and will automatically use an extension taxonomy if needed.
