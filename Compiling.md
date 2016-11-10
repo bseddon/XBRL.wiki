@@ -2,7 +2,7 @@ A challenge with using XBRL to present an instance document information is the n
 
 <details>
 	<summary>**How to compile a taxonomy?**</summary>
-
+<p>
 It’s pretty straight forward.  The three lines below show how to compile the UK GAAP taxonomy.
 
 ```php
@@ -23,7 +23,7 @@ The compilation process generates a JSON file.  It takes approximately 10 second
 Unlike the original taxonomy which is highly normalized, the in-memory representation of the taxonomy, and the generated JSON, is consistently structured but highly de-normalized.  For example, in the original taxonomy hypercubes and related dimensions/members are defined one time in the definition link base. However, the JSON file the hypercube dimensions and members are assigned to all primary items used in the presentation linkbase to which they apply. 
 
 Processing an instance document against the loaded taxonomy and saving a report in HTML takes a further 390-400ms.  A total of 590-610ms to create a report and save a report.
-
+</p>
 </details>
 
 **What is compiling**
