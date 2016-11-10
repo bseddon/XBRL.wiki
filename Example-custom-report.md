@@ -265,7 +265,9 @@ In a more complete example, it may be good to allow for multiple entries for the
 
 ### Prune nodes
 
-// Prune nodes to which no entries have been assigned (probably most of them)
+Prune nodes to which no entries have been assigned (probably most of them)
+
+```php
 foreach ( $roles as $roleKey => &$role )
 {
 	if ( isset( $role['locators'] ) ) unset( $role['locators'] );
@@ -278,7 +280,11 @@ foreach ( $roles as $roleKey => &$role )
 			unset( $role['hierarchy'][ $headingKey ] );
 			continue;
 		}
-		// This function navigates nodes and prunes and that do not have a 'used' element
+```
+
+This function navigates nodes and prunes and that do not have a 'used' element.  It calls itself recursively to process the tree.
+
+```php
 		$pruneNodes = function( &$nodes ) use( &$pruneNodes )
 		{
 			foreach ( $nodes as $nodeKey => &$node )
@@ -301,6 +307,11 @@ foreach ( $roles as $roleKey => &$role )
 		unset( $roles[ $roleKey ] );
 	}
 }
+```
+
+### How many columns does the table need to have?
+
+
 /**
  * This is the maximum depth of the tree which translates into the number of columns to allow in a table to display the report.
  * The number of columns will be this number plus the number of years.
