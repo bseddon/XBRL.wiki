@@ -17,28 +17,29 @@
 
 <details>
 <summary>Classes</summary><p>
-* [[XBRL]]
-* [[XBRL_Global]]
-* [[Descendant XBRL classes]]
-* [[Extension taxonomies]]
+&nbsp;&nbsp;&nbsp;&nbsp;[[XBRL]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[XBRL_Global]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Descendant XBRL classes]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Extension taxonomies]]
 </p></details>
 
 <details>
 <summary>Common arrays</summary><p>
-  * [[Taxonomy element]]
-  * [[Node]]
-  * [[Parents]]
-  * [[Paths]]
-  * [[Tuple element]]
+&nbsp;&nbsp;&nbsp;&nbsp;[[Taxonomy element]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Node]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Parents]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Paths]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Tuple element]]
 </p></details>
+
 <details>
 <summary>Compiling</summary><p>
-  * [[Compiling]]
-  * [[Processing linkbases]]
-  * [[Additional taxonomy processing]]
+&nbsp;&nbsp;&nbsp;&nbsp;[[Compiling]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Processing linkbases]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Additional taxonomy processing]]
 </p></details>
 
 <details>
 <summary>Examples</summary><p>
-  * [[Example custom report]]
+&nbsp;&nbsp;&nbsp;&nbsp;[[Example custom report]]
 </p></details>
