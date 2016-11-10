@@ -11,7 +11,7 @@ This example illustrates:
 * Prune the presentation roles hierarchy to remove unused nodes
 * Generate an HTML view of the report
 
-### Initializing
+### Initializing the report
 
 The report requires an instance document so the first task is to use the static 'XBRL_Instance::FromInstanceDocument' function.  The function will return 'true' if the load is successful.  In this case the third argument, which is reference argument, will contain a XBRL_Instance instance representing the instance document content.
 
@@ -28,6 +28,8 @@ $result = \XBRL_Instance::FromInstanceDocument(
 );
 ```
 
+### Defining columns
+
 The columns of the report will be based on the years represented by the contexts.  In this example, those contexts containing segment attributes are not needed to the first thing to do is remove them.  
 
 This is done by calling $instance->getContexts(). This returns a **ContextsFilter** instance.  The ContextsFilter class implements function to select contexts in different ways. In this case, the 'NoSegmentContexts' function will be used to restrict the set of contexts to Get a list of the non-segment elements.  This way there are no segments to consider in the report layout.
@@ -40,46 +42,70 @@ $contextsFilter = $instance->getContexts()->NoSegmentContexts();
 $years = $contextsFilter->AllYears();
 ```
 
-// It is normal for an element to be associated with multiple values - for example one for
-// each unique context. Each associated real value is referred to as an 'entry'.
-// When the source of an instance document is an iXBRL submission an element/context value
-// or entry might appear several times because it appeared several times in the original
-// document.  For example, a company name or retained earnings value might appear in the
-// document multiple times and so be attached to the element multiple times even though the
-// resulting entries are no unique. The 'UniqueElementEntries' function allow you to return
-// just unique entries.
+### Selecting elements
+
+It is normal for an element to be associated with multiple values - for example one for each unique context. Each associated real value is referred to as an 'entry'.  When the source of an instance document is an iXBRL submission an element/context value or entry might appear several times because it appeared several times in the original document.
+
+For example, a company name or retained earnings value might appear in the document multiple times and so be attached to the element multiple times even though the resulting entries are no unique. The 'UniqueElementEntries' function allow you to return just unique entries.
+
+```php
 $instance_elements = $instance->getElements()->UniqueElementEntries();
-// Create a set of columns: one for each year.  This OK for an example but in the real world @author Administrator
-// fiscal year could span parts of two calendar years.
+```
+
+### Create report columns
+
+Create a set of columns: one for each year.  This OK for an example but in the real world @author Administrator fiscal year could span parts of two calendar years.
+
+```php
 $report_columns = array();
 foreach ( $years as $year )
 {
-	// In XBRL contexts define the temporal characteristics of elements
-	// $contextsFilter is already filtered to exclude segments.
+```
+
+In XBRL contexts define the temporal characteristics of elements $contextsFilter is already filtered to exclude segments.
+
+```php
 	$contexts = $contextsFilter->ContextsForYear( $year );
-	// Get the elements for the year contexts
+```
+
+Get the elements for the year contexts
+
+```php
 	$report_columns[ $year ] = $instance_elements->ElementByContexts( $contexts )->getElements();
 }
+```
+
+Remove columns for which there are no elements. Presumably this is not a likely occurance.
+
+```php
 foreach ( $report_columns as $year => &$column ) { if ( count( $column ) == 0 ) unset( $report_columns[ $year ] ); }
-// Grab a reference to the taxonomy.  Not strictly necessary but it helps to show some options.
+```
+
+### Access the taxonomy
+
+Grab a reference to the taxonomy.  Not strictly necessary but it helps to show some options.
+
+```php
 $instance_taxonomy =& $instance->getInstanceTaxonomy();
-// Now get the presentation hierarchy.
-// The hierarchy is defined by the taxonomy which is associated with the instance document.
-// But a taxonomy set may contain multiple taxonomies each with their own presentation hierarchies.
-// The taxonomnies may be different because, for example, the entry point for the instance
-// document may not be the same as the entry point for the whole taxonomy.
-// Each taxonomy  has a unique namespace defined by the author. Using this code, you can get
-// any one taxonomy from any other taxonomy by namespace is you know the namespace:
-//
-//		$tax = $instance_taxonomy->getTaxonomyForNamespace( $namespace );
-//
-// In this case what's needed is the taxonomy associated with the instance document's schema file.
-// Note that a reference to the taxonomy is being accessed.  Taxonomies can be big and there is
-// no point having multiple copies in memory or taking the time to copy the array in memory.
+```
+
+Now get the presentation hierarchy. The hierarchy is defined by the taxonomy which is associated with the instance document.  But a taxonomy set may contain multiple taxonomies each with their own presentation hierarchies.  The taxonomies may be different because, for example, the entry point for the instance document may not be the same as the entry point for the whole taxonomy.
+
+Each taxonomy  has a unique namespace defined by the author. Using this code, you can get any one taxonomy from any other taxonomy by namespace is you know the namespace:
+
+	$tax = $instance_taxonomy->getTaxonomyForNamespace( $namespace );
+
+In this case what's needed is the taxonomy associated with the instance document's schema file. Note that a reference to the taxonomy is being accessed.  Taxonomies can be big and there is no point having multiple copies in memory or taking the time to copy the array in memory.
+
+```php
 $instance_taxonomy =& $instance_taxonomy->getTaxonomyForXSD( $instance->getSchemaFilename() );
-// The presentation can use 'roles' to represent different aspects of the financial report such as
-// 'income statement' and 'balance sheet'. Roles and their identifiers are unique to taxonomies.
-// Just by way of example, the report will be restricted to three sections.
+```
+
+### Work with presentation roles
+
+The presentation can use 'roles' to represent different aspects of the financial report such as 'income statement' and 'balance sheet'. Roles and their identifiers are unique to taxonomies. Just by way of example, the report will be restricted to three sections.
+
+```php
 $roles =& $instance_taxonomy->getPresentationRoleRefs( array(
 	'http://www.xbrl-uk.org/ExtendedLinkRoles/AE-Balance-Sheet',
 	'http://www.xbrl-uk.org/ExtendedLinkRoles/AE-Directors-Report',
@@ -87,13 +113,8 @@ $roles =& $instance_taxonomy->getPresentationRoleRefs( array(
 	'http://www.xbrl-uk.org/ExtendedLinkRoles/AE-Notes-to-Accounts',
 	'http://www.xbrl-uk.org/ExtendedLinkRoles/AE-Standard-Information',
 ) );
-/*
-$roles =& $instance_taxonomy->getPresentationRoleRefs( array(
-	'http://www.xbrl.org/uk/role/ProftAndLossAccount',
-	'http://www.xbrl.org/uk/org/role/BalanceSheetStatement',
-	'http://www.xbrl.org/uk/role/CashFlowStatement',
-) );
-*/
+```
+
 // Next its time to assign the values from the instance document elements to the appropriate presentation
 // hierarchy nodes. In this way its possible to output a structured report.
 // Things this block of code illustrates:
