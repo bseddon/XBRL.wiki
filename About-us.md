@@ -6,5 +6,5 @@ Lyquidity liaised with Rivet Software, Inc. (owned by Certent, Inc.) from its in
 
 XBRL is now used extensively by the US SEC, UK HMRC, the Netherland government, the Financial Services Agency of the Japanese Government, the European Banking Authority and many others for collecting regulatory information.
 
-So far the use of XBRL is largely confined to one way regulatory reporting.  We envisage the core benefits of XBRL being used more widely to help organisations share the information needed to plan and budget without huge costs.  If you would like to find out more or would Lyquidity to carry out consulting projects, please get in touch at ….
+So far the use of XBRL is largely confined to one way regulatory reporting.  We envisage the core benefits of XBRL being used more widely to help organisations share the information needed to plan and budget without huge costs.  If you would like to find out more or would Lyquidity to carry out consulting projects, please get in touch at [info-at-xbrlquery.com](info@xbrlquery.com)
 
