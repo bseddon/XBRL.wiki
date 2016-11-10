@@ -71,14 +71,19 @@ In XBRL contexts define the temporal characteristics of elements $contextsFilter
 Get the elements for the year contexts
 
 ```php
-	$report_columns[ $year ] = $instance_elements->ElementByContexts( $contexts )->getElements();
+	$report_columns[ $year ] = $instance_elements
+		->ElementByContexts( $contexts )
+		->getElements();
 }
 ```
 
 Remove columns for which there are no elements. Presumably this is not a likely occurance.
 
 ```php
-foreach ( $report_columns as $year => &$column ) { if ( count( $column ) == 0 ) unset( $report_columns[ $year ] ); }
+foreach ( $report_columns as $year => &$column ) 
+{
+	if ( count( $column ) == 0 ) unset( $report_columns[ $year ] );
+}
 ```
 
 ### Access the taxonomy
@@ -115,45 +120,76 @@ $roles =& $instance_taxonomy->getPresentationRoleRefs( array(
 ) );
 ```
 
-// Next its time to assign the values from the instance document elements to the appropriate presentation
-// hierarchy nodes. In this way its possible to output a structured report.
-// Things this block of code illustrates:
-//	Navigating the hierarchy
-//	Using paths to locate nodes in the hierarchy
-//	Getting the correct text for node based on the preferred label defined in the taxonomy and the language of the instance document
-//	That there can be multiple instance document values per element
-// Process each year in turn
+### Assign instance document values to presentation nodes
+
+Next its time to assign the values from the instance document elements to the appropriate presentation hierarchy nodes. In this way its possible to output a structured report.  Things this block of code illustrates:
+* Navigating the hierarchy
+* Using paths to locate nodes in the hierarchy
+* Getting the correct text for node based on the preferred label defined in the taxonomy and the language of the instance document
+* That there can be multiple instance document values per element
+
+Process each year in turn
+```php
 foreach ( $report_columns as $year => $column )
 {
-	// Each year has a list of elements to which values exist
+```
+
+Each year has a list of elements to which values exist
+
+```php
 	foreach ( $column as $elementKey => $element )
 	{
-		// There could be multiple entries associated with each element
+```
+
+There could be multiple entries associated with each element
+
+```php
 		foreach ( $element as $entryKey => $entry )
 		{
-			// Element values could belong to more than one of the roles.  For example, the retained
-			// earning value might belong to the income statement and the balance sheet sections.
+```
+Element values could belong to more than one of the roles.  For example, the retained earning value might belong to the income statement and the balance sheet sections.
+
+```php
 			foreach ( $roles as $uri => &$role )
 			{
-				// If the element id does not exist in the 'paths' array then the element is not used in the section
+```
+
+If the element id does not exist in the 'paths' array then the element is not used in the section
+
+```php
+
 				if ( ! isset( $role['paths'][ $entry['taxonomy_element']['id'] ] ) )
 					continue;
-				// Paths describe how to find the node for an element.  There may be more
-				// than one path in each section.  In UK GAAP taxonomy shareholder funds
-				// appears under two headings: format 1 and format 2.
+```
+Paths describe how to find the node for an element.  There may be more than one path in each section.  In UK GAAP taxonomy shareholder funds appears under two headings: format 1 and format 2.
+
+```php
 				$paths = $role['paths'][ $entry['taxonomy_element']['id'] ];
-				// Apply the entry to each path
+```
+
+Apply the entry to each path
+
+```php
 				foreach ( $paths as $path )
 				{
-					// Get a reference to the hierarchy
+```
+
+Get a reference to the hierarchy
+
+```php
 					$currentNodes =& $role['hierarchy'];
+
 					// This is working variable to hold the 'current node'
 					if ( isset( $pathNode ) ) unset( $pathNode );
 					$pathsParts = explode( '/', $path );
 					for ( $i = 0; $i < count( $pathsParts ); $i++ )
 					{
+```
+
+Working down the hierarchy using the path components.
+
+```php
 						// Should do error checking here.  There's lots to go wrong.
-						// Working down the hierarchy using the path components.
 						if ( isset( $pathNode ) ) $currentNodes[ $pathsParts[ $i ] ]['parentNode'] =& $pathNode;
 						$pathNode =& $currentNodes[ $pathsParts[ $i ] ];
 						// Get the text for the node if not already retrieved
@@ -161,11 +197,14 @@ foreach ( $report_columns as $year => $column )
 						{
 							$element_xsd = parse_url( $pathNode['label'], PHP_URL_PATH );
 							$key = "$element_xsd#{$pathNode['taxonomy_element']['id']}";
-							$pathNode['text'] = $instance_taxonomy->getTaxonomyDescriptionForId(
-								$key,
-								isset( $pathNode['preferredLabel'] ) ? $pathNode['preferredLabel'] : null,
-								$instance_taxonomy->getDefaultLanguage()
-							);
+							$pathNode['text'] = $instance_taxonomy
+								->getTaxonomyDescriptionForId(
+									$key,
+									isset( $pathNode['preferredLabel'] ) 
+										? $pathNode['preferredLabel']
+										: null,
+									$instance_taxonomy->getDefaultLanguage()
+								);
 							if ( ! $pathNode['text'] )
 							{
 								$pathNode['text'] = $pathNode['label'];
@@ -173,10 +212,12 @@ foreach ( $report_columns as $year => $column )
 						}
 						$currentNodes =& $pathNode['children'];
 					}
-					// $pathnode is now the node to which to add the values
+```
+
+The variable $pathnode is now the node to which to add the values.  If it is valid, mark nodes on the path to the element node as being used. This will be used later to 'prune' unused nodes.
+
+```php
 					if ( ! $pathNode ) continue; // Something went wrong
-					// Mark nodes on the path to the element node as being used
-					// This will be used later to 'prune' unused nodes.
 					$usedNode =& $pathNode;
 					$usedNode['used'] = 'value';
 					while ( isset( $usedNode['parentNode'] ) )
@@ -188,6 +229,11 @@ foreach ( $report_columns as $year => $column )
 						// Flag the path as used
 						$usedNode['used'] = 'path';
 					}
+```
+
+The next step is to assign the instance value (in the $entry variable) to the current node ($pathNode).  Tuple elements are recorded differently in the $entry array so need to be handled differently.
+
+```php
 					if ( \XBRL::isTuple( $pathNode ) )
 					{
 						// OK, got a tuple node so record the entry value in the node
@@ -200,8 +246,10 @@ foreach ( $report_columns as $year => $column )
 						// OK, got a node so record the entry value in the node
 						if ( ! isset( $pathNode['years'] ) )
 							$pathNode['years'] = array();
-						// In a more complete example, it may be good to allow for multiple entries for the element/year
-						// with different contexts.  Open/Close balances might be an example.
+
+```
+In a more complete example, it may be good to allow for multiple entries for the element/year with different contexts.  Open/Close balances might be an example.
+```php
 						$pathNode['years'][ $year ] = $entry;
 					}
 				}
@@ -209,6 +257,11 @@ foreach ( $report_columns as $year => $column )
 		}
 	}
 }
+
+```
+
+### Prune nodes
+
 // Prune nodes to which no entries have been assigned (probably most of them)
 foreach ( $roles as $roleKey => &$role )
 {
