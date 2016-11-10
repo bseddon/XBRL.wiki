@@ -2,6 +2,7 @@ A challenge with using XBRL to present an instance document information is the n
 
 <details>
 	<summary>**How to compile a taxonomy?**</summary><p>
+
 It’s pretty straight forward.  The three lines below show how to compile the UK GAAP taxonomy.
 
 ```php
