@@ -19,6 +19,7 @@
   * [[XBRL]]
   * [[XBRL_Global]]
   * [[Descendant XBRL classes]]
+  * [[Extension taxonomies]]
 * Common arrays
   * [[Taxonomy element]]
   * [[Node]]
