@@ -15,5 +15,6 @@
 * [[Overview]]
 * [Class and function reference](https://cdn.rawgit.com/xbrlquery/core/master/documentation/index.html)
 * [[Getting started]]
+* [[Compiling]]
 * [[Example report]]
 
