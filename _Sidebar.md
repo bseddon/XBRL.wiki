@@ -15,14 +15,14 @@
 * [[Overview]]
 * [Class and function reference](https://cdn.rawgit.com/xbrlquery/core/master/documentation/index.html)
 * [[Getting started]]
-* [[Compiling]]
 * Common arrays
   * [[Taxonomy element]]
   * [[Node]]
   * [[Parents]]
   * [[Paths]]
   * [[Tuple element]]
-* [[Processing linkbases]]
-* [[Additional taxonomy processing]]
+* [[Compiling]]
+  * [[Processing linkbases]]
+  * [[Additional taxonomy processing]]
 * [[Example report]]
 
