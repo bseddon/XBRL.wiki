@@ -15,6 +15,10 @@
 * [[Overview]]
 * [Class and function reference](https://cdn.rawgit.com/xbrlquery/core/master/documentation/index.html)
 * [[Getting started]]
+* Classes
+  * [[XBRL]]
+  * [[XBRL_Global]]
+  * [[Descendant XBRL classes]]
 * Common arrays
   * [[Taxonomy element]]
   * [[Node]]
