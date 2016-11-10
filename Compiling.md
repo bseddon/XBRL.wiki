@@ -57,7 +57,7 @@ XBRL::Compile( $xsd, $namespace, $filename )
 			Read XSD
 			loadTaxonomy()
 
---&gt; loadTaxonomy (recursive)
+--> loadTaxonomy (recursive)
 |		Import Schemas
 |		Index Complex Types
 |		Index Elements
