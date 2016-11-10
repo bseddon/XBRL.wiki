@@ -18,6 +18,7 @@
 * [[Compiling]]
 * [[Node]]
 * [[Parents]]
+* [[Paths]]
 * [[Processing linkbases]]
 * [[Example report]]
 
