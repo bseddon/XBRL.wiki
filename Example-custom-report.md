@@ -21,7 +21,9 @@ The first argument to this function is the name of the instance document contain
  * @var XBRL_Instance $instance
  */
 $instance = null;
-$result = \XBRL_Instance::FromInstanceDocument( "..instance.xml", 'taxonomy.zip', $instance );
+$result = \XBRL_Instance::FromInstanceDocument(
+   "..instance.xml", 'taxonomy.zip', $instance 
+);
 ```
 
 The columns of the report will be based on the years represented by the contexts.  In this example, those contexts containing segment attributes are not needed to the first thing to do is remove them.  
