@@ -40,7 +40,13 @@ means it is named.  At the time of writing the following taxonomy classes which 
 
 The purpose of implementing a descendant is to make sure the taxonomy is processed correctly and that the correct XBRL instance type is created on demand when a request to load a taxonomy schema is received.  This section reviews the customizations you can apply in a descendant class.  There are two classes of customization: those that are mandatory and those that are optional.
 
-**Mandatory**
+##### Mandatory
+
+Make sure the XBRL class is imported.
+
+```php
+require_once('XBRL.php');
+```
 
 The XBRL core implementation is called to load and compile taxonomies so it need to know which concrete instance to create to handle customizations.  
 
@@ -69,3 +75,19 @@ XBRL::add_entry_namespace_to_class_map_entries( $entrypoint_namespaces, "XBRL_UK
 
 XBRL::add_xsd_to_compiled_map_entries( array( "uk-gaap-ae-2009-06-21.xsd" ), "uk-ae" );
 ```
+
+**Constructor**
+
+This is an opportunity to set any specific number formatting options
+
+```php
+public function __construct()
+{
+	parent::__construct();
+
+	// Display numbers with accuracy to 100K as millions to 1 decimal place.
+	$this->setDisplayRoundingFactor( -5, 6, 'm' );
+	$this->setDisplayRoundingFactor( -8, 9, 'b' );
+}
+```
+
