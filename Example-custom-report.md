@@ -353,11 +353,18 @@ foreach ( $roles as $uri => $role )
 $maxDepth++;
 ```
 
-// Finally its time to render the report
-// There are many ways to do this.  In this case its some simple minded HTML.
-// Things to look out for:
-// 	Using the formatting functions.  XBRL descendents can implement formatting rules to format specific element types
-//	Sanitizing text to make sure the correct characters are used
+### Rendering the report
+
+Finally its time to render the report.  There are many ways to do this.  In this case its some simple minded HTML.
+Things to look out for:
+* Using the formatting functions.  XBRL descendents can implement formatting rules to format specific element types
+* Sanitizing text to make sure the correct characters are used
+
+Start by outputting the basic HTML structure including space for styles that will be generated as the report rows and cells are generated.  The table columns are predefined because the number is already known.
+
+Note that at each step the code will try to generate HTML that when viewed in a text editor will be correctly indented.
+
+```php
 ob_start();
 echo "<html>\n" .
 	 "	<head>\n" .
@@ -382,6 +389,11 @@ $totalColumns = $maxDepth + count( $report_columns );
 $classes = array(); // After the report is generated it will contain a list of the classes used to format values
 $emptyRow = str_repeat( "\t", $indent ) . "<td colspan=\"" . count( $report_columns ) . "\"></td>\n";
 $contexts = $contextsFilter->getContexts();
+```
+
+Each presentation role represents a different section of the report so output a header row for the role and display the 'text' value of the role.  Although there are $maxDepth columns, extensive use of the <TD> colspan attribute is made.  In this case the text will always be shown in column 1 and all the description columns will fall into one colspan.
+
+``php
 foreach ( $roles as $uri => &$role )
 {
 	// Output a header for each section
@@ -395,21 +407,36 @@ foreach ( $roles as $uri => &$role )
 	}
 	$indent--;
 	echo str_repeat( "\t", $indent ) . "</tr>\n";
-	// Now output the hierarchy
-	// The pattern is to follow that two <td> tags will be output for each node followed
-	// by one each for the years.  The two node <td> tags will be before and the node.
-	// The 'before' <td> will only be output when the node depth is greater than one.
-	// If the 'before' <td> is output then it will be colspan $node['depth']
-	// The 'node' <td> will contain the text and will always be colspan $maxDepth - $node['depth']
-	$outputNode = function( &$nodes, $offset ) use( &$outputNode, $indent, $maxDepth, &$instance, &$instance_taxonomy, &$report_columns, &$classes, $emptyRow, $contexts )
+''
+
+Now output the hierarchy. The pattern is to follow that two <td> tags will be output for each node followed by one each for the years.  The two node <td> tags will be before and the node. The 'before' <td> will only be output when the node depth is greater than one.
+
+If the 'before' <td> is output then it will be colspan $node['depth'] The 'node' <td> will contain the text and will always be colspan $maxDepth - $node['depth']
+
+The inline function $outputNode contains the code to output rows.  It is called once for each role and then recursively calls itself if a node has children.  On each invocation it renders the node.
+
+```php
+	$outputNode = function( &$nodes, $offset ) 
+		use(	&$outputNode, $indent, $maxDepth, 
+			&$instance, &$instance_taxonomy, 
+			&$report_columns, &$classes, $emptyRow, $contexts
+		   )
 	{
-		// These nodes should be sorted in the order defined in the taxonomy.
+```
+
+The node order is defined by the taxonomy. Regardless of their natural order in the 'children' array they should appear in the recommended order.  This function does that. The order defaults to zero if not defined.
+
+```php
 		uasort( $nodes, function( $a, $b ) {
 			$ordera = isset( $a['order'] ) ? $a['order'] : 0;
 			$orderb = isset( $b['order'] ) ? $b['order'] : 0;
 			return $ordera > $orderb ? 1 : ( $ordera == $orderb ? 0 : -1 );
 		} );
-		// Output each node
+```
+
+Now it's time to render each node
+
+```php
 		foreach ( $nodes as $key => &$node )
 		{
 			if ( ! $instance_taxonomy->displayNode( $node ) )
@@ -423,22 +450,42 @@ foreach ( $roles as $uri => &$role )
 				$indent++;
 				// Output the description.  This will be one or two <td> tags depending upon
 				// the node is at depth zero or not.
-				$text = $node['text'] . ( isset( $node['taxonomy_element']['balance'] ) ? " ({$node['taxonomy_element']['balance']})" : "" );
+				$text = $node['text'] . 
+					( isset( $node['taxonomy_element']['balance'] ) 
+						? " ({$node['taxonomy_element']['balance']})" 
+						: "" 
+					);
 				if ( $node['depth'] === 0 )
 				{
-					echo str_repeat( "\t", $indent ) . "<td colspan=\"" . ( $maxDepth ) . "\">" . $instance_taxonomy->sanitizeText( $text ) . "</td>\n";
+					echo str_repeat( "\t", $indent ) . 
+						"<td colspan=\"" . ( $maxDepth ) . "\">" . 
+							$instance_taxonomy->sanitizeText( $text ) . 
+						"</td>\n";
 				}
 				else
 				{
-					echo str_repeat( "\t", $indent ) . "<td colspan=\"" . ( $node['depth'] - $offset ) . "\"></td>\n";
-					echo str_repeat( "\t", $indent ) . "<td colspan=\"" . ( $maxDepth - $node['depth'] + $offset ) . "\" >" . $instance_taxonomy->sanitizeText( $text ) . "</td>\n";
+					echo str_repeat( "\t", $indent ) . 
+						"<td colspan=\"" . 
+							( $node['depth'] - $offset ) . 
+						"\"></td>\n";
+					echo str_repeat( "\t", $indent ) . 
+						"<td colspan=\"" . 
+							( $maxDepth - $node['depth'] + $offset ) . 
+						"\" >" . 
+						$instance_taxonomy->sanitizeText( $text ) . 
+						"</td>\n";
 				}
-				// Why oh why oh why do tuples have to be so awkward?
+```
+
+Why oh why oh why do tuples have to be so awkward?  Tuples are a legacy of an earlier iteration of XBRL, a time before the dimensions specification existed.  They were an early way to allow taxonomy designers to shoe-horn multiple values into an element.  Although not really used any more, they must be accommodated because they **could** be use.
+
+```php
 				if ( \XBRL::isTuple( $node ) )
 				{
 					if ( ! isset( $node['tuples'] ) )
 					{
-						error_log( "Invalid tuple node '{$taxonomyTuple['name']}' in {$node['taxonomy_element']['id']}" );
+						// Invalid: should log
+
 						echo $emptyRow;
 					}
 					else
