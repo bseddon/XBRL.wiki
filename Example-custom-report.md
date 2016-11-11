@@ -485,7 +485,7 @@ Why oh why oh why do tuples have to be so awkward?  Tuples are a legacy of an ea
 					if ( ! isset( $node['tuples'] ) )
 					{
 						// Invalid: should log
-
+						// For now just output an empty row
 						echo $emptyRow;
 					}
 					else
@@ -493,79 +493,167 @@ Why oh why oh why do tuples have to be so awkward?  Tuples are a legacy of an ea
 						$values = array();
 						$description = null;
 						// Loop over the tuples valid for the element of this node
-						foreach ( $node['taxonomy_element']['tuple_elements'] as $taxonomyTupleKey => $taxonomyTuple )
+						foreach ( $node['taxonomy_element']['tuple_elements'] 
+							  as $taxonomyTupleKey => $taxonomyTuple )
 						{
 							// The tuple may not exist in the instance document
-							if ( ! isset( $node['tuples'][ $taxonomyTuple['name'] ] ) ) continue;
-							// OK it does so find each $taxonomyTuple['name'] in $node['tuples']
-							// This is more complicated that it should be.  Sometimes each element of a tuple is
-							// self-contained: the decription is the text label and the value is the value.  However,
-							// sometimes the tuples come as a pair of elements, the value of one element being the
-							// description while the value of the other is the value of the pair.
-							foreach ( $node['tuples'][ $taxonomyTuple['name'] ] as $index => $tuple_element )
+							if ( ! isset( $node['tuples'][ $taxonomyTuple['name'] ] ) )
+								continue;
+```
+OK a tuple does exist so find each $taxonomyTuple['name'] in $node['tuples']. This is more complicated than it should be.  Sometimes each element of a tuple is self-contained: the description is the text label and the value is the value. It might look like this:
+
+|Name    |Value     |
+|--------|----------|
+|Director|Mr Johnson|
+
+However, sometimes the tuples come as a pair of elements, the value of one element being the description while the value of the other is the value of the pair.  It might look like this:
+
+|Name    |Value     |
+|--------|----------|
+|Role    |Director  |
+|Name    |Mr Johnson|
+
+Both alternatives must be accommodated.
+
+```php
+							foreach ( $node['tuples'][ $taxonomyTuple['name'] ] 
+								  as $index => $tuple_element )
 							{
 								/**
 								 * @var XBRL $tuple_taxonomy
 								 */
-								$tuple_taxonomy = $instance_taxonomy->getTaxonomyForNamespace( $taxonomyTuple['namespace'] );
+								$tuple_taxonomy = $instance_taxonomy
+									->getTaxonomyForNamespace(
+										$taxonomyTuple['namespace']
+									);
 								if ( ! $tuple_taxonomy )
 								{
-									echo "Cannot find taxonomy instance for namespace '{$taxonomyTuple['namespace']}'\n";
+```
+Cannot find taxonomy instance for namespace $taxonomyTuple['namespace'] so continue
+```php
 									continue;
 								}
-								if ( ! isset( $contexts[ $tuple_element['contextRef'] ] ) ) continue;
-								$treatAsLabel = $tuple_taxonomy->treatAsLabel( $tuple_element['taxonomy_element']['id'] );
-								$treatAsText = $tuple_taxonomy->treatAsText( $tuple_element['taxonomy_element']['id'], \XBRL_Instance::getElementType( $tuple_element ) );
+								if ( ! isset( $contexts[ $tuple_element['contextRef'] ] ) )
+									continue;
+								$treatAsLabel = $tuple_taxonomy->treatAsLabel(
+									$tuple_element['taxonomy_element']['id'] 
+								);
+								$treatAsText = $tuple_taxonomy->treatAsText( 
+									$tuple_element['taxonomy_element']['id'],
+									\XBRL_Instance::getElementType( $tuple_element ) 
+								);
 								$type = \XBRL_Instance::getElementType( $tuple_element );
 								$class = str_replace( ":", "-", $type );
 								if ( ! isset( $classes[ $class ] ) )
-									$classes[ $class ] = $instance_taxonomy->valueAlignment( $type, $instance );
+									$classes[ $class ] = $instance_taxonomy
+									->valueAlignment( $type, $instance );
 								if ( $treatAsLabel )
 								{
-									$description = $instance_taxonomy->sanitizeText( trim( $tuple_element['value'] ), $type );
+									$description = $instance_taxonomy
+										->sanitizeText( trim(
+											 $tuple_element['value'] 
+										), $type );
 									continue;
 								}
 								else if ( $description === null )
 								{
-									$description = $tuple_taxonomy->getTaxonomyDescriptionForId( $tuple_element['taxonomy_element']['id'] );
+									$description = $tuple_taxonomy
+										->getTaxonomyDescriptionForId(
+										$tuple_element['taxonomy_element']['id']
+										 );
 								}
 								$values[ $tuple_element['contextRef'] ] = array(
-									'value'	  => $instance_taxonomy->sanitizeText( ( $treatAsText ? trim( $tuple_element['value'] ) : $instance_taxonomy->formattedValue( $tuple_element, $instance ) ), $type ),
+									'value'	  => $instance_taxonomy
+										->sanitizeText( 
+											( $treatAsText 
+												? trim( 
+												  $tuple_element['value'] 
+												  ) 
+												: $instance_taxonomy
+												->formattedValue(
+												$tuple_element,$instance 
+												)
+											), $type 
+										),
 									'element' => $tuple_element,
 								);
 							}
 						}
-						// Output all the values
-						echo str_repeat( "\t", $indent ) . "<td class=\"tuple\" colspan=\"" . count( $report_columns ) . "\" >" .
-							"$description<br/>".
-							implode( "<br/>", array_reduce( $values, function( $carry, $value ) { $carry[] = $value['value'] ; return $carry; }, array() ) ) .
-							"</td>\n";
+```
+
+Output all the tuple values computed
+
+```php
+						echo str_repeat( "\t", $indent ) . 
+						     "<td class=\"tuple\" colspan=\"" . 
+							  count( $report_columns ) . 
+						     "\" >" .
+						     "$description<br/>".
+						     implode( 
+							"<br/>", 
+							array_reduce( 
+								$values, 
+								function( $carry, $value ) {
+									$carry[] = $value['value'] ; 
+									return $carry; 
+								}, array() 
+							) 
+						     ) .
+						     "</td>\n";
 					}
 				}
 				else
+
+```
+
+In this section the element is not a tuple.  Make sure there is an node element called 'years'.  This was set much earlier when the instance document values were being assigned to node.
+
+```php
 				if ( isset( $node['years'] ) )
 				{
 					$type = \XBRL_Instance::getElementType( $node );
 					$class = str_replace( ":", "-", $type );
 					if ( ! isset( $classes[ $class ] ) )
-						$classes[ $class ] = $instance_taxonomy->valueAlignment( $type, $instance );
-					$treatAsText = $instance_taxonomy->treatAsText( $node['taxonomy_element']['id'], \XBRL_Instance::getElementType( $node ) );
+						$classes[ $class ] = $instance_taxonomy
+							->valueAlignment( $type, $instance );
+					$treatAsText = $instance_taxonomy
+							->treatAsText( 
+								$node['taxonomy_element']['id'],
+								\XBRL_Instance::getElementType( $node )
+							);
+
 					if ( $treatAsText )
 					{
 						$entry = reset( $node['years'] );
-						echo str_repeat( "\t", $indent ) . "<td class=\"$class\" colspan=\"" . count( $report_columns ) . "\" >" .
-							 $instance_taxonomy->sanitizeText( $instance_taxonomy->formattedValue( $entry, $instance ), $type ) .
-							 "</td>\n";
+						echo str_repeat( "\t", $indent ) . 
+						     "<td class=\"$class\" colspan=\"" . 
+						     count( $report_columns ) . 
+						     "\" >" .
+						     $instance_taxonomy
+							->sanitizeText( 
+								$instance_taxonomy
+									->formattedValue( 
+										$entry, $instance 
+									), $type 
+							) .
+						    "</td>\n";
 					}
 					else
 					{
 						foreach ( $report_columns as $year => $column )
 						{
 							$entry = $node['years'][ $year ];
-							echo str_repeat( "\t", $indent ) . "<td class=\"$class\" >" .
+							echo str_repeat( "\t", $indent ) . 
+							     "<td class=\"$class\" >" .
 							(
 								isset( $node['years'][ $year ] )
-									? $instance_taxonomy->sanitizeText( $instance_taxonomy->formattedValue( $entry, $instance ), $type )
+									? $instance_taxonomy
+									  ->sanitizeText( 
+										$instance_taxonomy
+											->formattedValue(
+												$entry, $instance
+											), $type
+									  )
 									: ""
 							) . "</td>\n";
 						}
@@ -582,16 +670,36 @@ Why oh why oh why do tuples have to be so awkward?  Tuples are a legacy of an ea
 			$outputNode( $node['children'], $offset );
 		}
 	};
+```
+
+This is how the $outputNode function defined above is called.  The presentation node hierarchy is passed.
+
+```php
 	$outputNode( $role['hierarchy'], 0 );
 }
+```
+
+Finally, the foot of the table is rendered to close our the report
+
+```php
 echo "			<tbody>\n" .
 	 "		</table>\n" .
 	 "	<body>\n" .
 	 "<html>\n";
+```
+
+As the rows were generated style classes were created to allow control over the different value types using CSS.  Now they can be added to the HTML <head>.
+
+```php
 $styles = array();
 foreach ( $classes as $class => $alignment )
 {
 	$styles[] = "tr td.$class { text-align: $alignment; }";
 }
+```
+
+Now the report is rendered as HTML, the only thing remaining is to save it to file.
+
+```php
 $html = ob_get_clean();
 file_put_contents( "example-report.html", str_replace( "%styles", implode( "\n" .str_repeat( "\t", 3 ) , $styles ), $html ) );
