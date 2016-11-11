@@ -448,7 +448,8 @@ Now it's time to render each node
 			{
 				echo str_repeat( "\t", $indent ) . "<tr>\n";
 				$indent++;
-				// Output the description.  This will be one or two <td> tags depending upon
+				// Output the description.  
+				// This will be one or two <td> tags depending upon
 				// the node is at depth zero or not.
 				$text = $node['text'] . 
 					( isset( $node['taxonomy_element']['balance'] ) 
