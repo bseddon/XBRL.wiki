@@ -667,7 +667,8 @@ In this section the element is not a tuple.  Make sure there is an node element 
 				$indent--;
 				echo str_repeat( "\t", $indent ) . "</tr>\n";
 			}
-			if ( ! isset( $node['children'] ) || count( $node['children'] ) == 0 ) continue;
+			if ( ! isset( $node['children'] ) || count( $node['children'] ) == 0 ) 
+				continue;
 			$outputNode( $node['children'], $offset );
 		}
 	};
