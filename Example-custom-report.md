@@ -393,7 +393,7 @@ $contexts = $contextsFilter->getContexts();
 
 Each presentation role represents a different section of the report so output a header row for the role and display the 'text' value of the role.  Although there are $maxDepth columns, extensive use of the <TD> colspan attribute is made.  In this case the text will always be shown in column 1 and all the description columns will fall into one colspan.
 
-``php
+```php
 foreach ( $roles as $uri => &$role )
 {
 	// Output a header for each section
@@ -407,11 +407,11 @@ foreach ( $roles as $uri => &$role )
 	}
 	$indent--;
 	echo str_repeat( "\t", $indent ) . "</tr>\n";
-''
+```
 
-Now output the hierarchy. The pattern is to follow that two <td> tags will be output for each node followed by one each for the years.  The two node <td> tags will be before and the node. The 'before' <td> will only be output when the node depth is greater than one.
+Now output the hierarchy. The pattern is to follow that two \<td\> tags will be output for each node followed by one each for the years.  The two node \<td\> tags will be before and the node. The 'before' \<td\> will only be output when the node depth is greater than one.
 
-If the 'before' <td> is output then it will be colspan $node['depth'] The 'node' <td> will contain the text and will always be colspan $maxDepth - $node['depth']
+If the 'before' \<td\> is output then it will be colspan $node['depth'] The 'node' \<td\> will contain the text and will always be colspan $maxDepth - $node['depth']
 
 The inline function $outputNode contains the code to output rows.  It is called once for each role and then recursively calls itself if a node has children.  On each invocation it renders the node.
 
