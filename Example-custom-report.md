@@ -704,4 +704,11 @@ Now the report is rendered as HTML, the only thing remaining is to save it to fi
 
 ```php
 $html = ob_get_clean();
-file_put_contents( "example-report.html", str_replace( "%styles", implode( "\n" .str_repeat( "\t", 3 ) , $styles ), $html ) );
+file_put_contents( 
+	"example-report.html",
+	str_replace(
+		"%styles", 
+		implode( "\n" .str_repeat( "\t", 3 ), $styles ), 
+		$html
+	)
+);
