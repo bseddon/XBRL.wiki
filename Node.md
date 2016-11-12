@@ -48,7 +48,7 @@ In a strictly object-oriented implementation a node would be implemented in a cl
 		</tr>
 		<tr>
 			<td>children</td>
-			<td></td>
+			<td>If it exists, this element contains an array child nodes.</td>
 		</tr>
 		<tr>
 			<td>nodeclass</td>
@@ -60,3 +60,5 @@ In a strictly object-oriented implementation a node would be implemented in a cl
 		</tr>
 	</tbody>
 </table>
+
+See this [example of navigating a node tree](navigating_node_tree).
