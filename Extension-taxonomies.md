@@ -10,7 +10,11 @@ This variant of the compile process first loads the extension taxonomy to interr
 * @return boolean|XBRL <false, XBRL>
 
 ```php
-public static function compileExtensionXSD( $taxonomy_file, $namespace = null, $output_basename = null )
+XBRL::ompileExtensionXSD( 
+	$taxonomy_file, 
+	$namespace = null, 
+	$output_basename = null 
+);
 ```
 
 ###Loading
@@ -22,5 +26,8 @@ A special function is available to load a compiled extension taxonomy. This func
 * @return boolean|XBRL The loaded taxonomy or or false
 
 ```php
-public static function loadExtensionXSD( $taxonomy_file, $namespace = null )
+XBRL::loadExtensionXSD( 
+	$taxonomy_file, 
+	$namespace = null
+)
 ```
