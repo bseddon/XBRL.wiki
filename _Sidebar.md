@@ -36,6 +36,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Compiling]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Processing linkbases]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Additional taxonomy processing]]
+&nbsp;&nbsp;&nbsp;&nbsp;[[Extension taxonomies]]
 </p></details>
 
 <details>
