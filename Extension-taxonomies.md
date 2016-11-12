@@ -9,7 +9,7 @@ This variant of the compile process first loads the extension taxonomy to interr
 * @param string $output_basename A name to use as the base for output files. 'xxx' will result in 'xxx.zip' and 'xxx.json' output files. If a name is not supplied, the basename of the schema file will be used.
 * @return boolean|XBRL <false, XBRL>
 
-'''php
+```php
 public static function compileExtensionXSD( $taxonomy_file, $namespace = null, $output_basename = null )
 ```
 
