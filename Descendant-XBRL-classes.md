@@ -72,7 +72,8 @@ public function __construct()
 
 The XBRL class implements several functions descendant classes can implement to modify how taxonomies are processed.
 
-**afterMainTaxonomy**
+<details>
+<summary>**afterMainTaxonomy**<summary><p>
 
 Provides an opportunity for a descendant class implemenentation to take action when the main taxonomy is loaded
 
@@ -81,8 +82,11 @@ protected function afterMainTaxonomy()
 {
 }
 ```
+<p></details>
 
-**beforeDimensionalPruned**
+
+<details>
+<summary>**beforeDimensionalPruned**<summary><p>
 
 This function is overridden to prevent dimensions being removed from presentation linkode.  Generally dimensions are not useful in presentation linkbases.
 
@@ -96,8 +100,10 @@ protected function beforeDimensionalPruned( $dimensionalNode, &$parentNode )
 	return parent::beforeDimensionalPruned( $dimensionalNode, $parentNode );
 }
 ```
+<p></details>
 
-**importSchema**
+<details>
+<summary>**importSchema**<summary><p>
 
 This allows a descendant to add extra schemas.  For example, in the US GAAP implementation import schema is overrridden to import currency and country schemas which are referenced but not imported by us-types-2015-01-31.xsd
 
@@ -111,8 +117,10 @@ protected function importSchema( $schemaLocation, $depth = 0, $mainSchema = fals
 	parent::importSchema( $schemaLocation, $depth, $mainSchema );
 }
 ```
+<p></details>
 
-**getValidDimensionMembersForNode**
+<details>
+<summary>**getValidDimensionMembersForNode**<summary><p>
 
 Provides this implementation an opportunity to provide a list of valid dimension members for a node. Doing this allows the use of elements in an instance document to be disambiguated. This function will be overridden in descendants.
 
@@ -126,7 +134,10 @@ public function getValidDimensionMembersForNode( $node, $ancestors )
 	return parent::getValidDimensionMembersForNode( $node, $ancestors );
 }
 ```
-**sanitizeText**
+<p></details>
+
+<details>
+<summary>**sanitizeText**<summary><p>
 
 This function provides an opportunity for a taxonomy to sanitize and/or translate a string
 
@@ -141,8 +152,10 @@ public function sanitizeText( $text, $type = null, $language = null )
 	return parent::sanitizeText( $text, $type = null, $language = null );
 }
 ```
+<p></details>
 
-**formattedValue**
+<details>
+<summary>**formattedValue**<summary><p>
 
 Returns the value of $elemment formatted according to the type defined in the taxonomy
 
@@ -155,8 +168,10 @@ public function formattedValue( $element, $instance = null )
 	return parent::formattedValue( $element, $instance );
 }
 ```
+<p></details>
 
-**getDefaultCurrency**
+<details>
+<summary>**getDefaultCurrency**<summary><p>
 
 Get the default currency
 
@@ -166,8 +181,10 @@ public function getDefaultCurrency()
 	return "USD";
 }
 ```
+<p></details>
 
-**excludeFromOutput**
+<details>
+<summary>**excludeFromOutput**<summary><p>
 
 Returns True if the $key is for a row that should be excluded from a report.
 
@@ -181,8 +198,10 @@ public function excludeFromOutput( $key, $type = null )
 	return parent::excludeFromOutput( $key, $type );
 }
 ```
+<p></details>
 
-**treatAsText**
+<details>
+<summary>**treatAsText**<summary><p>
 
 Returns true if the element value with the $key is defined as one to display as text
 
@@ -196,8 +215,10 @@ public function treatAsText( $key, $type )
 	return parent::treatAsText( $key, $type );
 }
 ```
+<p></details>
 
-**treatAsLabel**
+<details>
+<summary>**treatAsLabel**<summary><p>
 
 Returns true if the element value with the $key is defined as one that should be used as a label - usually in tuple
 
@@ -210,8 +231,10 @@ public function treatAsLabel( $key )
 	return parent::treatAsText( $key );
 }
 ```
+<p></details>
 
-**getProxyPresentationNodes**
+<details>
+<summary>**getProxyPresentationNodes**<summary><p>
 
 Returns an array of locator(s) and corresponding presentation arc(s) that will be substituted for the $from in the $role
 
@@ -224,8 +247,10 @@ public function getProxyPresentationNodes( $roleUri )
 	return parent::getProxyPresentationNodes( $roleUri );
 }
 ```
+<p></details>
 
-**useAllRoles**
+<details>
+<summary>**useAllRoles**<summary><p>
 
 Whether all roles should be used when collecting primary items,
 
@@ -237,8 +262,10 @@ protected function useAllRoles()
 	return parent::useAllRoles();
 }
 ```
+<p></details>
 
-**primaryItemsAllowed**
+<details>
+<summary>**primaryItemsAllowed**<summary><p>
 
 Provides a descendant implementation a chance to define whether or not primary items are allowed for a node in a presentation hierarchy. In US-GAAP taxonomies, primary items are only relevant when there is a statement table.  Without this check, invalid hypercubes and dimensions can be added.
 
@@ -252,8 +279,10 @@ protected function primaryItemsAllowed( $nodes, $roleRefKey )
 	return parent::primaryItemsAllowed( $nodes, $roleRefKey );
 }
 ```
+<p></details>
 
-**accumulateCommonHypercubesForNode**
+<details>
+<summary>**accumulateCommonHypercubesForNode**<summary><p>
 
 Provides a descendant implementation a chance to define whether or not common hypercubes should be accumulated for a node.
 
@@ -267,8 +296,10 @@ protected function accumulateCommonHypercubesForNode( $node, $roleRefKey )
 	return parent::accumulateCommonHypercubesForNode( $node, $roleRefKey );
 }
 ```
+<p></details>
 
-**displayNode**
+<details>
+<summary>**displayNode**<summary><p>
 
 Return false if the node should not be displayed.  May delegate to the taxonomy instance.
 
@@ -281,8 +312,10 @@ public function displayNode( $node )
 	return return parent::displayNode( $node );
 }
 ```
+<p></details>
 
-**valueAlignmentForNamespace**
+<details>
+<summary>**valueAlignmentForNamespace**<summary><p>
 
 Gets the alignment for the element based on the type
 
@@ -296,8 +329,10 @@ public function valueAlignmentForNamespace( $namespace, $name )
 	return parent::valueAlignmentForNamespace( $namespace, $name );
 }
 ```
+<p></details>
 
-**getTaxonomyDescriptionForId**
+<details>
+<summary>**getTaxonomyDescriptionForId**<summary><p>
 
 Returns a description for an element identified by href
 
@@ -312,3 +347,4 @@ public function getTaxonomyDescriptionForId( $href, $roles = null, $lang = null 
 	return parent::getTaxonomyDescriptionForId( $href, $roles, $lang );
 }
 ```
+<p></details>
