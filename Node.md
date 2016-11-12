@@ -61,4 +61,4 @@ In a strictly object-oriented implementation a node would be implemented in a cl
 	</tbody>
 </table>
 
-See this [example of navigating a node tree](navigating-node-tree).
+See this [example of navigating a node tree](Navigating-node-tree).
