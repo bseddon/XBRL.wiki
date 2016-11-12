@@ -2,45 +2,21 @@ While use of the object-oriented features of PHP takes a back seat to arrays for
 
 An example is the implementation of specific taxonomy support.  The [XBRL](XBRL) class handles most of of the requirements of all taxonomies but there can be some taxonomy specific features or omissions than need to be plugged. For example, the namespaces used are likely to be different as is the file structure of the taxonomies.</p>
 
-<p>Even if the core XBRL class handles the needs of a specific taxonomy, having class for that taxonomy 
-means it is named.  At the time of writing the following taxonomy classes which inherit from XBRL have been created:</p>
+Even if the core XBRL class handles the needs of a specific taxonomy, having class for that taxonomy 
+means it is named.  At the time of writing the following taxonomy classes which inherit from XBRL have been created
 
-<table>
-	<colgroup>
-		<col width="140px" />
-		<col width="auto" />
-	</colgroup>
-	<thead>
-		<tr>
-			<th>Class</th>
-			<th>Comment</th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td>XBRL_UK_GAAP</td>
-			<td>UK GAAP taxonomy implementation</td>
-		</tr>
-		<tr>
-			<td>XBRL_UK_FRC</td>
-			<td>xbrl.frc.org.uk (2014) implementation</td>
-		</tr>
-		<tr>
-			<td>XBRL_UK_AE</td>
-			<td>UK Companies House Audit Exempt taxonomy</td>
-		</tr>
-		<tr>
-			<td>XBRL_US_GAAP_2015</td>
-			<td>Main US GAAP (SEC) taxonomy</td>
-		</tr>
-	</tbody>
-</table>
+|Class            |Comment|
+|-----------------|-------|
+|XBRL_UK_GAAP     |UK GAAP taxonomy implementation|
+|XBRL_UK_FRC      |xbrl.frc.org.uk (2014) implementation|
+|XBRL_UK_AE       |UK Companies House Audit Exempt taxonomy|
+|XBRL_US_GAAP_2015|Main US GAAP (SEC) taxonomy|
 
-### Creating a descendant class
+###Creating a descendant class
 
 The purpose of implementing a descendant is to make sure the taxonomy is processed correctly and that the correct XBRL instance type is created on demand when a request to load a taxonomy schema is received.  This section reviews the customizations you can apply in a descendant class.  There are two classes of customization: those that are mandatory and those that are optional.
 
-#### Mandatory
+####Mandatory
 
 Make sure the XBRL class is imported.
 
@@ -91,12 +67,15 @@ public function __construct()
 }
 ```
 
+
 ### Optional
 
 The XBRL class implements several functions descendant classes can implement to modify how taxonomies are processed.
 
-** afterMainTaxonomy
+**afterMainTaxonomy**
+
 Provides an opportunity for a descendant class implemenentation to take action when the main taxonomy is loaded
+
 ```php
 protected function afterMainTaxonomy()
 {
@@ -131,162 +110,205 @@ protected function importSchema( $schemaLocation, $depth = 0, $mainSchema = fals
 {
 	parent::importSchema( $schemaLocation, $depth, $mainSchema );
 }
+```
 
-/**
- * Provides this implementation an opportunity to provide a list of valid dimension members for a node
- * Doing this allows the use of elements in an instance document to be disambiguated.
- * This function will be overridden in descendents
- * @param array $node The node of the element being processed
- * @param array $ancestors An array containing the ids of the nodes leading to and including the current node
- * @return array Returns an empty array
- */
+**getValidDimensionMembersForNode**
+
+Provides this implementation an opportunity to provide a list of valid dimension members for a node. Doing this allows the use of elements in an instance document to be disambiguated. This function will be overridden in descendants.
+
+* @param array $node The node of the element being processed
+* @param array $ancestors An array containing the ids of the nodes leading to and including the current node
+* @return array Returns an empty array
+
+```php
 public function getValidDimensionMembersForNode( $node, $ancestors )
 {
 	return parent::getValidDimensionMembersForNode( $node, $ancestors );
 }
+```
+**sanitizeText**
 
-/**
- * This function provides an opportunity for a taxonomy to sanitize and/or translate a string
- *
- * @param string $text The text to be sanitized
- * @param string $type An optional element type such as num:integer
- * @param string $language An optional language locale
- * @return string The sanitized string
- */
+This function provides an opportunity for a taxonomy to sanitize and/or translate a string
+
+* @param string $text The text to be sanitized
+* @param string $type An optional element type such as num:integer
+* @param string $language An optional language locale
+* @return string The sanitized string
+
+```php
 public function sanitizeText( $text, $type = null, $language = null )
 {
 	return parent::sanitizeText( $text, $type = null, $language = null );
 }
+```
 
-/**
- * Returns the value of $elemment formatted according to the type defined in the taxonomy
- * @param array $element A representation of an element from an instance document
- * @param XBRL_Instance $instance An instance of an instance class related to the $element
- */
+**formattedValue**
+
+Returns the value of $elemment formatted according to the type defined in the taxonomy
+
+* @param array $element A representation of an element from an instance document
+* @param XBRL_Instance $instance An instance of an instance class related to the $element
+
+```php
 public function formattedValue( $element, $instance = null )
 {
 	return parent::formattedValue( $element, $instance );
 }
+```
 
-/**
- * Get the default currency
- */
+**getDefaultCurrency**
+
+Get the default currency
+
+```php
 public function getDefaultCurrency()
 {
 	return "USD";
 }
+```
 
-/**
- * Returns True if the $key is for a row that should be excluded.
- * Overloads the implementation in XBRL
- * @param string $key The key to lookup to determine whether the row should be excluded
- * @param string $type The type of the item being tested (defaults to null)
- * @return boolean
- */
+**excludeFromOutput**
+
+Returns True if the $key is for a row that should be excluded from a report.
+
+* @param string $key The key to lookup to determine whether the row should be excluded
+* @param string $type The type of the item being tested (defaults to null)
+* @return boolean
+
+```php
 public function excludeFromOutput( $key, $type = null )
 {
 	return parent::excludeFromOutput( $key, $type );
 }
+```
 
-/**
- * Returns true if the element value with the $key is defined as one to display as text
- * Can be overridden in a descendent.
- * @param string $key The key to lookup to determine whether the row should be treated as text
- * @param string $type The type of the element
- * @return boolean Defaults to false
- */
+**treatAsText**
+
+Returns true if the element value with the $key is defined as one to display as text
+
+* @param string $key The key to lookup to determine whether the row should be treated as text
+* @param string $type The type of the element
+* @return boolean Defaults to false
+
+```php
 public function treatAsText( $key, $type )
 {
 	return parent::treatAsText( $key, $type );
 }
+```
 
-/**
- * Returns true if the element value with the $key is defined as one that should be used as a label - usually in tuple
- * Can be overridden in a descendent.
- * @param string $key The key to lookup to determine whether the row should be treated as a label
- * @return boolean Defaults to false
- */
+**treatAsLabel**
+
+Returns true if the element value with the $key is defined as one that should be used as a label - usually in tuple
+
+* @param string $key The key to lookup to determine whether the row should be treated as a label
+* @return boolean Defaults to false
+
+```php
 public function treatAsLabel( $key )
 {
 	return parent::treatAsText( $key );
 }
+```
 
-/**
- * Returns an array of locator(s) and corresponding presentation arc(s) that will be substituted for the $from in the $role
- *
- * Overrides XBRL to modify the presentation link base hierarchy.
- *
- * @param string $roleUri A role Uri to identify the base presentation link base being modified.
- * @return array An array of locators and links
- */
+**getProxyPresentationNodes**
+
+Returns an array of locator(s) and corresponding presentation arc(s) that will be substituted for the $from in the $role
+
+* @param string $roleUri A role Uri to identify the base presentation link base being modified.
+* @return array An array of locators and links
+
+```php
 public function getProxyPresentationNodes( $roleUri )
 {
 	return parent::getProxyPresentationNodes( $roleUri );
 }
+```
 
-/**
- * Whether all roles should be used when collecting primary items,
- * @return bool True if all roles are to be used as the basis for collecting primary items
- */
+**useAllRoles**
+
+Whether all roles should be used when collecting primary items,
+
+* @return bool True if all roles are to be used as the basis for collecting primary items
+
+```php
 protected function useAllRoles()
 {
 	return parent::useAllRoles();
 }
+```
 
-/**
- * Provides a descendant implementation a chance to define whether or not primary items are allowed for a node in a presentation hierarchy
- * In US-GAAP taxonomies, primary items are only relevant when there is a statement table.  Without this check, invalid hypercubes and
- * dimensions can be added.
- * @param array $nodes An array of presentation hierarchy nodes
- * @param string $roleRefKey
- * @return bool True if primary items are allow (default: true)
- */
+**primaryItemsAllowed**
+
+Provides a descendant implementation a chance to define whether or not primary items are allowed for a node in a presentation hierarchy. In US-GAAP taxonomies, primary items are only relevant when there is a statement table.  Without this check, invalid hypercubes and dimensions can be added.
+
+* @param array $nodes An array of presentation hierarchy nodes
+* @param string $roleRefKey
+* @return bool True if primary items are allow (default: true)
+
+```php
 protected function primaryItemsAllowed( $nodes, $roleRefKey )
 {
 	return parent::primaryItemsAllowed( $nodes, $roleRefKey );
 }
+```
 
-/**
- * Provides a descendant implementation a chance to define whether or not common hypercubes should be accumulated for a node.
- * @param array $nodes An array of presentation hierarchy nodes
- * @param string $roleRefKey
- * @return bool True if primary items are allow (default: true)
- */
+**accumulateCommonHypercubesForNode**
+
+Provides a descendant implementation a chance to define whether or not common hypercubes should be accumulated for a node.
+
+* @param array $nodes An array of presentation hierarchy nodes
+* @param string $roleRefKey
+* @return bool True if primary items are allow (default: true)
+
+```php
 protected function accumulateCommonHypercubesForNode( $node, $roleRefKey )
 {
 	return parent::accumulateCommonHypercubesForNode( $node, $roleRefKey );
 }
+```
 
-/**
- * Return false if the node should not be displayed.  May delegate to the taxonomy instance.
- * @param array $node
- * @return bool
- */
+**displayNode**
+
+Return false if the node should not be displayed.  May delegate to the taxonomy instance.
+
+* @param array $node
+* @return bool
+
+```php
 public function displayNode( $node )
 {
 	return return parent::displayNode( $node );
 }
+```
 
-/**
- * Gets the alignment for the element based on the type
- * @param string $namespace
- * @param string $name
- * @return string The alignment to use
- */
+**valueAlignmentForNamespace**
+
+Gets the alignment for the element based on the type
+
+* @param string $namespace
+* @param string $name
+* @return string The alignment to use
+
+```php
 public function valueAlignmentForNamespace( $namespace, $name )
 {
 	return parent::valueAlignmentForNamespace( $namespace, $name );
 }
+```
 
-/**
- * Returns a description for an element identified by href
- * @param string $href  The id of the element for which a description is to be retrieved.  If only the fragment is provided, its assumed to be from the current taxonomy.
- * @param null|array[string] (optional) $roles If true include the element text in the result.  If the argument is an array it will be an array of preferred labels.
- * @param null|string $lang (optional) a language locale
- * @return bool|string A description string or false
- */
+**getTaxonomyDescriptionForId**
+
+Returns a description for an element identified by href
+
+* @param string $href  The id of the element for which a description is to be retrieved.  If only the fragment is provided, its assumed to be from the current taxonomy.
+* @param null|array[string] (optional) $roles If true include the element text in the result.  If the argument is an array it will be an array of preferred labels.
+* @param null|string $lang (optional) a language locale
+* @return bool|string A description string or false
+
+```php
 public function getTaxonomyDescriptionForId( $href, $roles = null, $lang = null )
 {
 	return parent::getTaxonomyDescriptionForId( $href, $roles, $lang );
 }
-
+```
