@@ -73,7 +73,7 @@ public function __construct()
 The XBRL class implements several functions descendant classes can implement to modify how taxonomies are processed.
 
 <details>
-<summary>**afterMainTaxonomy**<summary><p>
+<summary>**afterMainTaxonomy**</summary><p>
 
 Provides an opportunity for a descendant class implemenentation to take action when the main taxonomy is loaded
 
@@ -86,7 +86,7 @@ protected function afterMainTaxonomy()
 
 
 <details>
-<summary>**beforeDimensionalPruned**<summary><p>
+<summary>**beforeDimensionalPruned**</summary><p>
 
 This function is overridden to prevent dimensions being removed from presentation linkode.  Generally dimensions are not useful in presentation linkbases.
 
@@ -103,7 +103,7 @@ protected function beforeDimensionalPruned( $dimensionalNode, &$parentNode )
 <p></details>
 
 <details>
-<summary>**importSchema**<summary><p>
+<summary>**importSchema**</summary><p>
 
 This allows a descendant to add extra schemas.  For example, in the US GAAP implementation import schema is overrridden to import currency and country schemas which are referenced but not imported by us-types-2015-01-31.xsd
 
@@ -120,7 +120,7 @@ protected function importSchema( $schemaLocation, $depth = 0, $mainSchema = fals
 <p></details>
 
 <details>
-<summary>**getValidDimensionMembersForNode**<summary><p>
+<summary>**getValidDimensionMembersForNode**</summary><p>
 
 Provides this implementation an opportunity to provide a list of valid dimension members for a node. Doing this allows the use of elements in an instance document to be disambiguated. This function will be overridden in descendants.
 
@@ -137,7 +137,7 @@ public function getValidDimensionMembersForNode( $node, $ancestors )
 <p></details>
 
 <details>
-<summary>**sanitizeText**<summary><p>
+<summary>**sanitizeText**</summary><p>
 
 This function provides an opportunity for a taxonomy to sanitize and/or translate a string
 
@@ -155,9 +155,9 @@ public function sanitizeText( $text, $type = null, $language = null )
 <p></details>
 
 <details>
-<summary>**formattedValue**<summary><p>
+<summary>**formattedValue**</summary><p>
 
-Returns the value of $elemment formatted according to the type defined in the taxonomy
+Returns the value of $element formatted according to the type defined in the taxonomy
 
 * @param array $element A representation of an element from an instance document
 * @param XBRL_Instance $instance An instance of an instance class related to the $element
@@ -171,7 +171,7 @@ public function formattedValue( $element, $instance = null )
 <p></details>
 
 <details>
-<summary>**getDefaultCurrency**<summary><p>
+<summary>**getDefaultCurrency**</summary><p>
 
 Get the default currency
 
@@ -184,7 +184,7 @@ public function getDefaultCurrency()
 <p></details>
 
 <details>
-<summary>**excludeFromOutput**<summary><p>
+<summary>**excludeFromOutput**</summary><p>
 
 Returns True if the $key is for a row that should be excluded from a report.
 
@@ -201,7 +201,7 @@ public function excludeFromOutput( $key, $type = null )
 <p></details>
 
 <details>
-<summary>**treatAsText**<summary><p>
+<summary>**treatAsText**</summary><p>
 
 Returns true if the element value with the $key is defined as one to display as text
 
@@ -218,7 +218,7 @@ public function treatAsText( $key, $type )
 <p></details>
 
 <details>
-<summary>**treatAsLabel**<summary><p>
+<summary>**treatAsLabel**</summary><p>
 
 Returns true if the element value with the $key is defined as one that should be used as a label - usually in tuple
 
@@ -234,7 +234,7 @@ public function treatAsLabel( $key )
 <p></details>
 
 <details>
-<summary>**getProxyPresentationNodes**<summary><p>
+<summary>**getProxyPresentationNodes**</summary><p>
 
 Returns an array of locator(s) and corresponding presentation arc(s) that will be substituted for the $from in the $role
 
@@ -250,7 +250,7 @@ public function getProxyPresentationNodes( $roleUri )
 <p></details>
 
 <details>
-<summary>**useAllRoles**<summary><p>
+<summary>**useAllRoles**</summary><p>
 
 Whether all roles should be used when collecting primary items,
 
@@ -265,7 +265,7 @@ protected function useAllRoles()
 <p></details>
 
 <details>
-<summary>**primaryItemsAllowed**<summary><p>
+<summary>**primaryItemsAllowed**</summary><p>
 
 Provides a descendant implementation a chance to define whether or not primary items are allowed for a node in a presentation hierarchy. In US-GAAP taxonomies, primary items are only relevant when there is a statement table.  Without this check, invalid hypercubes and dimensions can be added.
 
@@ -282,7 +282,7 @@ protected function primaryItemsAllowed( $nodes, $roleRefKey )
 <p></details>
 
 <details>
-<summary>**accumulateCommonHypercubesForNode**<summary><p>
+<summary>**accumulateCommonHypercubesForNode**</summary><p>
 
 Provides a descendant implementation a chance to define whether or not common hypercubes should be accumulated for a node.
 
@@ -299,7 +299,7 @@ protected function accumulateCommonHypercubesForNode( $node, $roleRefKey )
 <p></details>
 
 <details>
-<summary>**displayNode**<summary><p>
+<summary>**displayNode**</summary><p>
 
 Return false if the node should not be displayed.  May delegate to the taxonomy instance.
 
@@ -315,7 +315,7 @@ public function displayNode( $node )
 <p></details>
 
 <details>
-<summary>**valueAlignmentForNamespace**<summary><p>
+<summary>**valueAlignmentForNamespace**</summary><p>
 
 Gets the alignment for the element based on the type
 
@@ -332,7 +332,7 @@ public function valueAlignmentForNamespace( $namespace, $name )
 <p></details>
 
 <details>
-<summary>**getTaxonomyDescriptionForId**<summary><p>
+<summary>**getTaxonomyDescriptionForId**</summary><p>
 
 Returns a description for an element identified by href
 
