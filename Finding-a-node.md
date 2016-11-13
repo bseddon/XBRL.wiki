@@ -7,24 +7,25 @@ Instead, compiled taxonomies include an index that allows a caller to locate a n
 
 ***
 
-Below is an example of using the path to locate rows.
+Below is an example of using the path to locate rows.  Of course the first thing is to access a taxonomy that includes some form of hierarchy such as a presentation linkbase:
 
 ```php
 $xbrl = \XBRL::load_taxonomy( '<some file>' );
 ```
 
-The presentation roles each have a hierarchy
+Now the presentation roles can be accessed.
+
 ```php
 $roles = $xbrl->getPresentationRoleRefs();
 ```
 
-This is the id to be found
+This is the label of the node to be found.
 
 ```php
 $id = 'uk-gaap_ShareholderFunds';
 ```
 
-Create a list of paths.  The element could exist in several roles.  For example, in the UK GAAP taxonomy the shareholder funds element appears in balance sheet role (twice) and in the reconciliation of shareholder funds (also twice).
+There are many ways to tack the next step.  In this case it is to create a list of paths.  The element could exist in several roles.  For example, in the UK GAAP taxonomy the shareholder funds element appears in the balance sheet role (twice) and in the reconciliation of shareholder funds role (also twice).
 
 ```php
 $locatedPaths = array_reduce( $roles, function( $carry, $role ) use( $id ) {
