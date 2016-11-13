@@ -42,5 +42,6 @@
 <details>
 <summary>Examples</summary><p>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Navigating a node tree]]
+&nbsp;&nbsp;&nbsp;&nbsp;[[Finding a node]]
 &nbsp;&nbsp;&nbsp;&nbsp;[[Example custom report]]
 </p></details>
