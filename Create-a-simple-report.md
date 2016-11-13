@@ -1,0 +1,2 @@
+The code implements two reporting classes: XBRL_Report and XBRL_Report_Compare.  Both are descendants of XBRL_Report_Base.  They are simple reports.  Not simple in the sense of naive.  The reports are complex in the sense that they show examples of how to handle multiple and nested hyper-cubes and tuples within presentation role hierarchies.  They are simple in the sense that they produce simple reports with periods as columns.
+
