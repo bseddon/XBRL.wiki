@@ -43,5 +43,7 @@
 <summary>Examples</summary><p>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Navigating a node tree]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Finding a node]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Create a simple report]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Create a comparison report]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Example custom report]]<br/>
 </p></details>
