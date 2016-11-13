@@ -4,6 +4,9 @@ This is OK when there are a small number of nodes or if only one node need to be
 
 Instead, compiled taxonomies include an index that allows a caller to locate a node in a the hierarchy more efficiently because the algorithm used to find the node is not affected by the size of the hierarcy.
 
+
+***
+
 Below is an example of using the path to locate rows.
 
 ```php
@@ -57,5 +60,7 @@ The function $xbrl->processNode() is able to take a path and find the correspond
 }
 
 ```
+
+***
 
 The callback receives the node as a reference parameter.  This means the callback is able to modify the hierarchy node.
