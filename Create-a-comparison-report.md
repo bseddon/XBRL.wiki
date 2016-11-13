@@ -10,7 +10,7 @@ Next add the instance documents you want to include in the report.  The function
 
 ```php
 $report->addInstanceDocument( 'instance document 1.xml' );
-$report->addInstanceDocument( 'instance document 1.xml' );
+$report->addInstanceDocument( 'instance document 2.xml' );
 ```
 
 The main step is to prepare a presentation.  When the presentation role hierarchies were create during the compile step hyper-cubes were added to nodes representing primary items.  During the **preparePresentation** step these are expanded to relevant dimensions and members.  Dimensions can have default members but can have limited value so there is an option to prevent them being added.
