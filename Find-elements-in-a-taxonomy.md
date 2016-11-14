@@ -32,6 +32,8 @@ $duration = array_filter( $elements, function( $element ) {
 
 The $taxonomy variable value will have been set by a call to XBRL::loadTaxonomy or querying the the taxonomy of a loaded instance.  However, the $taxonomy returned will be the main taxonomy of the DTS so may not be the one you want and not the one with schema file which defines the element.
 
-It will usually be useful to make sure you are working with the correct taxonomy by explicitly retrieve the taxonomy for a namespace.  This can be done using the 
+It will usually be useful to make sure you are working with the correct taxonomy by explicitly retrieve the taxonomy for a namespace.  This can be done using the **getTaxonomyForNamespace** the XBRL class:
 
+```php
 $element_taxonomy = $taxonomy->getTaxonomyForNamespace( 'a valid namespace' );
+```
