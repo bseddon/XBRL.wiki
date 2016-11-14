@@ -24,8 +24,8 @@ An example of querying for all elements with a period type of 'duration' might b
 
 ```php
 $duration = array_filter( $elements, function( $element ) {
-			return isset( $element['periodType'] ) && $element['periodType'] == 'duration';
-	    } );
+                return isset( $element['periodType'] ) && $element['periodType'] == 'duration';
+            } );
 ```
 
 ###Using the correct namespace
