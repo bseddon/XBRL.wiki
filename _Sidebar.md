@@ -44,7 +44,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[Navigate a node tree](Navigating-a-node-tree)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[Find a node in a tree](Finding-a-node)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Find elements in a taxonomy]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[[Load an instance document]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[Load an instance document](https://github.com/xbrlquery/core/wiki/Find-elements-in-an-instance)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Find elements in an instance]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Create a simple report]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Create a comparison report]]<br/>
