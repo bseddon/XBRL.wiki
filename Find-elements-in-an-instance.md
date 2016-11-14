@@ -10,7 +10,7 @@ $instance = null;
 $result = \XBRL_Instance::FromInstanceDocument( 'instance doc.xml', null, $instance );
 ```
 
-The elements and values are available by calling the **getElements** function.  This function returns an 'InstanceElementsFilter' instance which provides function to filter the elements in the instance document.
+The elements and values are available by calling the **getElements** function.  This function returns an 'InstanceElementsFilter' instance which provides functions to filter the elements in the instance document.
 
 ```php
 /**
