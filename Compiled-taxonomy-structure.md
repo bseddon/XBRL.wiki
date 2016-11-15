@@ -302,6 +302,12 @@ The schemas element of the compiled file represents an array that contains the d
 	"paths" : { ... }
 }
 			</pre>
+
+This information can be accessed using the 'XBRL' class function **getPresentationRoleRefs**.
+
+```
+$taxonomy->getPresentationRoleRefs();
+```
 		</td>
 	</tr>
 	<tr>
@@ -327,6 +333,12 @@ The schemas element of the compiled file represents an array that contains the d
 	{ ... }
 }
 			</pre>
+
+This information can be accessed using the 'XBRL' class function **getPresentationRoleRefs**.
+
+```
+$taxonomy->getPresentationRoleRefs();
+```
 		</td>
 	</tr>
 	<tr>
