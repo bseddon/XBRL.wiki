@@ -303,10 +303,10 @@ The schemas element of the compiled file represents an array that contains the d
 }
 			</pre>
 
-This information can be accessed using the 'XBRL' class function **getPresentationRoleRefs**.
+This information can be accessed using the 'XBRL' class function **getDefinitionRoleRefs**.
 
 			<pre>
-$taxonomy->getPresentationRoleRefs();
+$taxonomy->getDefinitionRoleRefs();
 			</pre>
 		</td>
 	</tr>
