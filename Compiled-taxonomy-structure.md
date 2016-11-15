@@ -358,7 +358,7 @@ $taxonomy->getDocumentNamespaces();
 			
 			If the prefix is known - which is often the case because the prefix is part of the 
 			element id - the namespace for a specific prefix can be retrieve using another function 
-			on nthe 'XBRL' class:
+			on the 'XBRL' class:
 
 			<pre>
 $taxonomy->getNamespaceForPrefix();
@@ -368,3 +368,24 @@ $taxonomy->getNamespaceForPrefix();
 </table>
 
 </p></details>
+
+###Definition linkbase
+
+The main use for the definition linkbase is to define hypercubes, dimensions, members and primary items.
+
+####Dimensions vs Hypercubes
+
+####Locators
+
+####Hierarchy
+
+####Members
+
+####Hypercubes
+
+####Members
+
+####Primary items
+
+
+###Presentation linkbase
