@@ -43,11 +43,20 @@ However the taxonomies are structured, the collection of main and sub-taxonomies
 
 In memory each component taxonomy (each of which is part of the larger DTS) is represented by an 'XBRL' descendant instance.  Potentially, each component taxonomy will need to know about the other taxonomies because there is often a lot of cross-referencing.  There are rule about the limits to this cross-referencing in the specification but this is not intended to be a specification tutorial. What is important is to know that the context provides the mechanism by which one taxonomy component instance ('XBRL' descendant instance) is able to locate as access information in another instance.
 
+**Imported Schema**
+
 The context is a singleton object shared by all 'XBRL' descendant instances so one instance can find another if the need arises.
 
 In memory the context includes an array of 'XBRL' instances called 'importedSchemas'.  This array is indexed by namespace so any one XBRL instance is able to access any other instance if they know the namespace.
 
-Another important purpose of the shared context is to hold labels.  In XBRL the term 'label' is ambiguous because it can either mean a description of something, such as an element, or it can mean an XLink identifier.  In this case it is synonymous with 'description.
+**Labels**
+
+Another important purpose of the shared context is to hold labels from taxonomies across the DTS.  In XBRL the term 'label' is ambiguous because it can either mean a description of something, such as an element, or it can mean an XLink identifier.  In this case it is synonymous with 'description.
+
+In the compiled file, the top level item called 'context' is the part of the in-memory shared context that stores labels.
+
+For anyone element there can be multiple labels.  Of course, language is one reason to have different labels but even within one language it can be helpful for an element to have multiple labels with each label having a different 'role' such as 'verbose', 'terse', 'example', etc.. There are a set of pre-defined roles but taxonomies are free to define their own additional roles if needed.
+
 
 ###Schemas
 
