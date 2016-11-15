@@ -144,6 +144,27 @@ For anyone element there can be multiple labels.  Of course, language is one rea
 
 ###Schemas
 
+The schemas element of the compiled file represents an array that contains the details of all the taxonomies found in the DTS indexed by the taxonomy's namespace. 
+
+```
+"schemas" : {
+	"http://www.xbrl.org/uk/gaap/core/2009-09-01" : {
+		"elementIndex" : { ... },
+		"elementHypercubes" : [ ... ],
+		"elementDimensions" : [ ... ]
+		"schemaLocation" : "/some path/my schema.xsd",
+		"namespace" : "https://my.company.org/a-namespace",
+		"roleTypes" : { ... },
+		"linkbaseTypes" : { ... },
+		"definitionRoleRefs" : { ... },
+		"calculationRoleRefs" : [],
+		"presentationRoleRefs" : { ... },
+		"referenceRoleRefs" : [],
+		"documentPrefixes" : { ... }
+	},
+	...
+}
+```
 
 <details><summary>Expand for details</summary><p>
 </p></details>
