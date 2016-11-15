@@ -261,9 +261,24 @@ The schemas element of the compiled file represents an array that contains the d
 	<tr>
 		<td>linkbaseTypes</td>
 		<td>
-			<p>
-			</p>
+			The linkbase types are taken from the schema document where they identify the type
+			of the linkbase (what linkbase role it has) and the location of the file containing
+			linkbase definition.  Standard linkbase roles include calculation, definition,
+			presentation and reference.
+
+			The block below shows typical information contained in a linkbaseType:
+
 			<pre>
+"linkbaseTypes" : {
+	"http://mytaxonomy/role/definitionLinkbaseRef" : [{
+		"type" : "simple",
+		"href" : "some-definition.xml",
+		"role" : "http://www.xbrl.org/2003/role/definitionLinkbaseRef",
+		"arcrole" : "http://www.w3.org/1999/xlink/properties/linkbase",
+		"title" : "Definition Links, all"
+	}],
+	{ ... }
+}
 			</pre>
 		</td>
 	</tr>
@@ -274,7 +289,7 @@ The schemas element of the compiled file represents an array that contains the d
 			here is a review of a section showing summary information for one role.
 
 			<pre>
-"http://mytaxonomy/role//Hypercube-IncomeDataAllDimensions" : {
+"http://mytaxonomy/role/Hypercube-IncomeDataAllDimensions" : {
 	"href" : "some.xsd#Hypercube-IncomeDataAllDimensions",
 	"roleUri" : "http://mytaxonomy/role/Hypercube-IncomeDataAllDimensions",
 	"type" : "simple",
