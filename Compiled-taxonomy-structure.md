@@ -8,7 +8,7 @@ This project almost exclusively uses arrays to represent taxonomy information bu
 
 When a compiled taxonomy is loaded the internal function **fromJSON** is called which uses the PHP function **json_decode**.  The first parameter of **json_decode** is the name of a string variable containing the JSON content to load (or a filename).  The parameter second controls how PHP will load JSON objects (data enclosed in curly braces).  By default or if the second parameter is 'false' then PHP will create 'StdClass' instances for all objects.  If the second parameter is 'true' then objects are loaded as indexed (or associative) arrays. The function **fromJSON** sets the second parameter to 'true' so JSON objects are loaded as indexed arrays.
 
-###Top level items
+**Top level items**
 
 When using JSON the outer container is almost always an object so the high level items can be identified by name.  In a compiled file there are four top level items as depicted in this snippet: 
 
