@@ -81,7 +81,7 @@ For anyone element there can be multiple labels.  Of course, language is one rea
 		<td>labels</td>
 		<td>
 			<p>This element contains a series of entries, though usually only one, for each
-			**labelLinkRoleRef**. The link roles are usually defined once per schema in the schema 
+			<b>labelLinkRoleRef</b>. The link roles are usually defined once per schema in the schema 
 			document (.xsd) or in the label link base.</p>
 			<pre>
 "labels" : {
@@ -103,7 +103,7 @@ For anyone element there can be multiple labels.  Of course, language is one rea
 		<td>labelLinkRoleRefs</td>
 		<td>
 			<p>This is the definition of the label link role in the taxonomy.  Usually there is only one
-			link role with the uri **http://www.xbrl.org/2003/role/link**.</p>
+			link role with the uri <b>http://www.xbrl.org/2003/role/link</b>.</p>
 			<pre>
 "labelLinkRoleRefs" : {
 	"http://www.xbrl.org/2003/role/link" : {
@@ -279,9 +279,20 @@ The schemas element of the compiled file represents an array that contains the d
 	<tr>
 		<td>documentPrefixes</td>
 		<td>
-			<p>
-			</p>
+			This is an array of the namespaces in the taxonomy schema document indexed by their 
+			prefix in the the schema. Because this is stored code can access the original namespaces
+			and this array by calling:
+
 			<pre>
+$taxonomy->getDocumentNamespaces();
+			</pre>
+			
+			If the prefix is known - which is often the case because the prefix is part of the 
+			element id - the namespace for a specific prefix can be retrieve using another function 
+			on nthe 'XBRL' class:
+
+			<pre>
+$taxonomy->getNamespaceForPrefix();
 			</pre>
 		</td>
 	</tr>
