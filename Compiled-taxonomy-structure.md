@@ -33,5 +33,21 @@ This is because this code will attempt to identify the correct taxonomy class ('
 
 So it is important that not only is the compiled file moved from one machine to another but the concrete 'XBRL' implementation for the respective taxonomy is moved as well.
 
+###Discoverable Taxonomy Set (DTS)
+
+Before going on, it's worth emphasising that most major taxonomies are a collection of sub-taxonomies each representing a component that contributes a part of the whole.  But any single user of the taxonomy may only require a subset of the possible components.  For example, in the US GAAP taxonomy there are 26 possible statements and 77 disclosures.  Each is a separate taxonomy with its own schema (.xsd) file and, possibly, presentation, definition and calculation linkbases.  In the UK GAAP taxonomy there are schemas to represent countries, currencies, exchanges, languages and common business terms.
+
+However the taxonomies are structured, the collection of main and sub-taxonomies are collectively known as a discoverable taxonomy set or DTS.
+
+##Context
+
+In memory each component taxonomy (each of which is part of the larger DTS) is represented by an 'XBRL' descendant instance.  Potentially, each component taxonomy will need to know about the other taxonomies because there is often a lot of cross-referencing.  There are rule about the limits to this cross-referencing in the specification but this is not intended to be a specification tutorial. What is important is to know that the context provides the mechanism by which one taxonomy component instance ('XBRL' descendant instance) is able to locate as access information in another instance.
+
+The context is a singleton object shared by all 'XBRL' descendant instances so one instance can find another if the need arises.
+
+In memory the context includes an array of 'XBRL' instances called 'importedSchemas'.  This array is indexed by namespace so any one XBRL instance is able to access any other instance if they know the namespace.
+
+Another important purpose of the shared context is to hold labels.  In XBRL the term 'label' is ambiguous because it can either mean a description of something, such as an element, or it can mean an XLink identifier.  In this case it is synonymous with 'description.
+
 ###Schemas
 
