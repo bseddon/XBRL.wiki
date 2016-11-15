@@ -305,9 +305,9 @@ The schemas element of the compiled file represents an array that contains the d
 
 This information can be accessed using the 'XBRL' class function **getPresentationRoleRefs**.
 
-```
+			<pre>
 $taxonomy->getPresentationRoleRefs();
-```
+			</pre>
 		</td>
 	</tr>
 	<tr>
@@ -336,9 +336,9 @@ $taxonomy->getPresentationRoleRefs();
 
 This information can be accessed using the 'XBRL' class function **getPresentationRoleRefs**.
 
-```
+			<pre>
 $taxonomy->getPresentationRoleRefs();
-```
+			</pre>
 		</td>
 	</tr>
 	<tr>
