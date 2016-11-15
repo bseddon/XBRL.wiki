@@ -180,54 +180,81 @@ The schemas element of the compiled file represents an array that contains the d
 	<tr>
 		<td>elementIndex</td>
 		<td>
-			<p>
-			</p>
+			The element index is the master list of all <element>s defined in the taxonomy schema 
+			document indexed by the id of the elements.
+
+			Here is an example.  These values are repeated wherever information about a specific 
+			element is require - for example in the presentation hierarchy.
+
 			<pre>
+"uk-gaap_AccountTypeDimension-AppliesToAllDataHeading" : {
+	"id" : "uk-gaap_AccountTypeDimension-AppliesToAllDataHeading",
+	"name" : "AccountTypeDimension-AppliesToAllDataHeading",
+	"type" : "xbrli:stringItemType",
+	"substitutionGroup" : "xbrli:item",
+	"abstract" : 1,
+	"nillable" : 1,
+	"periodType" : "duration"
+},
 			</pre>
 		</td>
 	</tr>
 	<tr>
 		<td>elementHypercubes</td>
 		<td>
-			<p>
-			</p>
-			<pre>
-			</pre>
+			This a list of element ids that represent hypercubes in the definition link base.
 		</td>
 	</tr>
 	<tr>
 		<td>elementDimensions</td>
 		<td>
-			<p>
-			</p>
-			<pre>
-			</pre>
+			This a list of element ids that represent hypercube dimensions in the definition link base.
 		</td>
 	</tr>
 	<tr>
 		<td>schemaLocation</td>
 		<td>
-			<p>
-			</p>
-			<pre>
-			</pre>
+			This is the physical location of the schema file (.xsd)
 		</td>
 	</tr>
 	<tr>
 		<td>namespace</td>
 		<td>
-			<p>
-			</p>
-			<pre>
-			</pre>
+			The namespace given to this taxonomy
 		</td>
 	</tr>
 	<tr>
 		<td>roleTypes</td>
 		<td>
-			<p>
-			</p>
+			The taxonomy will usually define the role types used in different linkbases.
+			In the current implementation only **definition** and **presentation** linkbases
+			are used so only these roles are recorded.
+
+			Generally, the definition linkbase roles define hypercubes or maybe dimensions.  
+			Presentation linkbase roles define the different sections or statements supported
+			by the taxonomy.
+
 			<pre>
+"roleTypes" : {
+	"link:presentationLink" : {
+		"http://mytaxonomy/role/ProftAndLossAccount" : {
+			"definition" : "10 - Profit and Loss Account",
+			"roleURI" : "http://mytaxonomy/role/ProftAndLossAccount",
+			"taxonomy" : "some.xsd",
+			"id" : "IncomeStatement"
+		},
+		{ ... },
+	},
+	"link:definitionLink" : {
+		"http://mytaxonomy/role/Dimension-GroupAndCompany" : {
+			"definition" : "100 - Group and Company",
+			"roleURI" : "http://mytaxonomy/role/Dimension-GroupAndCompany",
+			"taxonomy" : "some.xsd",
+			"id" : "Dimension-GroupAndCompany"
+		},
+		{ ... },
+	},
+}
 			</pre>
 		</td>
 	</tr>
@@ -251,12 +278,7 @@ The schemas element of the compiled file represents an array that contains the d
 	</tr>
 	<tr>
 		<td>calculationRoleRefs</td>
-		<td>
-			<p>
-			</p>
-			<pre>
-			</pre>
-		</td>
+		<td>This is not currently used</td>
 	</tr>
 	<tr>
 		<td>presentationRoleRefs</td>
@@ -269,12 +291,7 @@ The schemas element of the compiled file represents an array that contains the d
 	</tr>
 	<tr>
 		<td>referenceRoleRefs</td>
-		<td>
-			<p>
-			</p>
-			<pre>
-			</pre>
-		</td>
+		<td>This is not used</td>
 	</tr>
 	<tr>
 		<td>documentPrefixes</td>
