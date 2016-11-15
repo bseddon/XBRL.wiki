@@ -72,6 +72,7 @@ In the compiled file, the top level item called 'context' is the part of the in-
 For anyone element there can be multiple labels.  Of course, language is one reason to have different labels but even within one language it can be helpful for an element to have multiple labels with each label having a different 'role' such as 'verbose', 'terse', 'example', etc.. There are a set of pre-defined roles but taxonomies are free to define their own additional roles if needed.
 
 <table>
+	<tbody style="vertical-align: top;">
 	<tr>
 		<th>Element</th>
 		<th>Comment</th>
@@ -138,6 +139,7 @@ For anyone element there can be multiple labels.  Of course, language is one rea
 			</pre>
 		</td>
 	</tr>
+	<tbody>
 </table>
 
 </p></details>
