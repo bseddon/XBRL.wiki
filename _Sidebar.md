@@ -13,6 +13,7 @@
 
 [[Overview]]<br/>
 [Class and function reference](https://cdn.rawgit.com/xbrlquery/core/master/documentation/index.html)<br/>
+[Compiled taxonomy structure]
 
 <details>
 <summary>Classes</summary><p>
