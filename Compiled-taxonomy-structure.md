@@ -311,9 +311,21 @@ The schemas element of the compiled file represents an array that contains the d
 	<tr>
 		<td>presentationRoleRefs</td>
 		<td>
-			<p>
-			</p>
+			This section is very important and will be covered in its own section.  In the meantime
+			here is a review of a section showing summary information for one role.
+
 			<pre>
+"presentationRoleRefs" : {
+	"http://mytaxonomy/role/ProftAndLossAccount" : {
+		"type" : "simple",
+		"href" : "some.xsd#IncomeStatement",
+		"roleUri" : "http://mytaxonomy/role/ProftAndLossAccount",
+		"hierarchy" : { ... },
+		"locators" : { ... },
+		"path" : { ... }
+	},
+	{ ... }
+}
 			</pre>
 		</td>
 	</tr>
