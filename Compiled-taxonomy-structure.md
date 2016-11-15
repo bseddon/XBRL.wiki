@@ -144,7 +144,7 @@ For anyone element there can be multiple labels.  Of course, language is one rea
 
 ###Schemas
 
-The schemas element of the compiled file represents an array that contains the details of all the taxonomies found in the DTS indexed by the taxonomy's namespace. 
+The schemas element of the compiled file represents an array that contains the details of all the taxonomies found in the DTS indexed by the taxonomy's namespace. So for each namespace there are taxonomy details like those shown below.
 
 ```
 "schemas" : {
