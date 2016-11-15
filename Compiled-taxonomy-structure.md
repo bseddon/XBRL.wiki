@@ -57,6 +57,81 @@ In the compiled file, the top level item called 'context' is the part of the in-
 
 For anyone element there can be multiple labels.  Of course, language is one reason to have different labels but even within one language it can be helpful for an element to have multiple labels with each label having a different 'role' such as 'verbose', 'terse', 'example', etc.. There are a set of pre-defined roles but taxonomies are free to define their own additional roles if needed.
 
+```
+	"context" : {
+		"labels" : { ... },
+		"labelLinkRoleRefs" : { ... },
+		"labelRoleRefs" : { ... }
+	}
+```
+
+<table>
+	<tr>
+		<th>Element</th>
+		<th>Comment</th>
+	</tr>
+	<tr>
+		<td>labels</td>
+		<td>
+			This element contains a series of entries, though usually only one, for each labelLinkRoleRef.
+			The link roles are usually defined once per schema in the schema document (.xsd) or in the label
+			link base.
+			<pre>
+"labels" : {
+	"http:\/\/www.xbrl.org\/2003\/role\/documentation" : {
+		"en" : {
+			"uk-common_NotApplicable_lbl" : {
+				"text" : "Indicates dimensional breakdown is not applicable"
+			},
+		},
+	},
+},
+			</pre>
+			Within each link role ref labels themselves are grouped by label role, in this case 
+			'documentation' and then language.  Each label (description) is indexed by it's locator label 
+			(xlink).
+		</td>
+	</tr>
+	<tr>
+		<td>labelLinkRoleRefs</td>
+		<td>
+			<pre>
+"labelLinkRoleRefs" : {
+	"http:\/\/www.xbrl.org\/2003\/role\/link" : {
+		"type" : "simple",
+		"href" : ".../a_taxonomy/tax-2009-09-01-label.xml",
+		"roleUri" : "http:\/\/www.xbrl.org\/2003\/role\/link"
+	}
+},
+			</pre>
+		</td>
+	</tr>
+	<tr>
+		<td>labelRoleRefs    </td>
+		<td>
+			<pre>
+"labelRoleRefs" : {
+	"http:\/\/www.xbrl.org\/2003\/role\/label" : {
+		"type" : "simple",
+		"href" : "uk-gaap-2009-09-01.xsd#label",
+		"roleUri" : "http:\/\/www.xbrl.org\/2003\/role\/label"
+	},
+	"http:\/\/www.xbrl.org\/2003\/role\/terseLabel" : {
+		"type" : "simple",
+		"href" : "uk-gaap-2009-09-01.xsd#terseLabel",
+		"roleUri" : "http:\/\/www.xbrl.org\/2003\/role\/terseLabel"
+	},
+	"http:\/\/www.xbrl.org\/2003\/role\/verboseLabel" : {
+		"type" : "simple",
+		"href" : "uk-gaap-2009-09-01.xsd#verboseLabel",
+		"roleUri" : "http:\/\/www.xbrl.org\/2003\/role\/verboseLabel"
+	},
+	{ ... }
+}
+			</pre>
+		</td>
+	</tr>
+</table>
 
 ###Schemas
 
