@@ -8,6 +8,8 @@ This project almost exclusively uses arrays to represent taxonomy information bu
 
 When a compiled taxonomy is loaded the internal function **fromJSON** is called which uses the PHP function **json_decode**.  The first parameter of **json_decode** is the name of a string variable containing the JSON content to load (or a filename).  The parameter second controls how PHP will load JSON objects (data enclosed in curly braces).  By default or if the second parameter is 'false' then PHP will create 'StdClass' instances for all objects.  If the second parameter is 'true' then objects are loaded as indexed (or associative) arrays. The function **fromJSON** sets the second parameter to 'true' so JSON objects are loaded as indexed arrays.
 
+<details><summary>Expand for details</summary><p>
+
 **Top level items**
 
 When using JSON the outer container is almost always an object so the high level items can be identified by name.  In a compiled file there are four top level items as depicted in this snippet: 
@@ -33,6 +35,8 @@ This is because this code will attempt to identify the correct taxonomy class ('
 
 So it is important that not only is the compiled file moved from one machine to another but the concrete 'XBRL' implementation for the respective taxonomy is moved as well.
 
+</p></details>
+
 ###Discoverable Taxonomy Set (DTS)
 
 Before going on, it's worth emphasising that most major taxonomies are a collection of sub-taxonomies each representing a component that contributes a part of the whole.  But any single user of the taxonomy may only require a subset of the possible components.  For example, in the US GAAP taxonomy there are 26 possible statements and 77 disclosures.  Each is a separate taxonomy with its own schema (.xsd) file and, possibly, presentation, definition and calculation linkbases.  In the UK GAAP taxonomy there are schemas to represent countries, currencies, exchanges, languages and common business terms.
@@ -42,6 +46,8 @@ However the taxonomies are structured, the collection of main and sub-taxonomies
 ##Context
 
 In memory each component taxonomy (each of which is part of the larger DTS) is represented by an 'XBRL' descendant instance.  Potentially, each component taxonomy will need to know about the other taxonomies because there is often a lot of cross-referencing.  There are rule about the limits to this cross-referencing in the specification but this is not intended to be a specification tutorial. What is important is to know that the context provides the mechanism by which one taxonomy component instance ('XBRL' descendant instance) is able to locate as access information in another instance.
+
+<details><summary>Expand for details</summary><p>
 
 **Imported Schema**
 
@@ -134,5 +140,10 @@ For anyone element there can be multiple labels.  Of course, language is one rea
 	</tr>
 </table>
 
+</p></details>
+
 ###Schemas
 
+
+<details><summary>Expand for details</summary><p>
+</p></details>
