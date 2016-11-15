@@ -270,9 +270,22 @@ The schemas element of the compiled file represents an array that contains the d
 	<tr>
 		<td>definitionRoleRefs</td>
 		<td>
-			<p>
-			</p>
+			This section is very important and will be covered in its own section.  In the meantime
+			here is a review of a section showing summary information for one role.
+
 			<pre>
+"http://mytaxonomy/role//Hypercube-IncomeDataAllDimensions" : {
+	"href" : "some.xsd#Hypercube-IncomeDataAllDimensions",
+	"roleUri" : "http://mytaxonomy/role/Hypercube-IncomeDataAllDimensions",
+	"type" : "simple",
+	"locators" : { ... },
+	"hierarchy" : { ... },
+	"members" : [],
+	"hypercubes" : { ... },
+	"primaryitems" : { ... },
+	"dimensions" : { ... },
+	"paths" : { ... }
+}
 			</pre>
 		</td>
 	</tr>
