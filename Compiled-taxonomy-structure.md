@@ -31,5 +31,7 @@ There is an implication here specifically for extension taxonomies but also more
 
 This is because this code will attempt to identify the correct taxonomy class ('XBRL' descendant) by looking up the namespace given in the compiled file to discover the name of the concrete class to use.  If the class used to compile the taxonomy does not exist, then the lookup cannot succeed.
 
+So it is important that not only is the compiled file moved from one machine to another but the concrete 'XBRL' implementation for the respective taxonomy is moved as well.
+
 ###Schemas
 
