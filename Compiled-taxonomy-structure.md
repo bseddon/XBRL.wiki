@@ -55,8 +55,6 @@ Another important purpose of the shared context is to hold labels from taxonomie
 
 In the compiled file, the top level item called 'context' is the part of the in-memory shared context that stores labels.
 
-For anyone element there can be multiple labels.  Of course, language is one reason to have different labels but even within one language it can be helpful for an element to have multiple labels with each label having a different 'role' such as 'verbose', 'terse', 'example', etc.. There are a set of pre-defined roles but taxonomies are free to define their own additional roles if needed.
-
 ```
 	"context" : {
 		"labels" : { ... },
@@ -64,6 +62,8 @@ For anyone element there can be multiple labels.  Of course, language is one rea
 		"labelRoleRefs" : { ... }
 	}
 ```
+
+For anyone element there can be multiple labels.  Of course, language is one reason to have different labels but even within one language it can be helpful for an element to have multiple labels with each label having a different 'role' such as 'verbose', 'terse', 'example', etc.. There are a set of pre-defined roles but taxonomies are free to define their own additional roles if needed.
 
 <table>
 	<tr>
@@ -73,58 +73,59 @@ For anyone element there can be multiple labels.  Of course, language is one rea
 	<tr>
 		<td>labels</td>
 		<td>
-			This element contains a series of entries, though usually only one, for each labelLinkRoleRef.
-			The link roles are usually defined once per schema in the schema document (.xsd) or in the label
-			link base.
+			<p>This element contains a series of entries, though usually only one, for each
+			**labelLinkRoleRef**. The link roles are usually defined once per schema in the schema 
+			document (.xsd) or in the label link base.</p>
 			<pre>
 "labels" : {
-	"http:\/\/www.xbrl.org\/2003\/role\/documentation" : {
+	"http://www.xbrl.org/2003/role/documentation" : {
 		"en" : {
 			"uk-common_NotApplicable_lbl" : {
-				"text" : "Indicates dimensional breakdown is not applicable"
+				"text" : "Indicates ..."
 			},
 		},
 	},
 },
 			</pre>
-			Within each link role ref labels themselves are grouped by label role, in this case 
+			<p>Within each link role ref labels themselves are grouped by label role, in this case 
 			'documentation' and then language.  Each label (description) is indexed by it's locator label 
-			(xlink).
+			(xlink).</p>
 		</td>
 	</tr>
 	<tr>
 		<td>labelLinkRoleRefs</td>
 		<td>
+			<p>This is the definition of the label link role in the taxonomy.  Usually there is only one
+			link role with the uri **http://www.xbrl.org/2003/role/link**.</p>
 			<pre>
 "labelLinkRoleRefs" : {
-	"http:\/\/www.xbrl.org\/2003\/role\/link" : {
+	"http://www.xbrl.org/2003/role/link" : {
 		"type" : "simple",
 		"href" : ".../a_taxonomy/tax-2009-09-01-label.xml",
-		"roleUri" : "http:\/\/www.xbrl.org\/2003\/role\/link"
+		"roleUri" : "http://www.xbrl.org/2003/role/link"
 	}
 },
 			</pre>
+			<p></p>
 		</td>
 	</tr>
 	<tr>
 		<td>labelRoleRefs    </td>
 		<td>
+			<p>Label roles define the different types of role being used by the taxonomy.  There are 22
+			default roles though typically only 3 or 4 are used.</p>
 			<pre>
 "labelRoleRefs" : {
-	"http:\/\/www.xbrl.org\/2003\/role\/label" : {
-		"type" : "simple",
-		"href" : "uk-gaap-2009-09-01.xsd#label",
-		"roleUri" : "http:\/\/www.xbrl.org\/2003\/role\/label"
-	},
-	"http:\/\/www.xbrl.org\/2003\/role\/terseLabel" : {
+	{ ... },
+	"http://www.xbrl.org/2003/role/terseLabel" : {
 		"type" : "simple",
 		"href" : "uk-gaap-2009-09-01.xsd#terseLabel",
-		"roleUri" : "http:\/\/www.xbrl.org\/2003\/role\/terseLabel"
+		"roleUri" : "http://www.xbrl.org/2003/role/terseLabel"
 	},
-	"http:\/\/www.xbrl.org\/2003\/role\/verboseLabel" : {
+	"http://www.xbrl.org\/2003\/role\/verboseLabel" : {
 		"type" : "simple",
 		"href" : "uk-gaap-2009-09-01.xsd#verboseLabel",
-		"roleUri" : "http:\/\/www.xbrl.org\/2003\/role\/verboseLabel"
+		"roleUri" : "http://www.xbrl.org/2003/role/verboseLabel"
 	},
 	{ ... }
 }
