@@ -393,17 +393,21 @@ The hypercube hierarchy is more complex. The root is a container.  Within the co
 
 The hypercube has children that define the dimensions associated with the hypercube.  The dimension definition can be in-line.  That is, the domain and members defined within the hypercube definition.  Or the dimension definition can reference a dimension in the same or another taxonomy.  If the dimension definition is not in-line then the dimension definition will include a **targetRole**.  This will identify the linkbase role that defines the dimension.  The namespace is also available so it is possible to learn in which taxonomy the linkbase is defined.
 
-####Members
-
 ####Hypercubes
 
-####Members
+A list of the elements that are hypercubes (have an 'all' or 'not-all' arc  role).
 
 ####Dimensions
 
+A list of the elements that are dimensions (have an arc role relationship with the hypercube of **hypercube-dimension** and are in the substitution group **xbrli:dimensionItem**).
+
+####Members
+
+A list of the elements that are dimension member (have an arc role relationship with the dimension domain of **dimension-domain** and are in the substitution group **xbrli:item**).
+
 ####Primary items
 
-####Paths
+A list of <elements> that are associated with the hypercube.
 
 </p></details>
 
