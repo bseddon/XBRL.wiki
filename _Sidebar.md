@@ -51,4 +51,5 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Create a simple report]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Create a comparison report]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Example custom report]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Work with dimensions]]<br/>
 </p></details>
