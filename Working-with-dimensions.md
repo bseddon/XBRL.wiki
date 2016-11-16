@@ -12,6 +12,7 @@ $roles = array_keys( $roles );
 
 But this is not the way to get dimension information.  The 'XBRL' class provides two groups of functions.
 
+***
 **This group of functions returns all items in the taxonomy.**
 
 |Function                         |Comment |
@@ -21,6 +22,7 @@ But this is not the way to get dimension information.  The 'XBRL' class provides
 |getDefinitionHypercubes          |Returns a list of the hypercubes in the taxonomy|
 |getDefinitionDimensions          |Returns a list of the dimensions in the taxonomy|
 
+***
 **This group of function returns items for a specific role.**
 
 |Function                         |Comment |
