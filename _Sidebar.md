@@ -37,8 +37,8 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Compiling]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Processing linkbases]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Additional taxonomy processing]]
-&nbsp;&nbsp;&nbsp;&nbsp;[[Extension taxonomies]]
-&nbsp;&nbsp;&nbsp;&nbsp;[[Change the compiled taxonomy folder]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Extension taxonomies]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Change the compiled taxonomy folder]]
 </p></details>
 
 <details>
