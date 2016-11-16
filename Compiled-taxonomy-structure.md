@@ -419,8 +419,14 @@ The main use for the definition linkbase is to define hypercubes, dimensions, me
 
 ####Locators
 
+Locators is an array representing the <loc> elements in the linkbase.  The array is indexed by the XLink label while the values are a uri which is made from the schema file name and a fragment which is the id of the <element> in the schema file.
+
 ####Hierarchy
 
+The presentation linkbase defines parent-child relationships between <element>s for each role in a taxonomy.  The hierarchy is the manifestation of those parent-child links. 
+
 ####Paths
+
+This is an index.  This is a list of strings, indexed by the id of an element, that describes how to navigate the hierarchy to find a node with the index id.  The purpose of this array is to make finding the node(s) much quicker.  The alternative is to scan the whole hierarchy which will get slower and slower the more nodes there are to search.
 
 </p></details>
