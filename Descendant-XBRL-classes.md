@@ -81,6 +81,23 @@ public function __construct()
 The XBRL class implements several functions descendant classes can implement to modify how taxonomies are processed.
 
 <details>
+<summary>**accumulateCommonHypercubesForNode**</summary><p>
+
+Provides a descendant implementation a chance to define whether or not common hypercubes should be accumulated for a node.
+
+* @param array $nodes An array of presentation hierarchy nodes
+* @param string $roleRefKey
+* @return bool True if primary items are allow (default: true)
+
+```php
+protected function accumulateCommonHypercubesForNode( $node, $roleRefKey )
+{
+	return parent::accumulateCommonHypercubesForNode( $node, $roleRefKey );
+}
+```
+<p></details>
+
+<details>
 <summary>**afterMainTaxonomy**</summary><p>
 
 Provides an opportunity for a descendant class implemenentation to take action when the main taxonomy is loaded
@@ -91,7 +108,6 @@ protected function afterMainTaxonomy()
 }
 ```
 <p></details>
-
 
 <details>
 <summary>**beforeDimensionalPruned**</summary><p>
@@ -111,53 +127,34 @@ protected function beforeDimensionalPruned( $dimensionalNode, &$parentNode )
 <p></details>
 
 <details>
-<summary>**importSchema**</summary><p>
+<summary>**displayNode**</summary><p>
 
-This allows a descendant to add extra schemas.  For example, in the US GAAP implementation import schema is overrridden to import currency and country schemas which are referenced but not imported by us-types-2015-01-31.xsd
+Return false if the node should not be displayed.  May delegate to the taxonomy instance.
 
-* @param string $schemaLocation The location of the schema file being loaded
-* @param int $depth (optional) The nesting depth
-* @param bool $mainSchema True if the schema being loaded is the main DTS schema (entry point)
+* @param array $node
+* @return bool
 
 ```php
-protected function importSchema( $schemaLocation, $depth = 0, $mainSchema = false )
+public function displayNode( $node )
 {
-	parent::importSchema( $schemaLocation, $depth, $mainSchema );
+	return return parent::displayNode( $node );
 }
 ```
 <p></details>
 
 <details>
-<summary>**getValidDimensionMembersForNode**</summary><p>
+<summary>**excludeFromOutput**</summary><p>
 
-Provides this implementation an opportunity to provide a list of valid dimension members for a node. Doing this allows the use of elements in an instance document to be disambiguated. This function will be overridden in descendants.
+Returns True if the $key is for a row that should be excluded from a report.
 
-* @param array $node The node of the element being processed
-* @param array $ancestors An array containing the ids of the nodes leading to and including the current node
-* @return array Returns an empty array
-
-```php
-public function getValidDimensionMembersForNode( $node, $ancestors )
-{
-	return parent::getValidDimensionMembersForNode( $node, $ancestors );
-}
-```
-<p></details>
-
-<details>
-<summary>**sanitizeText**</summary><p>
-
-This function provides an opportunity for a taxonomy to sanitize and/or translate a string
-
-* @param string $text The text to be sanitized
-* @param string $type An optional element type such as num:integer
-* @param string $language An optional language locale
-* @return string The sanitized string
+* @param string $key The key to lookup to determine whether the row should be excluded
+* @param string $type The type of the item being tested (defaults to null)
+* @return boolean
 
 ```php
-public function sanitizeText( $text, $type = null, $language = null )
+public function excludeFromOutput( $key, $type = null )
 {
-	return parent::sanitizeText( $text, $type = null, $language = null );
+	return parent::excludeFromOutput( $key, $type );
 }
 ```
 <p></details>
@@ -192,18 +189,103 @@ public function getDefaultCurrency()
 <p></details>
 
 <details>
-<summary>**excludeFromOutput**</summary><p>
+<summary>**getProxyPresentationNodes**</summary><p>
 
-Returns True if the $key is for a row that should be excluded from a report.
+Returns an array of locator(s) and corresponding presentation arc(s) that will be substituted for the $from in the $role
 
-* @param string $key The key to lookup to determine whether the row should be excluded
-* @param string $type The type of the item being tested (defaults to null)
-* @return boolean
+* @param string $roleUri A role Uri to identify the base presentation link base being modified.
+* @return array An array of locators and links
 
 ```php
-public function excludeFromOutput( $key, $type = null )
+public function getProxyPresentationNodes( $roleUri )
 {
-	return parent::excludeFromOutput( $key, $type );
+	return parent::getProxyPresentationNodes( $roleUri );
+}
+```
+<p></details>
+
+<details>
+<summary>**getTaxonomyDescriptionForId**</summary><p>
+
+Returns a description for an element identified by href
+
+* @param string $href  The id of the element for which a description is to be retrieved.  If only the fragment is provided, its assumed to be from the current taxonomy.
+* @param null|array[string] (optional) $roles If true include the element text in the result.  If the argument is an array it will be an array of preferred labels.
+* @param null|string $lang (optional) a language locale
+* @return bool|string A description string or false
+
+```php
+public function getTaxonomyDescriptionForId( $href, $roles = null, $lang = null )
+{
+	return parent::getTaxonomyDescriptionForId( $href, $roles, $lang );
+}
+```
+<p></details>
+<details>
+<summary>**getValidDimensionMembersForNode**</summary><p>
+
+Provides this implementation an opportunity to provide a list of valid dimension members for a node. Doing this allows the use of elements in an instance document to be disambiguated. This function will be overridden in descendants.
+
+* @param array $node The node of the element being processed
+* @param array $ancestors An array containing the ids of the nodes leading to and including the current node
+* @return array Returns an empty array
+
+```php
+public function getValidDimensionMembersForNode( $node, $ancestors )
+{
+	return parent::getValidDimensionMembersForNode( $node, $ancestors );
+}
+```
+<p></details>
+
+<details>
+<summary>**importSchema**</summary><p>
+
+This allows a descendant to add extra schemas.  For example, in the US GAAP implementation import schema is overrridden to import currency and country schemas which are referenced but not imported by us-types-2015-01-31.xsd
+
+* @param string $schemaLocation The location of the schema file being loaded
+* @param int $depth (optional) The nesting depth
+* @param bool $mainSchema True if the schema being loaded is the main DTS schema (entry point)
+
+```php
+protected function importSchema( $schemaLocation, $depth = 0, $mainSchema = false )
+{
+	parent::importSchema( $schemaLocation, $depth, $mainSchema );
+}
+```
+<p></details>
+
+<details>
+<summary>**primaryItemsAllowed**</summary><p>
+
+Provides a descendant implementation a chance to define whether or not primary items are allowed for a node in a presentation hierarchy. In US-GAAP taxonomies, primary items are only relevant when there is a statement table.  Without this check, invalid hypercubes and dimensions can be added.
+
+* @param array $nodes An array of presentation hierarchy nodes
+* @param string $roleRefKey
+* @return bool True if primary items are allow (default: true)
+
+```php
+protected function primaryItemsAllowed( $nodes, $roleRefKey )
+{
+	return parent::primaryItemsAllowed( $nodes, $roleRefKey );
+}
+```
+<p></details>
+
+<details>
+<summary>**sanitizeText**</summary><p>
+
+This function provides an opportunity for a taxonomy to sanitize and/or translate a string
+
+* @param string $text The text to be sanitized
+* @param string $type An optional element type such as num:integer
+* @param string $language An optional language locale
+* @return string The sanitized string
+
+```php
+public function sanitizeText( $text, $type = null, $language = null )
+{
+	return parent::sanitizeText( $text, $type = null, $language = null );
 }
 ```
 <p></details>
@@ -242,22 +324,6 @@ public function treatAsLabel( $key )
 <p></details>
 
 <details>
-<summary>**getProxyPresentationNodes**</summary><p>
-
-Returns an array of locator(s) and corresponding presentation arc(s) that will be substituted for the $from in the $role
-
-* @param string $roleUri A role Uri to identify the base presentation link base being modified.
-* @return array An array of locators and links
-
-```php
-public function getProxyPresentationNodes( $roleUri )
-{
-	return parent::getProxyPresentationNodes( $roleUri );
-}
-```
-<p></details>
-
-<details>
 <summary>**useAllRoles**</summary><p>
 
 Whether all roles should be used when collecting primary items,
@@ -268,56 +334,6 @@ Whether all roles should be used when collecting primary items,
 protected function useAllRoles()
 {
 	return parent::useAllRoles();
-}
-```
-<p></details>
-
-<details>
-<summary>**primaryItemsAllowed**</summary><p>
-
-Provides a descendant implementation a chance to define whether or not primary items are allowed for a node in a presentation hierarchy. In US-GAAP taxonomies, primary items are only relevant when there is a statement table.  Without this check, invalid hypercubes and dimensions can be added.
-
-* @param array $nodes An array of presentation hierarchy nodes
-* @param string $roleRefKey
-* @return bool True if primary items are allow (default: true)
-
-```php
-protected function primaryItemsAllowed( $nodes, $roleRefKey )
-{
-	return parent::primaryItemsAllowed( $nodes, $roleRefKey );
-}
-```
-<p></details>
-
-<details>
-<summary>**accumulateCommonHypercubesForNode**</summary><p>
-
-Provides a descendant implementation a chance to define whether or not common hypercubes should be accumulated for a node.
-
-* @param array $nodes An array of presentation hierarchy nodes
-* @param string $roleRefKey
-* @return bool True if primary items are allow (default: true)
-
-```php
-protected function accumulateCommonHypercubesForNode( $node, $roleRefKey )
-{
-	return parent::accumulateCommonHypercubesForNode( $node, $roleRefKey );
-}
-```
-<p></details>
-
-<details>
-<summary>**displayNode**</summary><p>
-
-Return false if the node should not be displayed.  May delegate to the taxonomy instance.
-
-* @param array $node
-* @return bool
-
-```php
-public function displayNode( $node )
-{
-	return return parent::displayNode( $node );
 }
 ```
 <p></details>
@@ -339,20 +355,4 @@ public function valueAlignmentForNamespace( $namespace, $name )
 ```
 <p></details>
 
-<details>
-<summary>**getTaxonomyDescriptionForId**</summary><p>
 
-Returns a description for an element identified by href
-
-* @param string $href  The id of the element for which a description is to be retrieved.  If only the fragment is provided, its assumed to be from the current taxonomy.
-* @param null|array[string] (optional) $roles If true include the element text in the result.  If the argument is an array it will be an array of preferred labels.
-* @param null|string $lang (optional) a language locale
-* @return bool|string A description string or false
-
-```php
-public function getTaxonomyDescriptionForId( $href, $roles = null, $lang = null )
-{
-	return parent::getTaxonomyDescriptionForId( $href, $roles, $lang );
-}
-```
-<p></details>
