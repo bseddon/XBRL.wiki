@@ -373,11 +373,25 @@ $taxonomy->getNamespaceForPrefix();
 
 The main use for the definition linkbase is to define hypercubes, dimensions, members and primary items.
 
+<details><summary>Expand for details</summary><p>
+
 ####Dimensions vs Hypercubes
+
+Definition roles define Dimensions or Hypercubes.  Hyppercubes will be used to define the dimensions added to elements that are called **Primary Items**.  Hypercubes can define dimensions.  However a taxonomy can define dimensions that are to be included in one or more different hypercube by a reference.
 
 ####Locators
 
+Locators is an array representing the <loc> elements in the linkbase.  The array is indexed by the XLink label while the values are a uri which is made from the schema file name and a fragment which is the id of the <element> in the schema file.
+
 ####Hierarchy
+
+Both hypercubes and dimensions include a hierarchy.  The hierarchy is a node tree.  In the case of the hypercube it describes the dimensions and members associated with the hypercubes.  
+
+Dimensions have a hierarchy that defines a root node - the dimension itself - and then a domain and members.  Members can be leaf nodes but can also have children. It's possible to tell if a node is a member because the id will be listed in the [members](#Members) array and it will be in the substitution group **xbrli:item**.  Dimensions will be in the [dimensions](#Dimensions) array and will be in the substitution group **xbrli:dimensionItem**.  Dimension domains will be in the substitution group **xbrli:dimensionItem**.  If the member is also the domain it will have an arc role relationship with its parent of **dimension-domain**.
+
+The hypercube hierarchy is more complex. The root is a container.  Within the container will be the hypercube itself and all the primary items. Primary items are <elements> that are expected to have values in an instance document.  They can have structure.  A primary item can have children that are also primary items.
+
+The hypercube has children that define the dimensions associated with the hypercube.  The dimension definition can be in-line.  That is, the domain and members defined within the hypercube definition.  Or the dimension definition can reference a dimension in the same or another taxonomy.  If the dimension definition is not in-line then the dimension definition will include a **targetRole**.  This will identify the linkbase role that defines the dimension.  The namespace is also available so it is possible to learn in which taxonomy the linkbase is defined.
 
 ####Members
 
@@ -385,7 +399,24 @@ The main use for the definition linkbase is to define hypercubes, dimensions, me
 
 ####Members
 
+####Dimensions
+
 ####Primary items
 
+####Paths
+
+</p></details>
 
 ###Presentation linkbase
+
+The main use for the definition linkbase is to define hypercubes, dimensions, members and primary items.
+
+<details><summary>Expand for details</summary><p>
+
+####Locators
+
+####Hierarchy
+
+####Paths
+
+</p></details>
