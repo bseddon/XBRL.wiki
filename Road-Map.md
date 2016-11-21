@@ -1,12 +1,12 @@
 **We are building out support for using XBRL to assure validation control of corporate financial information in organizations of all sizes.  This document reviews the road map for our current and future work so the benefits of XBRL can be applied to internal management reporting not just regulatory reporting.**
 
-==The core
+##The core
 
 The current core code supports analysing and reporting data made available in XBRL instance documents and interrogating taxonomies that conform to the XBRL 2.1 and XBRL Dimensions 1.0 specifications.  It is able to support all taxonomies and provides examples of accessing data in documents created to adhere to the rules of the US and UK GAAP taxonomies.
 
 This code is not only focused on providing a competent and robust implementation of the XBRL specifications.  XBRL has been created with the aim making sure the financial data and its interrelationships can be described accurately to facilitate sharing and validation.  However, XBRL has not been created with the thought about the need organizations have to process data efficiently as well.  So a focus of the core is to optimise the performance when processing XBRL taxonomy and instance documents (the name of the files containing the actual financial data values).
 
-==Current work
+##Current work
 
 XBRL taxonomies are designed to contain lots of information that can be used to validate the content of instance documents.  Our current work is to add to the core an extensible system to apply validation checks to facts in instance documents.
 
@@ -14,7 +14,7 @@ National regulators such as HMRC in the UK or the US SEC have created manuals do
 
 Organizations may also need additional validation checks performed against internal data to ensure consistency and accuracy. The extensible nature of the validation system will ensure companies can use all or some of the publicly available additional validation rules or create their own private validation rules. For example, these rules might check numbers for consistency and that disclosures exists but also enforce corporate governance rules or technical standards for sharing data.
 
-==Future goals
+##Future goals
 
 **Formulas**
 
