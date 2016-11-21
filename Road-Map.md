@@ -1,6 +1,6 @@
 **We are building out support for using XBRL to assure validation control of corporate financial information in organizations of all sizes.  This document reviews the road map for our current and future work so the benefits of XBRL can be applied to internal management reporting not just regulatory reporting.**
 
-![http://www.xbrlquery.com/wp-content/uploads/sites/7/2016/11/road-map.jpg]
+![Road Map](http://www.xbrlquery.com/wp-content/uploads/sites/7/2016/11/road-map.jpg)
 
 ##The core
 
