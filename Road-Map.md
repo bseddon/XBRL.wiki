@@ -1,5 +1,7 @@
 **We are building out support for using XBRL to assure validation control of corporate financial information in organizations of all sizes.  This document reviews the road map for our current and future work so the benefits of XBRL can be applied to internal management reporting not just regulatory reporting.**
 
+![http://www.xbrlquery.com/wp-content/uploads/sites/7/2016/11/road-map.jpg]
+
 ##The core
 
 The current core code supports analysing and reporting data made available in XBRL instance documents and interrogating taxonomies that conform to the XBRL 2.1 and XBRL Dimensions 1.0 specifications.  It is able to support all taxonomies and provides examples of accessing data in documents created to adhere to the rules of the US and UK GAAP taxonomies.
