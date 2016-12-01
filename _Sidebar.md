@@ -53,4 +53,5 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Create a comparison report]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Example custom report]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[Work with dimensions](Working-with-dimensions)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Sign and Verify]]<br/>
 </p></details>
