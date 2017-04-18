@@ -4,6 +4,7 @@
 
 * [[About us]]
 * [Purpose](/xbrlquery/core#purpose)
+* [[XBRL support]]
 * [[Road Map]]
 * [Why PHP?](/xbrlquery/core#why-php)
 * [Contributing](../blob/master/CONTRIBUTING.md)
