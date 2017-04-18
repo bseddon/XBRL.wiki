@@ -1,4 +1,4 @@
-**Welcome to the XBRLQuery/core wiki!**
+#Welcome to the XBRLQuery/core wiki!**
 
 **What you will find in this wiki:**
 
