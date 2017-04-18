@@ -1,7 +1,7 @@
-#Welcome to the XBRLQuery/core wiki!
-
-==What you will find in this wiki:
-
+Welcome to the XBRLQuery/core wiki!
+===================================
+What you will find in this wiki:
+--------------------------------
 * About us
 * Project documentation
 * Road map
