@@ -55,6 +55,6 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Example custom report]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Work with dimensions|Working-with-dimensions]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Sign and Verify]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[[Validate taxonomies and instance documents]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Validate]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Change the logging]]<br/>
 </p></details>
