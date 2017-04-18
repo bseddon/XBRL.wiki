@@ -1,4 +1,4 @@
-##Welcome to the XBRLQuery/core wiki!
+**Welcome to the XBRLQuery/core wiki!**
 
 **What you will find in this wiki:**
 
@@ -8,7 +8,7 @@
 * Information about the GPL 3.0 license
 * Links to reference material
 
-As well as the information on the [About Us](./About-us) wiki page you can visit the project web site www.xbrlquery.com.
+As well as the information on the [[About Us|About-us]] wiki page you can visit the project web site www.xbrlquery.com.
 
 We hope you will want to contribute ideas as well as code and fixes.  If you do, please please let us know about your ideas by adding an [issue](../issues) and marking it with an 'enhancement' label. 
 
