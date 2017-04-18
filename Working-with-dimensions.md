@@ -55,11 +55,11 @@ foreach ( $instance->getElements()->getElements() as $factId => $fact )
     }
 }
 ```
-This example begins by creating an instance from an instance document. The primary items from the taxonomy associated
-with the instance document 
+This example begins by creating an instance from an instance document. When the static function **XBRL_Instance::FromInstanceDocument** is called it accesses the taxonomy associated with the instance document. The taxonomy class instance is available through the instance function **$instance->getInstanceTaxonomy()**. Using this the primary items from the taxonomy can be accessed.
 
-$drsHypercubes
+Not all of the primary items are relevant for the instance document so in the example facts from the instance document are retrieved using the **$instance->getElements()->getElements()** function.  No, that double use of 'getElements' is not a mistake.  The first use of 'getElements' returns an instance of the class 'InstanceElementsFilter' which, as the name suggests, allows various filters to be applied to the facts available in the instance document.  The second returns the result of the filter.  In this case there is no filter so it will return all the facts.
 
+The remainder of the example iterates over the list of facts and calls **$instance->getInstanceTaxonomy()->getPrimaryItemDRS** to resolve the dimensional relationship set for each primary item.
 
 ## Dimension components
 
