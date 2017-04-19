@@ -10,7 +10,7 @@ if ( XBRL_Log::getInstance()->hasConformanceIssueWarning() )
     echo "Validation error\n";
 }
 ```
-The **validate** function evaluates the instance and logs an errors through the default global logging instance (see How do I... to learn how to change the default logging options).  If there is an validation failure the **hasConformanceIssueWarning** function will return true.
+The **validate** function evaluates the instance and logs an errors through the default global logging instance (see How do I... [[Change the logging]] to learn how to change the default logging options).  If there is an validation failure the **hasConformanceIssueWarning** function will return true.
 
 ### Validate taxonomy
 
