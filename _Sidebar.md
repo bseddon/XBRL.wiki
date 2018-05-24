@@ -3,7 +3,7 @@
 ### Information
 
 * [[About us]]
-* [Purpose](/xbrlquery/core#purpose)
+* [Purpose](..#purpose)
 * [[XBRL support]]
 * [[Road Map]]
 * [Why PHP?](/xbrlquery/core#why-php)
