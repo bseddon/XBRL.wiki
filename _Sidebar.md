@@ -6,9 +6,9 @@
 * [Purpose](..#purpose)
 * [[XBRL support]]
 * [[Road Map]]
-* [Why PHP?](/xbrlquery/core#why-php)
+* [Why PHP?](..#why-php)
 * [Contributing](../blob/master/CONTRIBUTING.md)
-* [License](/xbrlquery/core#license)
+* [License](..#license)
 * [[Reference links]]
 
 ### Project documentation
