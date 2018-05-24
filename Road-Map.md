@@ -8,21 +8,33 @@ The current core code supports analysing and reporting data made available in XB
 
 This code is not only focused on providing a competent and robust implementation of the XBRL specifications.  XBRL has been created with the aim making sure the financial data and its interrelationships can be described accurately to facilitate sharing and validation.  However, XBRL has not been created with the thought about the need organizations have to process data efficiently as well.  So a focus of the core is to optimise the performance when processing XBRL taxonomy and instance documents (the name of the files containing the actual financial data values).
 
+### Formulas
+
+The XBRL process includes support for Formulas.  This includes the Variables and Generics specifications.
+
 ## Current work
 
 National regulators such as HMRC in the UK or the US SEC have created manuals documenting the rules the data submitted by companies  must follow.  These are in addition to the rules embedded in the taxonomies but which take advantage of the rich and unambiguous labels provided in each taxonomy.  Examples of these additional rules include the Global Filing Manual (GFM), the Edgar Filing Manual, the European Banking Authority Data Point Model and so on.
 
 Organizations may also need additional validation checks performed against internal data to ensure consistency and accuracy. The extensible nature of the validation system will ensure companies can use all or some of the publicly available additional validation rules or create their own private validation rules. For example, these rules might check numbers for consistency and that disclosures exists but also enforce corporate governance rules or technical standards for sharing data.
 
+**Wordpress plugin**
+
+Currently the project can be installed using [Composer](https://getcomposer.org/).  However, to do anything this 
+approach requires the ability to program using PHP.  Wouldn't it be better if prospective users can begin using this
+project on a web site without the need to know about PHP? Yes, it would.
+
+The WordPress plugin will allow the XBRL processor to be used within any WordPress site just by adding a plugin like 
+any other WordPress plugin.  The plugin will allow users to display a UI that allows a user to work with taxonomies
+and instance documents.  In subsequent versions it will also allow users to create reports and generate pivot tables.
+
 ## Future goals
 
-**Formulas**
+**Table linkbase**
 
 XBRL is a collection of specifications built around the base <a href="https://specifications.xbrl.org/work-product-index-group-base-spec-base-spec.html" target="_blank">XBRL 2.1</a> such as the <a href="https://specifications.xbrl.org/spec-group-index-group-dimensions.html" target="_blank">Dimensions 1.0 specification</a>.
 
-Another is the <a href="https://specifications.xbrl.org/spec-group-index-formula.html" target="_blank">formula specification</a>.  The base specification includes a feature called the calculation linkbase.  This feature allows a taxonomy author to include information about how facts associated with the taxonomy will be accumulated using addition and subtraction.  The formula specification allows a taxonomy creator to define widely used calculations using more complex operator and to define assertions.  An assertion might be that total assets equal total liabilities.
-
-It is expected that the current work on validation will be extended to incorporate formula assertion results.
+One of the specification is that for table linkbases that allows control over the rendering of tables (reports).
 
 **Database schema generation**
 
