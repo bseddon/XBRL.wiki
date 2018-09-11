@@ -57,5 +57,5 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Sign and Verify]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Validate]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Change the logging]]<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;[[Capture validation detail information]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Capture validation information]]<br/>
 </p></details>
