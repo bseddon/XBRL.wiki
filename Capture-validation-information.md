@@ -1,4 +1,4 @@
-The information about a validation event recorded by the logging class when it writes to your choice of log output target (such as error log, console, etc.) is a single line summary of the event.  There may be times when you need access to the underlying detail perhaps so you can take action when specific event occur.  We use this ability to access the detail in our conformance test harness so we are able to include specific information in the conformance test result log file.
+The information about a validation event recorded by the logging class when it writes to your choice of log output target (such as error log, console, etc.) is a single line summary of the event.  There may be times when you need access to the underlying detail, perhaps so you can take action when specific events occur.  We use this ability in our conformance test harness so we are able to include specific information in the conformance test result log file.
 
 The PEAR logging system used by our XBRL processor supports the concept of an 'observer'.  This is a class that has a 'notify' function the logging system can call whenever an event is logged.  The class can be as simple as this:
 
