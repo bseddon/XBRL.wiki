@@ -45,6 +45,10 @@ So the earlier taxonomy packages can be treated like any other package that foll
 
 The need to create support for custom package formats is likely to be a common requirement especifically if the taxonomy author has been authoring packages for many years.  [SimplePackage.php](../../tree/master/examples/Case%20Study%20DK/SimplePackage.php) and is a good illustration of how to create a class for a non-standard package.
 
+### Entry points
+
+Modern taxonomies define one or more 'entry points'.  These are XML schema documents that define collections of linkbases that together provide access to some sub-set of the functionality provided by the full taxonomy. The DCCA taxonomies are no different and each provides seven entry points one of which is an 'all' entry point that provides access to all functionality by referencing all linkbases.
+
 ## Compiling
 
 For information about compiling and why it is important see the [[Compiling]] post in this wiki.  
@@ -55,6 +59,17 @@ To compile the taxonomies, create a command window and navigate to the app folde
 
 php -f compile.php
 
-For me this command, which compiles the four taxonomies in the 'taxonomies' folder, takes about 40 seconds to complete.  When the command ends, there should be four sets of files in the 'compiled' sub-folder.  Only the .json files are really needed.  The rest are zipped copies.
+For me this command, which compiles the four taxonomies in the 'taxonomies' folder, takes about 40 seconds to complete.  When the command ends, there should be:
+
+* four sets of files in the 'compiled' sub-folder.  Only the .json files are really needed.  The rest are zipped copies.  
+* a copy of the taxonomy package contents extracted to the 'cache' folder.
+
+### Entry point
+
+Any one instance document will use one and only one of the available [entry points](#Entry points) supported by the taxonomy.  Because a full set of instance documents might use all of the entry points, it is necessary to support all the entry points.  One way provide this support will be to compile all the entry points.  However, a more pragmatic approach is to compile only the 'all' entry point then at report time use the compiled 'all' taxonomy regardless of the sub-set used by the instance document authors.
+
+### Validation
+
+Validation is enabled.  This means that any issues with a taxonomy that means it does not meet the XBRL specification will be reported. Because the 'debugLog' option is selected, any conformance violations will be reported to the command window.
 
 ## Reporting
