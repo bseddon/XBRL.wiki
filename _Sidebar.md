@@ -10,6 +10,7 @@
 * [Contributing](../blob/master/CONTRIBUTING.md)
 * [License](..#license)
 * [[Reference links]]
+* [[Case Study]]
 
 ### Project documentation
 
