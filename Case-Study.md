@@ -53,23 +53,51 @@ Modern taxonomies define one or more 'entry points'.  These are XML schema docum
 
 For information about compiling and why it is important see the [[Compiling]] post in this wiki.  
 
-The case study compiles the DCCA taxonomies because the objective is to report against four of them and because the complete [discoverable taxonomy set (DTS)](http://www.xbrl.org/Specification/XBRL-2.1/REC-2003-12-31/XBRL-2.1-REC-2003-12-31+corrected-errata-2013-02-20.html#DTS) includes 23 different XBRL schemas.  If takes 10 seconds to create the DTS from the source XML DCCA taxonomy and be in a position to use it on a given machine, it takes only 200ms to load the compiled copy and be in an equivalent state of readiness.  That's 50 times quicker and none of the fidelity of the original taxonomy is sacrificed.
+The case study compiles the DCCA taxonomies because the objective is to report against four of them and because the complete [discoverable taxonomy set (DTS)](http://www.xbrl.org/Specification/XBRL-2.1/REC-2003-12-31/XBRL-2.1-REC-2003-12-31+corrected-errata-2013-02-20.html#DTS) of the DCCA taxonomies includes 23 different XBRL schemas.  If takes 10 seconds to create the DTS from the source XML of one DCCA taxonomy and be in a position to use it on a given machine, it takes only 200ms to load the compiled copy and be in an equivalent state of readiness.  That's 50 times quicker and none of the fidelity of the original taxonomy is sacrificed.
 
 To compile the taxonomies, create a command window and navigate to the app folder then use the command:
 
 php -f compile.php
 
-For me this command, which compiles the four taxonomies in the 'taxonomies' folder, takes about 40 seconds to complete.  When the command ends, there should be:
+For me this command, which compiles the four taxonomies in the 'taxonomies' sub-folder, takes about 40 seconds to complete.  When the command ends, there should be:
 
 * four sets of files in the 'compiled' sub-folder.  Only the .json files are really needed.  The rest are zipped copies.  
 * a copy of the taxonomy package contents extracted to the 'cache' folder.
 
 ### Entry point
 
-Any one instance document will use one and only one of the available [entry points](#Entry points) supported by the taxonomy.  Because a full set of instance documents might use all of the entry points, it is necessary to support all the entry points.  One way provide this support will be to compile all the entry points.  However, a more pragmatic approach is to compile only the 'all' entry point then at report time use the compiled 'all' taxonomy regardless of the sub-set used by the instance document authors.
+Any one instance document will use one and only one of the available [entry points](#Entry points) supported by the taxonomy.  However, because a full set of instance documents might use all of the entry points, it is necessary to support all the entry points.  One way provide this support will be to compile all the entry points.  However, a more pragmatic approach is to compile only the 'all' entry point then at report time use the compiled 'all' taxonomy regardless of the sub-set used by the instance document authors.  Because the 'all' entry point contains the whole taxonomy, it is able to satisfy the needs of all instance documents.
+
+As a result the names of the files in the 'compiled' folder have the format 'entryAll{$year}' where $year is the year of the taxonomy version.
 
 ### Validation
 
-Validation is enabled.  This means that any issues with a taxonomy that means it does not meet the XBRL specification will be reported. Because the 'debugLog' option is selected, any conformance violations will be reported to the command window.
+Validation is enabled.  This means that aspects of a taxonomy that do not meet the XBRL specification will be reported. Because the 'debugLog' option is selected, any conformance violations will be reported to the command window.
 
 ## Reporting
+
+The report aims to collect values for five concepts: Gross Profit, Profit before Tax, Net Profit, Total Equity and Total Assets.  In addition, the values are need for only for the balance sheet year of each instance document and only values associated with the default member of each hypercube dimension need to be included.  As a result, the facts in the instance document need to be filtered both by account, context and dimensional validity.
+
+### Running the report
+
+A pre-requisite of reporting is that the DCCA taxonomies have been compiled.  Once they have run this command in the a command window open in the app directory:
+
+php -f report.php
+
+Once the command is complete it will dump an array containing the reported values to the console window.  The file '[output.txt](../../tree/master/examples/Case%20Study%20DK/output.txt)' shows the output expected by running this command.
+
+There are two things to highlight about the code in [report.php](../../tree/master/examples/Case%20Study%20DK/report.php):
+
+### Selecting the correct taxonomy
+
+The code accesses the XML file of an instance document to grab the value of the <schemaRef> tag.  Using the year from the tag value the appropriate taxonomy version can be selected.  The name of the appropriate taxonomy file can be passed as the second parameter to the static *XBRL_Instance::FromInstanceDocument()* function (the first parameter is the file name of the instance document).
+
+### Filtering facts
+
+On line 179 the year of the balance sheet date is retrieved.  There can be multiple facts for any concept so even though there will only ever be one fact associated the concept 'ReportingPeriodEndDate' its necessary to get the first value of the array returned by the *getElements()* function.
+
+In line 182 the *getContexts()* function is used to filter the set of contexts to those which have an instance date or end date year that is the same as the balance sheet date.
+
+On line 219, the facts for each concept are retrieved using the function *ElementsByName()*.  This returns a specific concept and its related set of facts.
+
+If the concept is not a [primary item](http://www.xbrl.org/specification/dimensions/rec-2012-01-25/dimensions-rec-2006-09-18+corrected-errata-2012-01-25-clean.html#term-primary-item-declaration) then the value is added to an array of result values directly.  However, if the concept is a primary item then each fact is the reviewed to check it is [dimensionally valid](http://www.xbrl.org/specification/dimensions/rec-2012-01-25/dimensions-rec-2006-09-18+corrected-errata-2012-01-25-clean.html#term-dimensionally-valid-with-respect-to-a-hypercube).  A fact will only be dimensionally valid if the fact context includes dimensions that are consistent with the dimensions of at least one hypercube that is associated with the concept.  The XBRL_Instance class includes functions to test for dimensional validity.  In this case the function used is *isDRSValidForFact* on line 240.  In order to determine the set of hypercubes associated with a primary item concept, the XBRL class includes the function *getPrimaryItemDRS* which is used on line 230.
