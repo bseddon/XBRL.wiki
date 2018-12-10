@@ -1,6 +1,6 @@
 This case study will look at using the processor to create reports drawing data from four instance documents reporting summary financials for 2014, 2015, 2016 and 2017.  The instance documents are those submitted to the [Danish Business Authority](https://danishbusinessauthority.dk/) ([Erhvervsstyrelsen](https://erhvervsstyrelsen.dk/)) by over 50,000 Danish companies each year.  Each of the four instance documents documents submitted by each company use a different version of the [DCCA taxonomy](https://erhvervsstyrelsen.dk/sites/default/files/media/documentation_dcca_xbrltaxonomyframeworkarchitecture20151001v10_3.pdf).  
 
-An important requirement of this study is to make the process efficient because it is necessary to ensure that multiple taxonomy versions can be used so the integrity of the reported data can be assured but does not degrade performance.  A target is to be able to produce a report for any company, one that includes data from all four instance documents, in under one second while being able to use taxonomy information to select the appropriate data. Some concepts, such as Equity, will be associated with multiple facts in the same year yet it is requirement of this study to include only one of the reported values associated with the Equity concept.
+An important requirement of this study is to make the process efficient because it is necessary to ensure that multiple taxonomy versions can be used so the integrity of the reported data can be assured for each instance document but does not degrade performance.  A target is to be able to produce a report for any company, one that includes data from all four instance documents, in under one second while being able to use taxonomy information to select the appropriate data. Why is this important? Some concepts, such as Equity, will be associated with multiple facts in the same year yet it is requirement of this study to include only one of the reported values associated with the Equity concept.
 
 ## Source code
 
@@ -49,6 +49,12 @@ The need to create support for custom package formats is likely to be a common r
 
 For information about compiling and why it is important see the [[Compiling]] post in this wiki.  
 
-The case study compiles the DCCA taxonomies because the objective is to report against four of them and because the complete [discoverable taxonomy set (DTS)](http://www.xbrl.org/Specification/XBRL-2.1/REC-2003-12-31/XBRL-2.1-REC-2003-12-31+corrected-errata-2013-02-20.html#DTS) includes 23 different XBRL schemas.  If takes 10 seconds to create the DTS from the source XML DCCA taxonomy and be in a position to use it, it takes only 200ms to load the compiled copy and be in the state of readiness.  That's 50 times quicker and none of the fidelity of the original taxonomy is sacrificed.
+The case study compiles the DCCA taxonomies because the objective is to report against four of them and because the complete [discoverable taxonomy set (DTS)](http://www.xbrl.org/Specification/XBRL-2.1/REC-2003-12-31/XBRL-2.1-REC-2003-12-31+corrected-errata-2013-02-20.html#DTS) includes 23 different XBRL schemas.  If takes 10 seconds to create the DTS from the source XML DCCA taxonomy and be in a position to use it on a given machine, it takes only 200ms to load the compiled copy and be in an equivalent state of readiness.  That's 50 times quicker and none of the fidelity of the original taxonomy is sacrificed.
+
+To compile the taxonomies, create a command window and navigate to the app folder then use the command:
+
+php -f compile.php
+
+For me this command, which compiles the four taxonomies in the 'taxonomies' folder, takes about 40 seconds to complete.  When the command ends, there should be four sets of files in the 'compiled' sub-folder.  Only the .json files are really needed.  The rest are zipped copies.
 
 ## Reporting
