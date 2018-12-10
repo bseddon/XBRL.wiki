@@ -21,7 +21,7 @@ In this case the taxonomy is a local file reference but the parameter can also b
 The compilation process generates a JSON file.  It takes approximately 10 seconds to compile the UK GAAP taxonomy on an AWS ‘t2.medium’ instance.  A t2.medium instance is approximately a dual core 1.7GHz Xeon with 4GB memory.  The resulting JSON file is 19.4MB (Zip 1.35MB).  By comparison, the compiled taxonomy takes only 200-210 milliseconds to load.
 
 Unlike the original taxonomy which is highly normalized, the in-memory representation of the taxonomy, and the generated JSON, is consistently structured but highly de-normalized.  For example, in the original taxonomy hypercubes and related dimensions/members are defined one time in the definition link base. However, the JSON file the hypercube dimensions and members are assigned to all primary items used in the presentation linkbase to which they apply. 
-
+x
 Processing an instance document against the loaded taxonomy and saving a report in HTML takes a further 390-400ms.  A total of 590-610ms to create a report and save a report.
 </p></details>
 
