@@ -9,11 +9,11 @@ The source code available in the [examples/case study 1](../../tree/master/examp
 The code expects the directory layout to be like this:
 
 App
- * -- cache
- * -- compiled
- * -- instances
- * -- taxonomies
- * -- vendor
+ * cache
+ * compiled
+ * instances
+ * taxonomies
+ * vendor
 
 The compile.php and report.php files include text like '// !!! change me' in locations where you might like to change constants.  For example, you might prefer the cache, compiled, instances and taxonomies folders in some other locations.  I have assumed the composer folder 'vendor' is a sub-folder of the app.  If you have installed the processor code in some other location you will need to change the line that includes the autoload file.  Again, this line is marked in both files.
 
