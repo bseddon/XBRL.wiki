@@ -15,7 +15,7 @@
 ### Project documentation
 
 [[Overview]]<br/>
-[Class and function reference](https://cdn.rawgit.com/xbrlquery/core/master/documentation/index.html)<br/>
+[Class and function reference]]<br/>
 [[Compiled taxonomy structure]]
 
 <details>
