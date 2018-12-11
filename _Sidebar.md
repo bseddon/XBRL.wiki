@@ -15,7 +15,7 @@
 ### Project documentation
 
 [[Overview]]<br/>
-[Class and function reference]]<br/>
+[[Class and function reference]]<br/>
 [[Compiled taxonomy structure]]
 
 <details>
