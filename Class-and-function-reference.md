@@ -1,0 +1,1 @@
+The reference documentation is available in a [documentation.zip](https://github.com/bseddon/XBRL/blob/master/documentation.zip).  Save the contents of this file and open index.html to explore the classes and namespaces.
