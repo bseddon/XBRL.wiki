@@ -1,6 +1,6 @@
-This case study will look at using the processor to create reports drawing data from four instance documents reporting summary financials for 2014, 2015, 2016 and 2017.  The instance documents are those submitted to the [Danish Business Authority](https://danishbusinessauthority.dk/) ([Erhvervsstyrelsen](https://erhvervsstyrelsen.dk/)) by over 50,000 Danish companies each year.  Each of the four instance documents documents submitted by each company use a different version of the [DCCA taxonomy](https://erhvervsstyrelsen.dk/sites/default/files/media/documentation_dcca_xbrltaxonomyframeworkarchitecture20151001v10_3.pdf).  
+This case study will look at using the processor to create reports drawing data from four instance documents reporting summary financials for 2014, 2015, 2016 and 2017.  The instance documents are those submitted to the [Danish Business Authority](https://danishbusinessauthority.dk/) ([Erhvervsstyrelsen](https://erhvervsstyrelsen.dk/)) by over 50,000 Danish companies each year.  Each of the four instance documents documents submitted by each company use a different version of the [DCCA taxonomy] (https://erhvervsstyrelsen.dk/sites/default/files/media/documentation_dcca_xbrltaxonomyframeworkarchitecture20151001v10_3.pdf) or the DK IFRS taxonomy.
 
-An important requirement of this study is to make the process efficient because it is necessary to ensure that multiple taxonomy versions can be used so the integrity of the reported data can be assured for each instance document but does not degrade performance.  A target is to be able to produce a report for any company, one that includes data from all four instance documents, in under one second while being able to use taxonomy information to select the appropriate data. Why is this important? Some concepts, such as Equity, will be associated with multiple facts in the same year yet it is requirement of this study to include only one of the reported values associated with the Equity concept.
+An important requirement of this study is to make the process efficient because it is necessary to ensure that multiple taxonomy versions can be used so the integrity of the reported data can be assured for each instance document but does not degrade performance.  A target for the code is to be able to produce a report for any company, one that includes data from all four instance documents, in under one second while being able to use taxonomy information to select the appropriate data. Why is this important? Some concepts, such as Equity, will be associated with multiple facts in the same year yet it is requirement of this study to include only one of the reported values associated with the Equity concept.
 
 ## Source code
 
@@ -39,11 +39,15 @@ The taxonomy packages used by this study have been included in the 'taxonomies' 
 
 The XBRL processor supports reading taxonomies from package files that follow the XBRL Taxonomy Package specification.  While the 2016 version of the DCCA taxonomy does follow the specification, the three earlier taxonomies do not.  
 
-### Simple package
+### DK DBA package
 
 So the earlier taxonomy packages can be treated like any other package that follows the specification, a DCCA specific package class has been created. It is in the file called SimplePackage.php.  The processor already includes examples for non-standard packages because earlier versions of packages available in the SEC site use two different package formats.
 
 The need to create support for custom package formats is likely to be a common requirement especifically if the taxonomy author has been authoring packages for many years.  [SimplePackage.php](../../tree/master/examples/Case%20Study%20DK/SimplePackage.php) and is a good illustration of how to create a class for a non-standard package.
+
+### DK IFRS package
+
+The DK IFRS versions packages do not follow the XBRL Taxonomy packaging specification.  Each is different in different ways.  To make it possible to treat all taxonomies consistently and consistently with the DK DBA taxonomies a package class has been created.
 
 ### Entry points
 
@@ -94,12 +98,12 @@ The code accesses the XML file of an instance document to grab the value of the 
 
 ### Filtering facts
 
-On line 179 the year of the balance sheet date is retrieved.  There can be multiple facts for any concept so even though there will only ever be one fact associated the concept 'ReportingPeriodEndDate' its necessary to get the first value of the array returned by the *getElements()* function.
+On line 247 the year of the balance sheet date is retrieved.  There can be multiple facts for any concept so even though there will only ever be one fact associated the concept 'ReportingPeriodEndDate' its necessary to get the first value of the array returned by the *getElements()* function.
 
-In line 182 the *getContexts()* function is used to filter the set of contexts to those which have an instance date or end date year that is the same as the balance sheet date.
+In line 251 the *getContexts()* function is used to filter the set of contexts to those which have an instance date or end date year that is the same as the balance sheet date.
 
-On line 219, the facts for each concept are retrieved using the function *ElementsByName()*.  This returns a specific concept and its related set of facts.
+On line 310, the facts for each concept are retrieved using the function *ElementsByName()*.  This returns a specific concept and its related set of facts.
 
-If the concept is not a [primary item](http://www.xbrl.org/specification/dimensions/rec-2012-01-25/dimensions-rec-2006-09-18+corrected-errata-2012-01-25-clean.html#term-primary-item-declaration) then the value is added to an array of result values directly.  However, if the concept is a primary item then each fact is the reviewed to check it is [dimensionally valid](http://www.xbrl.org/specification/dimensions/rec-2012-01-25/dimensions-rec-2006-09-18+corrected-errata-2012-01-25-clean.html#term-dimensionally-valid-with-respect-to-a-hypercube).  A fact will only be dimensionally valid if the fact context includes dimensions that are consistent with the dimensions of at least one hypercube that is associated with the concept.  The XBRL_Instance class includes functions to test for dimensional validity.  In this case the function used is *isDRSValidForFact* on line 240.  In order to determine the set of hypercubes associated with a primary item concept, the XBRL class includes the function *getPrimaryItemDRS* which is used on line 230.
+If the concept is not a [primary item](http://www.xbrl.org/specification/dimensions/rec-2012-01-25/dimensions-rec-2006-09-18+corrected-errata-2012-01-25-clean.html#term-primary-item-declaration) then the value is added to an array of result values directly.  However, if the concept is a primary item then each fact is the reviewed to check it is [dimensionally valid](http://www.xbrl.org/specification/dimensions/rec-2012-01-25/dimensions-rec-2006-09-18+corrected-errata-2012-01-25-clean.html#term-dimensionally-valid-with-respect-to-a-hypercube).  A fact will only be dimensionally valid if the fact context includes dimensions that are consistent with the dimensions of at least one hypercube that is associated with the concept.  The XBRL_Instance class includes functions to test for dimensional validity.  In this case the function used is *isDRSValidForFact* on line 331.  In order to determine the set of hypercubes associated with a primary item concept, the XBRL class includes the function *getPrimaryItemDRS* which is used on line 321.
 
 The value of any dimensionally valid fact is added to the array of result values.  Note that in this study, there might be more than one fact that is dimensionally valid but only one (the last found) is recorded.  Facts associated with a concept that has the same context (so are period-equal, entity-equal and dimension-equal) should have the same value.  If they do not it is a validation error. 
