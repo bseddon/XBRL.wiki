@@ -11,6 +11,7 @@
 * [License](..#license)
 * [[Reference links]]
 * [[Case Study]]
+* [[Digital Financial Reporting]]
 
 ### Project documentation
 
