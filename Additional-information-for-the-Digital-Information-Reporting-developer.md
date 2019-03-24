@@ -206,6 +206,14 @@ Text block can always be identified by the data type used to represent the text 
 
 Any other arrangement is just a set, that is, a simple list of concepts.
 
+## Model structure rules
+
+A purpose of following the ideas of the DFR framework is so that a generated taxonomy can include additional information an XBRL processor can use to validate the taxonomy.  Once such file of information is a model structure rules definition file.  There are example files in both the [IPSAS](http://xbrlsite.azurewebsites.net/2016/conceptual-model/reporting-scheme/ipsas/model-structure/ModelStructure-rules-ipsas-def.xml) and XASB taxonomies.
+
+These definition files use definition links and arcrole to specify the relationships in Figure 1 above. Again, this is for checking relationships of extended links in presentation linkbases.
+
+The model structure rules definition file defines four arcroles.  It is the arcs that use the 'allowedChildCategory' arcrole that are relevant to checking the relationships in each presentation extended link.  Once a processor has successfully identified the elements types mentioned above, it is then a straight forward task to verify that their relationships comply with the model structure rules.
+
 ## Useful resources
 
 [General Business Reporting  XBRL Application Profile](http://xbrlsite.azurewebsites.net/2017/Library/GeneralBusinessReportingProfile-2017-12-20.pdf)
