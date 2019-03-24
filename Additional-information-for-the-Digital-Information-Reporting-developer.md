@@ -8,7 +8,7 @@ When augmenting a compliant XBRL processor to support the Digital Financial Repo
 
 * Identifying and categorizing the blocks or fact sets described by a presentation linkbase
 
-There is some information about these processes among the [information provided](http://xbrl.squarespace.com/intelligent-xbrl/) but while important to understand much of it is qualitative in nature not in the form of a comprehensive unambiguous normative specification a developer will expect.  It is not the purpose of this document to provide a specification but instead to provide additional information that tries to make it possible for a developer to interpret the information available in a way that is unambiguous.  It is also the purpose of this document to point to the resources that are relevant to developers.  The information in this document is based on my experience of successfully supporting the three components listed above.
+There is lots of information about these processes among the [information provided](http://xbrl.squarespace.com/intelligent-xbrl/) and while important to understand, much of it is qualitative in nature not in the form of a comprehensive unambiguous normative specification a developer will expect.  It is not the purpose of this document to provide a specification but instead to provide additional information that tries to make it possible for a developer to interpret the information available in a way that is unambiguous.  It is also the purpose of this document to point to the resources that are relevant to developers.  The information in this document is based on my experience of successfully supporting the three components listed above.
 
 ## Prerequisites
 
@@ -44,10 +44,10 @@ Their existence in the presentation view is not to define them but to make it cl
 
 So there are two takeaways from this section:
 
-- that when a DFR is implemented in XBRL, the focus is on how concepts are used and constrained in **presentation** linkbases; and
-- that the concepts and their relationships should be identical in both presentation and definition linkbases.
+* that when a DFR is implemented in XBRL, the focus is on how concepts are used and constrained in **presentation** linkbases; and
+* that the concepts and their relationships should be identical in both presentation and definition linkbases.
 
-Note that this does NOT mean that the layout of concepts under line items must be the same across presentation and definition extended links just that the same concepts should exist in both extended link types.
+Note that this does NOT mean that the layout of concepts under line items must be the same across presentation and definition extended links, just that the same concepts should exist in both extended link types.
 
 You can see this arrangement implemented in almost all of the conformance test cases as well as the IPSAS and XASB example taxonomies (see &#39;Useful Resources&#39; below).  The only test cases that do not follow this pattern are those used to test that an implementation is able to identify those which do not follow this pattern (see tests 03, 04 and 05 of the 3000 series test cases).
 
@@ -73,7 +73,9 @@ This requirement makes it important that a DFR validator is able to distinguish 
 
 ## Identifying concept types in a presentation linkbase extended link
 
-The need to correctly identify different types of element is critically important when validating a DFR and a precursor to correctly identifying the types of fact set in a presentation network.  Most of the information listed here is available in one or other documents listed in the &#39;Useful resources&#39; section but is brought together here for convenience.
+The need to correctly identify different types of element is critically important when validating a DFR and a precursor to correctly identifying the types of fact set in a presentation network and to checking [model structure rules](http://xbrlsite.azurewebsites.net/2016/conceptual-model/reporting-scheme/ipsas/model-structure/ModelStructure-rules-ipsas-def.xml).  
+
+Most of the information listed here is available in one or other documents listed in the &#39;Useful resources&#39; section but is brought together here for convenience.
 
 **Primary Item**
 
@@ -85,7 +87,7 @@ This definition is needed to identify line item, concept and abstract types.
 
 Concepts of this type can be identified because they are in the @substitutionGroup of xbrldt:hypercubeItem.  The concept MUST be abstract and have a @periodType of &#39;duration&#39;.
 
-The arcrole in the arc from a primary item label to hypercube label MUST NOT be [http://xbrl.org/int/dim/arcrole/notAll](http://xbrl.org/int/dim/arcrole/notAll)
+The arcrole in the arc from a primary item label to hypercube label MUST NOT be [http://xbrl.org/int/dim/arcrole/notAll](http://xbrl.org/int/dim/arcrole/notAll).
 
 There MUST be only one hypercube per network.
 
