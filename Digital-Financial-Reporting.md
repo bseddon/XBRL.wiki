@@ -2,7 +2,7 @@
 
 XBRL is based on XML and XLink both of which support fantastic degrees of flexibility.  XBRL inherits this flexibility but it's a double-edged sword.  On one hand it allows taxonomy authors great control over the design of taxonomies but as a consequence it does not mandate any assurance over the quality of taxonomies created.
 
-Digital Financial Reporting presents a framework that constrains XBRL and promotes reuse of component,s called facts sets or blocks, so, when supported by software tools, will make it much easier for taxonomy creators to reliable, validating taxonomies.
+Digital Financial Reporting presents a framework that constrains XBRL and promotes reuse of components, called facts sets or blocks, so, when supported by software tools, will make it much easier for taxonomy creators to reliable, validating taxonomies.
 
 The plan is for our XBRL processor to support the Digital Reporting Framework.  A challenge, and a potential impediment to the take up of the ideas in Digital Reporting Framework, is that there is no specification.  As a result, prospective developers must review a large number of documents containing largely qualitative information to learn how a tool to create and validate Digital Financial Reporting taxonomies might be developed.
 
