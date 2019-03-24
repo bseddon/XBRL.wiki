@@ -1,5 +1,3 @@
-**Additional information for the Digital Information Reporting developer**
-
 When augmenting a compliant XBRL processor to support the Digital Financial Reporting (DFR) advocated by [Charles Hoffmann](http://xbrl.squarespace.com/) there are at least three distinct components:
 
 Validating the structure of the taxonomy which has two components:
