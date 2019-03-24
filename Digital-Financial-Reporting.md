@@ -1,0 +1,9 @@
+[Digital Financial Reporting](http://xbrl.squarespace.com/intelligent-xbrl/) is an approach to creating [XBRL](https://specifications.xbrl.org/work-product-index-group-base-spec-base-spec.html) taxonomies that aims to make it possible to eliminate structural errors that plague submissions to regulators by promulgating a more structured approach to their creation.  The principal advocate of Digital Financial Reporting is [Charles Hoffman](http://xbrl.squarespace.com/about-the-author/), CPA, an original contributor to the XBRL specification.
+
+XBRL is based on XML and XLink both of which support fantastic degrees of flexibility.  XBRL inherits this flexibility but it's a double-edged sword.  On one hand it allows taxonomy authors great control over the design of taxonomies but as a consequence it does not mandate any assurance over the quality of taxonomies created.
+
+Digital Financial Reporting presents a framework that constrains XBRL and promotes reuse of component,s called facts sets or blocks, so, when supported by software tools, will make it much easier for taxonomy creators to reliable, validating taxonomies.
+
+The plan is for our XBRL processor to support the Digital Reporting Framework.  A challenge, and a potential impediment to the take up of the ideas in Digital Reporting Framework, is that there is no specification.  As a result, prospective developers must review a large number of documents containing largely qualitative information to learn how a tool to create and validate Digital Financial Reporting taxonomies might be developed.
+
+To try and help ourselves and, perhaps, other developers I have put together a page of [additional information for the Digital Information Reporting developer].  It is not a specification but, hopefully, a one stop shop for the additional information a developer needs to understand the small details of the Digital Financial Reporting framework that developers need to know.
