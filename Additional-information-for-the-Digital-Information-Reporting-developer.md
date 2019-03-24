@@ -1,12 +1,12 @@
 When augmenting a compliant XBRL processor to support the Digital Financial Reporting (DFR) advocated by [Charles Hoffmann](http://xbrl.squarespace.com/) there are at least three distinct components:
 
-Validating the structure of the taxonomy which has two components:
+* Validating the structure of the taxonomy which has two components:
 
-Checking the model structure rules; and
+* * Checking the model structure rules; and
 
-Validating the consistency of the concepts in presentation, definition and calculation linkbases
+* * Validating the consistency of the concepts in presentation, definition and calculation linkbases
 
-Identifying and categorizing the blocks or fact sets described by a presentation linkbase
+* Identifying and categorizing the blocks or fact sets described by a presentation linkbase
 
 There is some information about these processes among the [information provided](http://xbrl.squarespace.com/intelligent-xbrl/) but while important to understand much of it is qualitative in nature not in the form of a comprehensive unambiguous normative specification a developer will expect.  It is not the purpose of this document to provide a specification but instead to provide additional information that tries to make it possible for a developer to interpret the information available in a way that is unambiguous.  It is also the purpose of this document to point to the resources that are relevant to developers.  The information in this document is based on my experience of successfully supporting the three components listed above.
 
