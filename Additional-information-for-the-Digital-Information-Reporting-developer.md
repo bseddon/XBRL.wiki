@@ -117,7 +117,7 @@ This type can be identified because it is a primary item that is abstract and be
 
 ## Fact set concept arrangement patterns
 
-With the ability to correctly identify the types of element, it become possible to identify the fact sets and identify each one.  It is necessary to identify fact sets, and in particular rollup type fact sets, so the correct concepts can be validated between presentation and calculation extended links.
+With the ability to correctly identify the types of element, it becomes possible to identify the fact sets and identify each one.  It is necessary to identify fact sets, and in particular rollup type fact sets, so the correct concepts can be validated between presentation and calculation extended links.
 
 Because of the constraints shown in Figure 1 ALL fact sets are children of either a line item element or an abstract element.  This also means that facts within fact sets are comprised only of concept or abstract element types and that abstract types are used only as headers used to organize concepts.
 
