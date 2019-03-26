@@ -145,11 +145,11 @@ A roll forward fact set can be detected because:
 
 (a)        it always has in instant as the first and last concept in the presentation relations,
 
-(b)         the first instant has a periodStart preferred label role;
+(b)         the first instant has a periodStart @preferredLabel role;
 
-(c)         the second instant concept is the same as the first and has the periodEnd preferred label; and
+(c)         the second instant concept is the same as the first and has the periodEnd @preferredLabel role; and
 
-(d)         an XBRL Formulas exist that represents the roll forward mathematical relations.
+(d)         an XBRL Formulas exists that represents the roll forward mathematical relations.
 
 To categorize a fact set as roll forward it is necessary to be able to interrogate formulas in the same network to determine if any include a concept name filter that references any one of the concepts in the fact set.
 
