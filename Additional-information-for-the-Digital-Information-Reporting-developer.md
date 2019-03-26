@@ -63,7 +63,7 @@ Note that concepts only need to be the same between extended links with the same
 
 ## Calculation concepts
 
- As shown in Figure 2, the concepts MUST be the same across extended links in presentation and definition linkbases that share the same ELR.  Figure 2 also shows a view of the calculation linkbase.  You case this view shows the calculation linkbase also shares the same ELR and the same concepts.
+ As shown in Figure 2, the concepts MUST be the same across extended links in presentation and definition linkbases that share the same ELR.  Figure 2 also shows a view of the calculation linkbase.  You can see this view shows the calculation linkbase also shares the same ELR and the same concepts.
 
 However, calculations are a special case as not all concepts in the presentation and definition extended links need also to be in the corresponding calculation extended links.
 
