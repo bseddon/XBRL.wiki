@@ -109,11 +109,11 @@ There MUST be only one line items element type in each network.
 
 **Concept**
 
-This type can be identified because it is a primary item that is NOT abstract.  In practice, because of the equivalence of presentation and definition network elements, this type has &#39;domain-member (arcrole http://xbrl.org/int/dim/arcrole/domain-member) relationship with a line item element.
+This type can be identified because it is a primary item that is NOT abstract.  In practice, because of the equivalence of presentation and definition network elements, this type has either a direct or indirect &#39;domain-member (arcrole http://xbrl.org/int/dim/arcrole/domain-member) relationship with a line item element.  An indirect relationship is one in which an ancestor node has a domain-member relationship with the line item element.
 
 **Abstract**
 
-This type can be identified because it is a primary item that is abstract and because of the equivalence of presentation and definition network elements, this type has &#39;domain-member (arcrole http://xbrl.org/int/dim/arcrole/domain-member) relationship with a line item element.
+This type can be identified because it is a primary item that is abstract and because of the equivalence of presentation and definition network elements, this type has either a direct or indirect &#39;domain-member (arcrole http://xbrl.org/int/dim/arcrole/domain-member) relationship with a line item element.  An indirect relationship is one in which an ancestor node has a domain-member relationship with the line item element.
 
 ## Fact set concept arrangement patterns
 
