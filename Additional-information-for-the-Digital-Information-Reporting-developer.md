@@ -193,14 +193,14 @@ A grid is any fact set in a network that includes a dimension that is not one wi
 
 Complex computation can be identified because:
 
-1. (a)there are numeric relations and those relations do not follow any of the other mathematical patterns;
-2. (b)there is an XBRL formula that represents a mathematical relation other than one of the other mathematical computation patterns.
+1. there are numeric relations and those relations do not follow any of the other mathematical patterns;
+2. there is an XBRL formula that represents a mathematical relation other than one of the other mathematical computation patterns.
 
 To categorize a fact set as a complex arrangement pattern it is necessary to be able to interrogate formulas in the same network to determine if any include a concept name filter that references any one of the concepts in the fact set.
 
 **Text**
 
-Text block can always be identified by the data type used to represent the text block which will be: nonnum:textBlockItemType.
+Text block can always be identified by the @type used to represent the text block which will be: nonnum:textBlockItemType.
 
 **Set or Hierarchy**
 
