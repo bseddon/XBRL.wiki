@@ -179,9 +179,9 @@ Alias Concepts for &#39;Report Creation Date [Axis]&#39; are &#39;us-gaap:Creati
 
 A variance is not so much an arrangement pattern as a metapattern as it can be applied to any other concept arrangement pattern.  A fact set is a variance if:
 
-1. (a)the network includes a dimension with a local name of &#39;ReportingScenarioAxis&#39;;
-2. (b)the dimension has three members; and
-3. (c)the members are organized to hierarchy with two members reporting to one of the others.
+1. the network includes a dimension with a local name of &#39;ReportingScenarioAxis&#39;;
+2. the dimension has three members; and
+3. the members are organized to hierarchy with two members reporting to one of the others.
 
 This allows an arrangement such as variance = actual – budget to be represented.
 
