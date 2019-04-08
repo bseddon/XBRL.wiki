@@ -149,9 +149,11 @@ A roll forward fact set can be detected because:
 
 (c)         the second instant concept is the same as the first and has the periodEnd @preferredLabel role; and
 
-(d)         an XBRL Formulas exists that represents the roll forward mathematical relations.
+(d)         XBRL Formulas exists that represents the roll forward mathematical relations.
 
 To categorize a fact set as roll forward it is necessary to be able to interrogate formulas in the same network to determine if any include a concept name filter that references any one of the concepts in the fact set.
+
+Also see 'Matching segment aspect values' below.
 
 **Roll forward info**
 
@@ -165,6 +167,8 @@ Roll forward info can be detected because:
 
 (b)        the last concept in the presentation relations has a periodEnd @preferredLabel.
 
+Also see 'Matching segment aspect values' below.
+
 **Adjustment**
 
 For an adjustment concept arrangement pattern to be possible the network MUST include a dimension concept with a local name of &#39;ReportDateAxis&#39;.  In addition:
@@ -175,6 +179,10 @@ For an adjustment concept arrangement pattern to be possible the network MUST in
 
 Alias Concepts for &#39;Report Creation Date [Axis]&#39; are &#39;us-gaap:CreationDateAxis&#39; and &#39;ifrs-full:CreationDateAxis&#39;, &#39;frm:ReportDateAxis&#39;
 
+The originally stated and restated values will be represented by separate members of the ReportDateAxis dimension and there should be just two members.  The member representing restated value ideally will be; the default member of the axis; and the single domain member of the axis; and the parent (has a domain-child relationship with) any other members. Failing having ALL these characteristics, then any one of them can be used to identify the member representing the restated value.  Any other member will represent the originally stated value.
+
+If there is no member that is default or domain or a parent, or both members are domain and neither is a parent of the other then the first member found in document order will be the member representing the restated value.
+
 **Variance**
 
 A variance is not so much an arrangement pattern as a metapattern as it can be applied to any other concept arrangement pattern.  A fact set is a variance if:
@@ -184,6 +192,8 @@ A variance is not so much an arrangement pattern as a metapattern as it can be a
 3. the members are organized to hierarchy with two members reporting to one of the others.
 
 This allows an arrangement such as variance = actual – budget to be represented.
+
+The members of the ReportingScenarioAxis dimension will be organized into a member arrangement rollup pattern.  The member representing the 'total' value of the rollup will be one that is the target of a dimension-domain relationship and will the source of domain-child relationships with other members (root).
 
 **Grid**
 
@@ -205,6 +215,11 @@ Text block can always be identified by the @type used to represent the text bloc
 **Set or Hierarchy**
 
 Any other arrangement is just a set, that is, a simple list of concepts.
+
+## Matching segment aspect values
+
+When finding the correct prior period value for roll forward and roll forward info fact sets, the prior year value for a corresponding fact (for an opening balance) the algorithm MUST take into account any dimensional information.  This means the segment of the context that contains aspects describing the prior year MUST have the same segment aspects as the context that is used to describe the current period.  If the context used for the current period has dimension and member values dim:A/member:A and dim:B/member:B then the fact representing the prior year value MUST use a context that also has matching segment aspect value, that is, dim:A/member:A and dim:B/member:B.
+
 
 ## Model structure rules
 
