@@ -274,3 +274,7 @@ Specification defines the use of dimensions
 [XBRL Formulas](http://www.xbrl.org/Specification/formula/REC-2009-06-22/index.htm)
 
 XBRL Formulas is a collection of specifications.  This a link to an index of the specification.
+
+[Rendering examples](http://xbrlsite.azurewebsites.net/2019/Library/ComparisonOfConceptArrangementPatternRenderings.pdf)
+
+Examples of all the fact set renderings based on the conformance suite
