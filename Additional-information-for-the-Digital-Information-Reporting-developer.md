@@ -263,6 +263,14 @@ This is a link to another significant taxonomy and instance document called [IPS
 
 Provides examples of the XASB taxonomy statements being rendered.
 
+[Evidence package for US GAAP 'ABC' company](http://xbrlsite.azurewebsites.net/DigitalFinancialReporting/ReferenceImplementation/us-gaap/2017-05-07/evidence-package/contents/index.html)
+
+Provides examples of the US GAAP taxonomy statements being rendered for ABC company.
+
+[Example renderings](http://xbrl.squarespace.com/journal/2019/3/23/summary-of-human-readable-renderings.html)
+
+References all the evidence package information and other stuff for US GAAP, XASB, IPSA, and IFRS:
+
 [XBRL 2.1](https://specifications.xbrl.org/work-product-index-group-base-spec-base-spec.html)
 
 The main XBRL specification
