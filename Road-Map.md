@@ -14,9 +14,9 @@ The XBRL process includes support for Formulas.  This includes the Variables and
 
 ## Current work
 
-National regulators such as HMRC in the UK or the US SEC have created manuals documenting the rules the data submitted by companies  must follow.  These are in addition to the rules embedded in the taxonomies but which take advantage of the rich and unambiguous labels provided in each taxonomy.  Examples of these additional rules include the Global Filing Manual (GFM), the Edgar Filing Manual, the European Banking Authority Data Point Model and so on.
+**Rendering***
 
-Organizations may also need additional validation checks performed against internal data to ensure consistency and accuracy. The extensible nature of the validation system will ensure companies can use all or some of the publicly available additional validation rules or create their own private validation rules. For example, these rules might check numbers for consistency and that disclosures exists but also enforce corporate governance rules or technical standards for sharing data.
+It is now possible to generate renderings of instance documents and taxonomies.  Renderings are produced based on information in instance documents, along with presentation and definition linkbases.  Rendering of the structure of any presentation linkbases is also provided.
 
 **Wordpress plugin**
 
@@ -29,6 +29,10 @@ any other WordPress plugin.  The plugin will allow users to display a UI that al
 and instance documents.  In subsequent versions it will also allow users to create reports and generate pivot tables.
 
 ## Future goals
+
+National regulators such as HMRC in the UK or the US SEC have created manuals documenting the rules the data submitted by companies  must follow.  These are in addition to the rules embedded in the taxonomies but which take advantage of the rich and unambiguous labels provided in each taxonomy.  Examples of these additional rules include the Global Filing Manual (GFM), the Edgar Filing Manual, the European Banking Authority Data Point Model and so on.
+
+Organizations may also need additional validation checks performed against internal data to ensure consistency and accuracy. The extensible nature of the validation system will ensure companies can use all or some of the publicly available additional validation rules or create their own private validation rules. For example, these rules might check numbers for consistency and that disclosures exists but also enforce corporate governance rules or technical standards for sharing data.
 
 **Table linkbase**
 
