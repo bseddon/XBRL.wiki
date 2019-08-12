@@ -1,0 +1,1 @@
+This page shows a number of examples of XBRL instance documents being rendered.  Some are examples, some are submissions to the SEC.
