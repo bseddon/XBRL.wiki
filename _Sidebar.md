@@ -12,6 +12,7 @@
 * [[Reference links]]
 * [[Case Study]]
 * [[Digital Financial Reporting]]
+* [[Digital Financial Reporting examples]]
 
 ### Project documentation
 
