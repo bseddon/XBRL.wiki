@@ -60,3 +60,10 @@ Reporting is not just about the numbers (or text if its a policy disclosure).  T
 The rendering of data shows the results of calculation linkbase comparisons and of XBRL formulas.  The rules rendering shows these computations in more detail.
 
 ![ms-rules](https://user-images.githubusercontent.com/1221824/62871069-a530a380-bd12-11e9-8575-727f08a82211.png)
+
+## Example 5
+
+Instance renderings can include any number of dimensions.  This simple example shows members for just a single dimension 
+presented across the columns with a total. A rendering of a variance might have a similar layout.  The number of dimensions that can appear in a rendering is not limited.
+
+![abc-dimensions](https://user-images.githubusercontent.com/1221824/62889269-ee93e980-bd38-11e9-90b3-2c9593073cb4.png)
