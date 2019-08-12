@@ -14,8 +14,12 @@ The second example shows a rendering of the income statement network from the [M
 
 ## Example 3
 
+Reporting is not just about the numbers (or text if its a policy disclosure).  This example shows the structure of a network rendering can be displayed.  Useful to show users how the layout is constructed.
+
 ![ms-structure](https://user-images.githubusercontent.com/1221824/62871051-9c3fd200-bd12-11e9-9c10-46fde673112e.png)
 
 ## Example 4
+
+The rendering of data shows the results of calculation linkbase comparisons and of XBRL formulas.  The rules rendering shows these computations in more detail.
 
 ![ms-rules](https://user-images.githubusercontent.com/1221824/62871069-a530a380-bd12-11e9-8575-727f08a82211.png)
