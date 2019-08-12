@@ -64,6 +64,6 @@ The rendering of data shows the results of calculation linkbase comparisons and 
 ## Example 5
 
 Instance renderings can include any number of dimensions.  This simple example shows members for just a single dimension 
-presented across the columns with a total. A rendering of a variance might have a similar layout.  The number of dimensions that can appear in a rendering is not limited.
+presented across the columns with a total. A rendering of a variance might have a similar layout.  The number of dimensions that can appear in a rendering is not limited.  If a dimension has only one member that is reported, that dimension will become a slicer rather than clutering the columns with unused members.
 
 ![abc-dimensions](https://user-images.githubusercontent.com/1221824/62889269-ee93e980-bd38-11e9-90b3-2c9593073cb4.png)
