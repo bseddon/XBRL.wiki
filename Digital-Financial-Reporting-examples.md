@@ -7,6 +7,6 @@ Here is an example of the network of a submission being rendered. This rendering
 
 ## Example 2
 
-The second example shows a rendering of the income statement network from the [Microsoft 2018 10K submission to the SEC](http://www.sec.gov/Archives/edgar/data/789019/000156459018019062/0001564590-18-019062-xbrl.zip).  It illustrates that any instance document can be rendered. 
+The second example shows a rendering of the income statement network from the [Microsoft 2018 10K submission to the SEC](http://www.sec.gov/Archives/edgar/data/789019/000156459018019062/0001564590-18-019062-xbrl.zip).  It illustrates that any instance document can be rendered. This is an example that shows renderings also present footnotes.
 
 ![ms-incomestatement](https://user-images.githubusercontent.com/1221824/62868370-61876b00-bd0d-11e9-83ae-b11865f15b69.png)
