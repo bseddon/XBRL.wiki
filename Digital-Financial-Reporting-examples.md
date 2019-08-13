@@ -40,7 +40,11 @@ $formulaSummaries = $dfr->validateFormulas( $results, $instance, $indent );
 $presentationNetworks = $dfr->validateDFR( $formulaSummaries );
 
 // Create the HTML for each network
-$renders = $dfr->renderPresentationNetworks( $presentationNetworks, $instance, $formulaSummaries, $observer, $lang, false );
+$results['renders'] = $dfr->renderPresentationNetworks( $presentationNetworks, $instance, $formulaSummaries, $observer, $lang, false );
+
+// Record any issues logged and release the log and observer
+$results['issues'] = $observer->getIssues();
+$log->detach( $observer );
 ```
 
 ## Example 1
