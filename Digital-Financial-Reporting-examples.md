@@ -6,7 +6,7 @@ The examples begin with code to show how instance rendering can be produced in c
 
 Here's how to create and HTML rendering of instance data in code.  Don't want to code?  Visit [our site](http://www.xbrlquery.com).
 
-Half of this code is setting up boilerplate stuff.  The interesting stuff is in the second half from line 16.
+Half of this code is setting up boilerplate stuff.  The interesting stuff is in the second half from line 22.
 
 ```php
 // Boilerplate stuff to setup error monitoring/reporting
