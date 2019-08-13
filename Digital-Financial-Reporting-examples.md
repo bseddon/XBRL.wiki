@@ -17,6 +17,12 @@ $log->attach( $observer );
 // An array to contain report information
 $results = array();
 
+// Indenting to include in messages
+$indent = 0;
+
+// The language to use (if the taxonomy support languages)
+$lang = null;
+
 // Assuming you have opened an instance get the taxonomy
 $instanceTaxonomy = $instance->getInstanceTaxonomy();
 $instanceTaxonomy->generateAllDRSs();
