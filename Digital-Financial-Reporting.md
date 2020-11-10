@@ -10,7 +10,7 @@ The plan is for our XBRL processor to support the Digital Reporting Framework.  
 
 This examples renders data for a network that uses a 'roll forward' pattern.  Other examples can be found in the [[Digital Financial Reporting examples]] folder.
 
-**Specification
+**Specification**
 
 A challenge, and a potential impediment to the take up of the ideas in Digital Reporting Framework, is that at the moment there is no formal specification.  As a result, prospective developers must review a large number of documents containing largely qualitative information to learn how a tool to create and validate Digital Financial Reporting taxonomies might be developed.
 
