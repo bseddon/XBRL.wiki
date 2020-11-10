@@ -1,1 +1,1 @@
-Copyright (c) 2016 and later years Lyquidity Solutions Limited
+Copyright (c) 2020 and later years Lyquidity Solutions Limited
