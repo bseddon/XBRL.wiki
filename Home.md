@@ -5,8 +5,10 @@ What you will find in this wiki:
 * About us
 * Project documentation
 * Road map
+* Digital Financial Reporting
 * Information about the GPL 3.0 license
 * Links to reference material
+* Case study
 
 As well as the information on the [[About Us|About-us]] wiki page you can visit the project web site www.xbrlquery.com.
 

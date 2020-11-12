@@ -10,11 +10,14 @@
 * [Contributing](../blob/master/CONTRIBUTING.md)
 * [License](..#license)
 * [[Reference links]]
+* [[Case Study]]
+* [[Digital Financial Reporting]]
+* [[Digital Financial Reporting examples]]
 
 ### Project documentation
 
 [[Overview]]<br/>
-[Class and function reference](https://cdn.rawgit.com/xbrlquery/core/master/documentation/index.html)<br/>
+[[Class and function reference]]<br/>
 [[Compiled taxonomy structure]]
 
 <details>
@@ -57,4 +60,5 @@
 &nbsp;&nbsp;&nbsp;&nbsp;[[Sign and Verify]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Validate]]<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;[[Change the logging]]<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;[[Capture validation information]]<br/>
 </p></details>
